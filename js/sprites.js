@@ -19,7 +19,10 @@
     N: '#8a5a2b', // Erde, Rinde
     M: '#5e3a1a', // Erde dunkel
     A: '#c08a50', // Holz hell
-    Y: '#ffd23c'  // Biene gelb
+    Y: '#ffd23c', // Biene gelb
+    F: '#e07a2a', // Laub orange
+    f: '#f4b040', // Laub gelb
+    r: '#b8401c'  // Laub rot
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -182,14 +185,42 @@
     '.KKKKKKKKKKK..'
   ];
 
+  // ---------- Hindernisse Herbst ----------
+  var LEAFPILE = [
+    '.........KKKK.........',
+    '........KFFfFK........',
+    '.......KrfrfFfK.......',
+    '......KFffFFrffK......',
+    '......KFFfFFFFfK......',
+    '.....KfFFffFfffrK.....',
+    '.....KFFFrFFFrFFK.....',
+    '....KfFFFFfFFfrfFK....',
+    '....KrrffFFFFffffK....',
+    '...KFrFFFrFfFFffffK...',
+    '...KFrffFFfFFFFfFfK...',
+    '..KFrrFrFFFFfFrrrrfK..',
+    '..KfFffFrFFFfFrfFFfK..',
+    '..KFFFFFFFffFFFFFfFK..',
+    '.KFFrfFffFFFFFrFFfFFK.',
+    '.KfFFFfFFFfFFrFFfFFfK.',
+    '.KrFFFfrfFffFffFfFFfK.',
+    'KFfrfFFrFrffrrfrFFFFfK',
+    'KffFfFFfFfFFfffFfffFrK',
+    'KKKKKKKKKKKKKKKKKKKKKK'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
     DUMBBELL: DUMBBELL,
+    // Grundsatz für alle Welten; einzelne Welten ersetzen einzelne Hindernisse
     OBSTACLES: {
       low: [MOLEHILL],
       high: [STUMP],
       fly: [BEE1, BEE2]
+    },
+    WORLD_OBSTACLES: {
+      herbst: { high: [LEAFPILE] }
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

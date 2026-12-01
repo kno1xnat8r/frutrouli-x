@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.7 (Testversion)**
+**Stand: Prototyp 0.8 (Testversion)**
 
 ## Spielregeln
 
@@ -46,12 +46,24 @@ Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
 | Halloween | 15.10.–31.10. (statt Herbst) |
 | Weihnachten | 01.12.–26.12. |
 
+## Hindernisse je Welt
+
+Grundsatz (alle Welten): Maulwurfshügel (niedrig), Baumstumpf (hoch), Biene (fliegt).
+Einzelne Welten ersetzen einzelne Hindernisse (`WORLD_OBSTACLES` in `js/sprites.js`):
+
+- Herbst: Laubhaufen statt Baumstumpf
+
 ## Straße und Häuser
 
 Ulli läuft auf einem Gehweg vor einer Häuserzeile. Die 11 Häuser wurden einzeln mit ChatGPT erzeugt
 (Originale in `haeuser/`) und mit `tools/haeuser.py` freigestellt und auf Spielgröße gebracht
 (`img/haeuser/sommer/`). Die Reihenfolge entspricht den Dateinamen, nach dem letzten Haus beginnt die
-Straße wieder von vorn. Beim Start steht Haus 6 hinter Ulli.
+Straße wieder von vorn. Zwischen Haus 11 und Haus 1 ist das Straßenende mit dem Schild „Buschmühlenweg“;
+jede Runde beginnt dort.
+
+Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter liegt ein Rasenstreifen, dahinter die Häuser.
+Häuser und Bäume werden blass und leicht durchsichtig gezeichnet, damit Ulli und die Hindernisse sich
+abheben (Stärke: `BG_ALPHA`, `BG_SAT`, `BG_CONTRAST` in `js/app.js`).
 
 Die Höhe jedes Hauses im Spiel steht in `tools/haeuser.py` (Tabelle `H`).
 

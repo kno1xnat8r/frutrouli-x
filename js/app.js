@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.7';
+  var VERSION = '0.8';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -50,24 +50,28 @@
     run1: makeSprite(S.ULLI.run1), run2: makeSprite(S.ULLI.run2),
     jump: makeSprite(S.ULLI.jump), hit: makeSprite(S.ULLI.hit),
     dumb: makeSprite(S.DUMBBELL), dumbFlat: makeSprite(rotate(S.DUMBBELL)),
-    low: makeSprite(S.OBSTACLES.low[0]), high: makeSprite(S.OBSTACLES.high[0]),
-    fly: S.OBSTACLES.fly.map(makeSprite)
   };
-  var sizes = {
-    low: [SPR.low.width, SPR.low.height],
-    high: [SPR.high.width, SPR.high.height],
-    fly: [SPR.fly[0].width, SPR.fly[0].height]
-  };
+  // Hindernisse je Welt (Grundsatz plus Ersatz aus WORLD_OBSTACLES)
+  var obsCache = {};
+  function obstaclesFor(w) {
+    if (!obsCache[w]) {
+      var o = {}, own = S.WORLD_OBSTACLES[w] || {};
+      ['low', 'high', 'fly'].forEach(function (k) { o[k] = (own[k] || S.OBSTACLES[k]).map(makeSprite); });
+      o.sizes = { low: [o.low[0].width, o.low[0].height], high: [o.high[0].width, o.high[0].height], fly: [o.fly[0].width, o.fly[0].height] };
+      obsCache[w] = o;
+    }
+    return obsCache[w];
+  }
 
   // ---------- Welten (Platzhalter, bis die ChatGPT-Hintergründe da sind) ----------
   var WORLD_LOOK = {
-    fruehling:   { name: 'FRUEHLING',   sky: ['#cdeaf6', '#b6e0f4', '#9fd3f0'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'petals', fxCol: ['#ffb6d0', '#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a62', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#ffd6e8', '#f4a6c6', '#6aa84f'] } },
-    ostern:      { name: 'OSTERN',      sky: ['#f4f8ff', '#dcefff', '#c9e6ff'], far: '#c4e6ae', near: '#a6d890', grass: '#72c25c', dirt: '#9a6a3a', dirt2: '#84592e', fx: 'petals', fxCol: ['#fff2a0', '#ffd0f0'] , walk: '#c4bfb6', joint: '#a8a39a', road: '#62606a', mark: '#ece8e0', night: 0 , tree: { kind: 'leaf', c: ['#fff0f6', '#f8c8dc', '#6aa84f'] } },
-    sommer:      { name: 'SOMMER',      sky: ['#a4daf8', '#7fc8f4', '#5fb8f0'], far: '#3a8fd0', near: '#ecd590', grass: '#f0d890', dirt: '#d8b868', dirt2: '#c8a656', fx: 'sun', fxCol: ['#fff4b0'] , walk: '#cfc9bd', joint: '#b3ada1', road: '#5e5c64', mark: '#f0ece2', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } },
-    herbst:      { name: 'HERBST',      sky: ['#f9e2c0', '#f6d4a4', '#f2c48a'], far: '#d08848', near: '#b06a34', grass: '#9a6a2a', dirt: '#6e4420', dirt2: '#5a3618', fx: 'leaves', fxCol: ['#d8642a', '#e8a030', '#b84020'] , walk: '#b5aea2', joint: '#978f83', road: '#57545c', mark: '#e0dacf', night: 0, litter: ['#d8642a', '#e8a030', '#b84020'] , tree: { kind: 'leaf', c: ['#f4b040', '#e0702a', '#a8401c'] } },
-    halloween:   { name: 'HALLOWEEN',   sky: ['#4a2e5a', '#3a2450', '#2a1a40'], far: '#2c1e44', near: '#1e1430', grass: '#4a3a5e', dirt: '#2a1e38', dirt2: '#22182e', fx: 'moon', fxCol: ['#fff0b8'] , walk: '#6a6478', joint: '#544e62', road: '#2e2a38', mark: '#8a8498', night: 0.5 , tree: { kind: 'bare', c: ['#2a2030'] } },
-    winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' } },
-    weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8' } }
+    fruehling:   { name: 'FRUEHLING',   sky: ['#cdeaf6', '#b6e0f4', '#9fd3f0'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'petals', fxCol: ['#ffb6d0', '#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a62', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#ffd6e8', '#f4a6c6', '#6aa84f'] } , lawn: ['#86c45e', '#669f48'] },
+    ostern:      { name: 'OSTERN',      sky: ['#f4f8ff', '#dcefff', '#c9e6ff'], far: '#c4e6ae', near: '#a6d890', grass: '#72c25c', dirt: '#9a6a3a', dirt2: '#84592e', fx: 'petals', fxCol: ['#fff2a0', '#ffd0f0'] , walk: '#c4bfb6', joint: '#a8a39a', road: '#62606a', mark: '#ece8e0', night: 0 , tree: { kind: 'leaf', c: ['#fff0f6', '#f8c8dc', '#6aa84f'] } , lawn: ['#90cc66', '#6ea84e'] },
+    sommer:      { name: 'SOMMER',      sky: ['#a4daf8', '#7fc8f4', '#5fb8f0'], far: '#3a8fd0', near: '#ecd590', grass: '#f0d890', dirt: '#d8b868', dirt2: '#c8a656', fx: 'sun', fxCol: ['#fff4b0'] , walk: '#cfc9bd', joint: '#b3ada1', road: '#5e5c64', mark: '#f0ece2', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#7cb85a', '#5f9c44'] },
+    herbst:      { name: 'HERBST',      sky: ['#f9e2c0', '#f6d4a4', '#f2c48a'], far: '#d08848', near: '#b06a34', grass: '#9a6a2a', dirt: '#6e4420', dirt2: '#5a3618', fx: 'leaves', fxCol: ['#d8642a', '#e8a030', '#b84020'] , walk: '#b5aea2', joint: '#978f83', road: '#57545c', mark: '#e0dacf', night: 0, litter: ['#d8642a', '#e8a030', '#b84020'] , tree: { kind: 'leaf', c: ['#f4b040', '#e0702a', '#a8401c'] } , lawn: ['#a8a858', '#86803e'] },
+    halloween:   { name: 'HALLOWEEN',   sky: ['#4a2e5a', '#3a2450', '#2a1a40'], far: '#2c1e44', near: '#1e1430', grass: '#4a3a5e', dirt: '#2a1e38', dirt2: '#22182e', fx: 'moon', fxCol: ['#fff0b8'] , walk: '#6a6478', joint: '#544e62', road: '#2e2a38', mark: '#8a8498', night: 0.5 , tree: { kind: 'bare', c: ['#2a2030'] } , lawn: ['#3e4a3a', '#2e382c'] },
+    winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' } , lawn: ['#e6eef6', '#c8d4e2'] },
+    weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8' } , lawn: ['#e6eef6', '#c8d4e2'] }
   };
   // ---------- Häuser (Reihenfolge wie hochgeladen) ----------
   var HOUSE_COUNT = 11, HOUSE_PARALLAX = 0.7;
@@ -75,9 +79,10 @@
   // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne
   var GAPS = [
     [38, 'LB'], [26, 'h'], [44, 'bB'], [30, 'Lb'], [24, 'h'], [40, 'BL'],
-    [28, 'b'], [46, 'BhL'], [26, 'h'], [36, 'Lb'], [42, 'BbL']
+    [28, 'b'], [46, 'BhL'], [26, 'h'], [36, 'Lb'],
+    [110, 'bShB']   // nach Haus 11: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
   ];
-  var START_HOUSE = 6;          // dieses Haus steht beim Start hinter Ulli
+  var SIGN_X = 100;             // beim Start steht das Straßenschild an dieser Bildschirmposition
   var houses = [], streetW = 0, startOffset = 0, housesReady = false;
   (function loadHouses() {
     var left = HOUSE_COUNT;
@@ -95,17 +100,18 @@
     houses.forEach(function (h, i) {
       h.x = x;
       var w = h.img.naturalWidth || 0;
-      if (i + 1 === START_HOUSE) startOffset = h.x - Math.round((C.WORLD_W - w) / 2);
       x += w;
       var gap = GAPS[i % GAPS.length], items = gap[1].split('');
       // Gegenstände gleichmäßig in der Lücke verteilen
       items.forEach(function (k, n) {
         var cx = x + Math.round(gap[0] * (n + 1) / (items.length + 1));
         props.push({ kind: k, cx: cx });
+        if (k === 'S') startOffset = cx - SIGN_X;
       });
       x += gap[0];
     });
     streetW = x;
+    houses.forEach(function (h) { if (h.img.naturalWidth) h.pale = pale(h.img); });
     housesReady = streetW > 0;
   }
 
@@ -181,11 +187,59 @@
     x.fillStyle = '#2c2834'; x.fillRect(2, 1, 5, 1);
     return c;
   }
-  var propCache = {}, lampsLit = [];
+  var propCache = {}, lampsLit = [], signsAt = [];
+  var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
+  // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
+  // damit Ulli und die Hindernisse sich abheben
+  var BG_ALPHA = 0.72, BG_SAT = 0.6, BG_CONTRAST = 0.85;
+  function pale(src) {
+    var c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
+    var x = c.getContext('2d'); x.drawImage(src, 0, 0);
+    try {
+      var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+      for (var i = 0; i < p.length; i += 4) {
+        var g = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2];
+        for (var k = 0; k < 3; k++) {
+          var v = g + (p[i + k] - g) * BG_SAT;
+          p[i + k] = Math.max(0, Math.min(255, 128 + (v - 128) * BG_CONTRAST));
+        }
+      }
+      x.putImageData(d, 0, 0);
+    } catch (e) { /* lokal als Datei geöffnet: Bild bleibt unverändert */ }
+    return c;
+  }
+  // Schilderschrift: breitere Buchstaben (M, N, W), damit der Straßenname lesbar bleibt
+  var SIGN_FONT = {
+    B: ['110', '101', '110', '101', '110'], U: ['101', '101', '101', '101', '111'], S: ['011', '100', '010', '001', '110'],
+    C: ['011', '100', '100', '100', '011'], H: ['101', '101', '111', '101', '101'], L: ['100', '100', '100', '100', '111'],
+    E: ['111', '100', '110', '100', '111'], G: ['011', '100', '101', '101', '011'],
+    M: ['10001', '11011', '10101', '10001', '10001'], W: ['10001', '10001', '10101', '11011', '10001'],
+    N: ['1001', '1101', '1011', '1001', '1001'], 'Ü': ['101', '101', '101', '101', '111']
+  };
+  function makeSign() {
+    var txt = 'BUSCHMÜHLENWEG', tw = 0, i;
+    for (i = 0; i < txt.length; i++) tw += SIGN_FONT[txt[i]][0].length + 1;
+    tw -= 1;
+    var W = tw + 8, H = 50, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    var mid = Math.floor(W / 2);
+    x.fillStyle = '#141018'; x.fillRect(mid - 2, 13, 4, H - 13);
+    x.fillStyle = '#7a7884'; x.fillRect(mid - 1, 14, 2, H - 14);
+    x.fillStyle = '#141018'; x.fillRect(0, 0, W, 14);
+    x.fillStyle = '#ffffff'; x.fillRect(1, 1, W - 2, 12);
+    x.fillStyle = '#141018'; x.fillRect(2, 2, W - 4, 1); x.fillRect(2, 11, W - 4, 1); x.fillRect(2, 2, 1, 10); x.fillRect(W - 3, 2, 1, 10);
+    var px = 4;
+    for (i = 0; i < txt.length; i++) {
+      var g = SIGN_FONT[txt[i]];
+      for (var r = 0; r < 5; r++) for (var k = 0; k < g[r].length; k++) if (g[r][k] === '1') x.fillRect(px + k, 5 + r, 1, 1);
+      if (txt[i] === 'Ü') { x.fillRect(px, 4, 1, 1); x.fillRect(px + 2, 4, 1, 1); }
+      px += g[0].length + 1;
+    }
+    return c;
+  }
   function propSprites(w) {
     if (!propCache[w]) {
       var L = WORLD_LOOK[w];
-      propCache[w] = { B: makeTree(L.tree, true), b: makeTree(L.tree, false), h: makeBush(L.tree), L: makeLamp(L.night >= 0.4) };
+      propCache[w] = { B: pale(makeTree(L.tree, true)), b: pale(makeTree(L.tree, false)), h: pale(makeBush(L.tree)), L: pale(makeLamp(L.night >= 0.4)), S: makeSign() };
     }
     return propCache[w];
   }
@@ -226,7 +280,7 @@
     '0': '111101101101111', '1': '010110010010111', '2': '110001010100111', '3': '110001010001110',
     '4': '101101111001001', '5': '111100110001110', '6': '011100111101111', '7': '111001010010010',
     '8': '111101111101111', '9': '111101111001110',
-    '!': '010010010000010', ':': '000010000010000', '-': '000000111000000', '.': '000000000000010', ' ': '000000000000000'
+    'Ü': '101000101101111', '!': '010010010000010', ':': '000010000010000', '-': '000000111000000', '.': '000000000000010', ' ': '000000000000000'
   };
   // Schatten: 1 Pixel versetzt; dafür 1 Pixel mehr Buchstabenabstand.
   function adv(sc, shadow) { return 4 * sc + (shadow ? 1 : 0); }
@@ -310,7 +364,7 @@
   window.addEventListener('resize', resize);
 
   // ---------- Zustand ----------
-  var state = G.newState({ sizes: sizes, level: level });
+  var state = G.newState({ sizes: obstaclesFor(currentWorld()).sizes, level: level });
   var scrollX = 0;        // für Hintergrund-Parallax
   var particles = [];
   var dumbbell = null;    // fallende Hantel nach dem Treffer
@@ -373,7 +427,14 @@
     if (L.fx === 'sun') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(150, safeTop + 40, 18, 18); bctx.fillRect(148, safeTop + 42, 22, 14); bctx.fillRect(152, safeTop + 38, 14, 22); }
     if (L.fx === 'moon') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(152, safeTop + 40, 16, 16); bctx.fillRect(150, safeTop + 42, 20, 12); bctx.fillStyle = L.sky[0]; bctx.fillRect(160, safeTop + 38, 12, 14); }
     if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; for (var s = 0; s < 18; s++) bctx.fillRect((s * 53) % C.WORLD_W, safeTop + 20 + (s * 37) % 120, 1, 1); }
-    var top = GROUND - 8; // Oberkante Gehweg = Unterkante Häuser
+    // Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter Rasen, dahinter die Häuser.
+    var WALKH = 30, GRASS = 12;
+    var walkTop = GROUND - 28;
+    var top = walkTop - GRASS; // Unterkante Häuser
+    // Häuser und Bäume kommen in eine eigene Ebene, die blass und leicht durchsichtig über den Himmel gelegt wird
+    var main = bctx;
+    if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
+    bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (housesReady) {
       lampsLit.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
@@ -381,12 +442,13 @@
         for (var h = 0; h < houses.length; h++) {
           var hs = houses[h], hx = hs.x - off + rep2 * streetW;
           if (hx > C.WORLD_W || hx + hs.img.width < 0) continue;
-          bctx.drawImage(hs.img, hx, top - hs.img.height);
+          bctx.drawImage(hs.pale || hs.img, hx, top - hs.img.height);
         }
         var ps = propSprites(w);
         for (var n = 0; n < props.length; n++) {
           var pr = props[n], img = ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
           if (px > C.WORLD_W || px + img.width < 0) continue;
+          if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
           bctx.drawImage(img, px, top - img.height);
           if (pr.kind === 'L') lampsLit.push(px);
         }
@@ -395,6 +457,21 @@
       var fx = Math.floor(scrollX * 0.15) % TILE, nx = Math.floor(scrollX * 0.35) % TILE;
       bctx.drawImage(ly.far, -fx, GROUND - 120); bctx.drawImage(ly.far, TILE - fx, GROUND - 120);
       bctx.drawImage(ly.near, -nx, GROUND - 120); bctx.drawImage(ly.near, TILE - nx, GROUND - 120);
+    }
+    bctx = main;
+    bctx.globalAlpha = BG_ALPHA;
+    bctx.drawImage(layer, 0, 0);
+    bctx.globalAlpha = 1;
+    signsAt.forEach(function (q) { bctx.drawImage(q[0], q[1], top - q[0].height); });
+    signsAt.length = 0;
+    // Rasenstreifen zwischen Häusern und Gehweg
+    {
+      var gc = L.lawn;
+      bctx.fillStyle = gc[0]; bctx.fillRect(0, top, C.WORLD_W, GRASS);
+      bctx.fillStyle = gc[1];
+      var tx = Math.floor(scrollX * 0.85) % 12;
+      for (var t = -tx; t < C.WORLD_W; t += 12) { bctx.fillRect(t + 2, top + 2, 1, 2); bctx.fillRect(t + 7, top + GRASS - 4, 1, 2); bctx.fillRect(t + 10, top + 5, 2, 1); }
+      bctx.fillRect(0, top + GRASS - 1, C.WORLD_W, 1);
     }
     // Nacht: Häuser und Himmel abdunkeln (Platzhalter, bis es Nachtversionen gibt)
     if (L.night) { bctx.fillStyle = 'rgba(16, 18, 48, ' + L.night + ')'; bctx.fillRect(0, 0, C.WORLD_W, top); }
@@ -408,24 +485,25 @@
 
     // Gehweg mit Pflaster, Bordstein, Straße
     var gx = Math.floor(scrollX) % 16;
-    bctx.fillStyle = L.walk; bctx.fillRect(0, top, C.WORLD_W, 20);
+    bctx.fillStyle = L.walk; bctx.fillRect(0, walkTop, C.WORLD_W, WALKH);
     bctx.fillStyle = L.joint;
-    bctx.fillRect(0, top, C.WORLD_W, 1);
-    bctx.fillRect(0, top + 10, C.WORLD_W, 1);
-    for (var x = -gx; x < C.WORLD_W; x += 16) { bctx.fillRect(x, top + 1, 1, 9); bctx.fillRect(x + 8, top + 11, 1, 9); }
+    bctx.fillRect(0, walkTop, C.WORLD_W, 1);
+    bctx.fillRect(0, walkTop + 10, C.WORLD_W, 1);
+    if (WALKH > 20) bctx.fillRect(0, walkTop + 20, C.WORLD_W, 1);
+    for (var x = -gx; x < C.WORLD_W; x += 16) { bctx.fillRect(x, walkTop + 1, 1, 9); bctx.fillRect(x + 8, walkTop + 11, 1, 9); if (WALKH > 20) bctx.fillRect(x, walkTop + 21, 1, 9); }
     if (L.litter) {
       for (var k = 0; k < 9; k++) {
         bctx.fillStyle = L.litter[k % L.litter.length];
         var lx = ((k * 37 - Math.floor(scrollX)) % 216 + 216) % 216;
-        bctx.fillRect(lx, top + 3 + (k * 7) % 15, 2, 1);
+        bctx.fillRect(lx, walkTop + 3 + (k * 7) % 15, 2, 1);
       }
     }
-    bctx.fillStyle = L.mark; bctx.fillRect(0, top + 20, C.WORLD_W, 2);   // Bordstein
-    bctx.fillStyle = L.joint; bctx.fillRect(0, top + 22, C.WORLD_W, 2);
-    bctx.fillStyle = L.road; bctx.fillRect(0, top + 24, C.WORLD_W, VIEW_H - top - 24);
+    bctx.fillStyle = L.mark; bctx.fillRect(0, walkTop + WALKH, C.WORLD_W, 2);   // Bordstein
+    bctx.fillStyle = L.joint; bctx.fillRect(0, walkTop + WALKH + 2, C.WORLD_W, 2);
+    bctx.fillStyle = L.road; bctx.fillRect(0, walkTop + WALKH + 4, C.WORLD_W, VIEW_H - walkTop - WALKH - 4);
     bctx.fillStyle = L.mark;
     var mx = Math.floor(scrollX) % 40;
-    for (var x2 = -mx; x2 < C.WORLD_W; x2 += 40) bctx.fillRect(x2, top + 56, 20, 2); // Mittelstreifen
+    for (var x2 = -mx; x2 < C.WORLD_W; x2 += 40) bctx.fillRect(x2, walkTop + WALKH + 36, 20, 2); // Mittelstreifen
   }
 
   function drawUlli() {
@@ -444,8 +522,9 @@
   function drawObstacles(time) {
     for (var i = 0; i < state.obstacles.length; i++) {
       var o = state.obstacles[i], img;
-      if (o.kind === 'fly') img = SPR.fly[Math.floor(o.age * 10) % 2];
-      else img = SPR[o.kind];
+      var OB = obstaclesFor(currentWorld());
+      if (o.kind === 'fly') img = OB.fly[Math.floor(o.age * 10) % OB.fly.length];
+      else img = OB[o.kind][0];
       var bobY = o.kind === 'fly' ? Math.round(Math.sin(o.age * 8)) : 0;
       bctx.drawImage(img, Math.round(o.x), GROUND - o.y - o.h + bobY);
     }
@@ -475,7 +554,7 @@
     drawText(bctx, 'HI ' + hi, 6, y + 14, 1, col);
     drawText(bctx, G.LEVELS[state.level].name, 6, y + 22, 1, col);
 
-    var mid = Math.round(GROUND * 0.32);
+    var mid = Math.round(GROUND * 0.26);
     var light = '#ffd23c', ink = '#141018';
     var small = dark ? '#ffffff' : '#141018';
     if (state.mode === 'ready') {
@@ -515,6 +594,7 @@
   function frame(now) {
     var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now; acc += dt;
+    state.sizes = obstaclesFor(currentWorld()).sizes;
     while (acc >= STEP) {
       G.step(state, STEP);
       onEvents();
@@ -534,7 +614,7 @@
     ensureAudio();
     var before = state.mode;
     G.press(state);
-    if (before !== 'running' && state.mode === 'running') { dumbbell = null; newRecord = false; }
+    if (before !== 'running' && state.mode === 'running') { dumbbell = null; newRecord = false; if (before === 'over') scrollX = 0; }
     onEvents();
   }
   function up(e) { if (e) e.preventDefault(); G.release(state); }

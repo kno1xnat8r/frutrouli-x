@@ -81,6 +81,20 @@
     ok(G.overlap(G.ulliBox(s), G.obstacleBox(bee)), 'im Sprung');
   });
 
+  test('Welt-Hindernisse: gleiche Rolle wie der Grundsatz (hoch bleibt hoch, niedrig bleibt niedrig)', function () {
+    Object.keys(S.WORLD_OBSTACLES).forEach(function (w) {
+      var own = S.WORLD_OBSTACLES[w];
+      if (own.high) own.high.forEach(function (r) {
+        ok(G.minJumpHeight() < r.length, w + ': kleiner Sprung darf nicht reichen');
+        ok(G.maxJumpHeight() > r.length + 20, w + ': hoher Sprung muss reichen');
+      });
+      if (own.low) own.low.forEach(function (r) { ok(G.minJumpHeight() > r.length, w + ': kleiner Sprung muss reichen'); });
+      Object.keys(own).forEach(function (k) { own[k].forEach(function (r, i) {
+        r.forEach(function (row) { eq(row.length, r[0].length, w + ' ' + k + i); for (var q = 0; q < row.length; q++) ok(row[q] === '.' || S.PALETTE[row[q]], 'Farbe ' + row[q]); });
+      }); });
+    });
+  });
+
   // ---------- Tempo und Stufen (für jede Stufe) ----------
   G.LEVEL_ORDER.forEach(function (name) {
     var L = G.LEVELS[name];
