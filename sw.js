@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '0.4';
+var VERSION = '0.5';
 var CACHE = 'ulli-' + VERSION;
 var ASSETS = [
   './',
@@ -18,7 +18,9 @@ var ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png'
-];
+].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) {
+  return './img/haeuser/sommer/' + (i < 10 ? '0' : '') + i + '.png';
+}));
 
 self.addEventListener('install', function (event) {
   event.waitUntil(

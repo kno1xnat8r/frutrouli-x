@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.4 (Testversion)**
+**Stand: Prototyp 0.5 (Testversion)**
 
 ## Spielregeln
 
@@ -46,6 +46,15 @@ Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
 | Halloween | 15.10.–31.10. (statt Herbst) |
 | Weihnachten | 01.12.–26.12. |
 
+## Straße und Häuser
+
+Ulli läuft auf einem Gehweg vor einer Häuserzeile. Die 11 Häuser wurden einzeln mit ChatGPT erzeugt
+(Originale in `haeuser/`) und mit `tools/haeuser.py` freigestellt und auf Spielgröße gebracht
+(`img/haeuser/sommer/`). Die Reihenfolge entspricht den Dateinamen, nach dem letzten Haus beginnt die
+Straße wieder von vorn. Beim Start steht Haus 6 hinter Ulli.
+
+Die Höhe jedes Hauses im Spiel steht in `tools/haeuser.py` (Tabelle `H`).
+
 ## Testversion
 
 In der Testversion (`DEV = true` in `js/app.js`) gibt es auf dem Startbildschirm den gelben Knopf
@@ -68,6 +77,9 @@ Zusätzlich im Browser:
 | `js/app.js` | Zeichnen, Eingabe, 8-bit-Töne (Web Audio), Speichern in `localStorage` |
 | `sw.js` | Service Worker (Cache-First, Versionsnummer im Cache-Namen) |
 | `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
+| `img/haeuser/sommer/` | Häuser im Spiel (freigestellt, Spielgröße) |
+| `haeuser/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
+| `tools/haeuser.py` | Aufbereitung der Häuser |
 | `icons/` | App-Icons |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |
 
@@ -87,4 +99,4 @@ lädt die neue Version beim nächsten oder übernächsten Start.
 ## Herkunft der Grafiken
 
 Ulli wurde nach einer mit ChatGPT erzeugten Vorlage von Hand als Pixel-Art (28×40) nachgezeichnet, mit kürzeren Haaren.
-Hindernisse, Hintergründe und Töne sind im Code erzeugt.
+Die Häuser wurden mit ChatGPT erzeugt. Hindernisse, Himmel, Gehweg und Töne sind im Code erzeugt.
