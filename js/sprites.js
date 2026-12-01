@@ -332,6 +332,20 @@
     '.KK.....KK.'
   ];
 
+  // Rote Christbaumkugel (fliegt an Weihnachten; rot, damit sie sich von den gelben Fenstern abhebt)
+  var BAUBLE = [
+    '....K....',
+    '...KLK...',
+    '..KKKKK..',
+    '.KRRRRRK.',
+    'KRWWRRRRK',
+    'KRWRRRRRK',
+    'KRRRRRRrK',
+    'KRRRRRrrK',
+    '.KRRrrrK.',
+    '..KKKKK..'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -345,7 +359,7 @@
     WORLD_OBSTACLES: {
       herbst: { low: [PUDDLE], high: [LEAFPILE] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
-      weihnachten: { low: [GIFT], high: [XMASTREE], fly: [STAR1, STAR2] }
+      weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] }
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 2.0 (Testversion)**
+**Stand: Prototyp 2.1 (Testversion)**
 
 ## Spielregeln
 
@@ -53,7 +53,7 @@ Einzelne Welten ersetzen einzelne Hindernisse (`WORLD_OBSTACLES` in `js/sprites.
 
 - Herbst: Pfütze statt Maulwurfshügel, Laubhaufen statt Baumstumpf. Läuft Ulli in die Pfütze, spritzt es und er fällt.
 - Winter: Eisplatte statt Maulwurfshügel (Ulli rutscht und fällt), Schneemann (hoch), Schneeball (fliegt).
-- Weihnachten: Geschenk (niedrig), Tannenbaum (hoch), Stern (fliegt).
+- Weihnachten: Geschenk (niedrig), Tannenbaum (hoch), rote Christbaumkugel (fliegt; rot, damit sie sich von den gelben Fenstern abhebt).
 
 ## Straße und Häuser
 
@@ -62,8 +62,10 @@ je einmal im Sommer und einmal verschneit (Originale in `haeuser/` und `haeuser-
 `tools/haeuser.py` freigestellt und auf Spielgröße gebracht (`img/haeuser/sommer/`, `img/haeuser/winter/`).
 Beide Versionen werden mit demselben Ausschnitt verarbeitet und sind deshalb gleich groß.
 Frühling bis Halloween nutzen die Sommerhäuser, Winter und Weihnachten die verschneiten.
-Nachts (Halloween, Weihnachten) leuchten etwa drei Viertel der Fenster, an Weihnachten tragen die
-kahlen Bäume Lichterketten. Die Reihenfolge entspricht den Dateinamen, nach dem letzten Haus beginnt die
+Für Weihnachten gibt es eine eigene Nachtversion je Haus von ChatGPT (`haeuser-weihnachten/` →
+`img/haeuser/weihnachten/`, mit `tools/haeuser.py` als viertem Ordner). Fehlt sie für ein Haus, nimmt das
+Spiel die Winterversion, dunkelt sie ab und lässt etwa drei Viertel der Fenster leuchten (an Halloween orange).
+An Weihnachten tragen die kahlen Bäume Lichterketten. Die Reihenfolge entspricht den Dateinamen, nach dem letzten Haus beginnt die
 Straße wieder von vorn. Zwischen Haus 11 und Haus 1 ist das Straßenende mit dem Schild „Buschmühlenweg“;
 jede Runde beginnt dort.
 

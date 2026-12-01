@@ -1,8 +1,9 @@
 # Schneidet die ChatGPT-Häuser aus und rechnet sie auf Spielgröße herunter.
 # Sommer- und Winterbild eines Hauses werden mit demselben Ausschnitt und Maßstab verarbeitet,
 # damit beide Versionen exakt gleich groß sind und an derselben Stelle stehen.
-# Aufruf: python3 tools/haeuser.py <Sommer-Ordner> <Winter-Ordner> img/haeuser
-#   (Dateien jeweils 01.png .. 11.png)
+# Aufruf: python3 tools/haeuser.py <Sommer-Ordner> <Winter-Ordner> img/haeuser [<Weihnachts-Ordner>]
+#   (Dateien jeweils 01.png .. 11.png; Weihnachten ist optional und wird auf die Größe der
+#    Winterversion gebracht, fehlende Häuser werden übersprungen)
 import sys, os, numpy as np
 from PIL import Image
 from collections import deque
@@ -58,3 +59,20 @@ for i in range(1, 12):
     s1 = shrink(a_s, m_s, box, scale, f'{dst}/sommer/{i:02d}.png')
     s2 = shrink(a_w, m_w, box, scale, f'{dst}/winter/{i:02d}.png')
     print(i, s1, s2)
+
+# Weihnachten (Nachtversion von ChatGPT): eigener Ausschnitt, danach exakt auf die Größe der Winterversion
+if len(sys.argv) > 4:
+    src_x = sys.argv[4]
+    os.makedirs(dst + '/weihnachten', exist_ok=True)
+    for i in range(1, 12):
+        f = f'{src_x}/{i:02d}.png'
+        if not os.path.exists(f):
+            print(i, 'Weihnachten fehlt'); continue
+        a_x = np.array(Image.open(f).convert('RGB'))
+        m_x = bgmask(a_x); bx = bbox(m_x)
+        ref = Image.open(f'{dst}/winter/{i:02d}.png')
+        out = f'{dst}/weihnachten/{i:02d}.png'
+        shrink(a_x, m_x, bx, ref.height / (bx[1] - bx[0]), out)
+        im = Image.open(out)
+        if im.size != ref.size: im.resize(ref.size, Image.NEAREST).save(out)
+        print(i, 'Weihnachten', ref.size)
