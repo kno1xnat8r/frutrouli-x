@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.3';
+  var VERSION = '2.4';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -97,7 +97,8 @@
   // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)
   var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74, X: 64 };
   // Besonderheiten einzelner Häuser: Zaun im Vorgarten mit Tor und Weg zur Haustür (Tor bei Anteil der Hausbreite)
-  var HOUSE_EXTRA = { 6: { fence: true, gate: 0.5 } };
+  // waver: Anteil der Hausbreite, an dem die winkende Frau im Vorgarten steht
+  var HOUSE_EXTRA = { 3: { waver: 0.3 }, 6: { fence: true, gate: 0.5 } };
   var SIGN_X = 100;             // beim Start steht das Straßenschild an dieser Bildschirmposition
   // Häuser-Versionen: Sommer (Frühling bis Halloween) und Winter (Winter, Weihnachten); gleiche Größe
   // Weihnachten: eigene Nachtversion von ChatGPT, falls vorhanden (sonst Winterhäuser mit Lichtern aus dem Code)
@@ -502,7 +503,13 @@
     return c;
   }
   var GROUND_TUCK = 6;
-  var propCache = {}, nightHouses = [], frontAt = [], glowAt = [], lampsLit = [], signsAt = [], drivesAt = [], plazasAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
+  var WAVER_SPR = S.WAVER.map(makeSprite);
+  var WAVER_NIGHT = WAVER_SPR.map(function (src) {
+    var c = document.createElement('canvas'); c.width = src.width; c.height = src.height; var x = c.getContext('2d');
+    x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(16, 18, 48, 0.3)'; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  });
+  var propCache = {}, nightHouses = [], frontAt = [], wavers = [], glowAt = [], lampsLit = [], signsAt = [], drivesAt = [], plazasAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
   // damit Ulli und die Hindernisse sich abheben
@@ -787,7 +794,7 @@
     if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (housesReady) {
-      lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
+      lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; wavers.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
         var psBack = propSprites(w);
@@ -806,6 +813,7 @@
           else bctx.drawImage(hs.pale[set] || hs.img, hx, top - hs.img.height);
           if (L.lit && !nativeNight) { var lc = lightsCanvas(hs.lights[set], L.lit); if (lc) glowAt.push([lc, hx, top - hs.img.height]); }
           var ex = HOUSE_EXTRA[h + 1];
+          if (ex && ex.waver) wavers.push(hx + Math.round(hs.img.width * ex.waver));
           if (ex && ex.fence) {
             var fw = hs.img.width + 8, gx = Math.round(hs.img.width * ex.gate) + 4, ps0 = propSprites(w);
             if (!ps0.fences[h]) ps0.fences[h] = pale(makeFence(fw, gx, L.tree.snow));
@@ -909,6 +917,9 @@
       bctx.globalAlpha = 1;
       for (var fi = 0; fi < frontAt.length; fi++) bctx.drawImage(frontAt[fi][0], frontAt[fi][1], frontAt[fi][2]);
     }
+    // Winkende Frau steht im Vorgarten vor Haus 3 (vor dem Haus, hinter Ullis Gehweg)
+    var wf = Math.floor(performance.now() / 380) % 2, wset = L.night >= 0.4 ? WAVER_NIGHT : WAVER_SPR;
+    for (var wi = 0; wi < wavers.length; wi++) bctx.drawImage(wset[wf], wavers[wi], top + 5 - wset[wf].height);
     for (var gi = 0; gi < glowAt.length; gi++) bctx.drawImage(glowAt[gi][0], glowAt[gi][1], glowAt[gi][2]);
     if (L.night >= 0.4) { // Laternen leuchten über der Abdunkelung
       for (var li = 0; li < lampsLit.length; li++) {

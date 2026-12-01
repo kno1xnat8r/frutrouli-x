@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 2.3 (Testversion)**
+**Stand: Prototyp 2.4 (Testversion)**
 
 ## Spielregeln
 
@@ -82,7 +82,7 @@ Zwischen den Häusern stehen Bäume, Büsche, Laternen, Mülltonnen, Einfahrten 
 ein Fahrrad und eine Katze auf den Mülltonnen. Zwischen Haus 3 und 4 drei Garagen mit Fahrspuren im Rasen und rotem Lieferwagen, zwischen 4 und 5 eine
 Treppe, die zwischen Bäumen einen Hang hinaufführt, davor ein halbrunder Platz mit Steinmauer, zwischen 5 und 6 eine Einfahrt mit dunklem SUV (von vorn),
 die von einer gelben Tonne blockiert wird,
-eine Bushaltestelle zwischen Haus 8 und 9, vor Haus 6 ein Metallzaun in Anthrazit mit Tor und Weg zur Tür.
+eine Bushaltestelle zwischen Haus 8 und 9, vor Haus 6 ein Metallzaun in Anthrazit mit Tor und Weg zur Tür, vor Haus 3 eine winkende Frau.
 Zwischen Haus 11 und Haus 1 ist die größte Lücke. Sie sind im Code gezeichnet und ändern sich mit der
 Welt (Blüten im Frühling, grün im Sommer, bunt im Herbst, kahl und verschneit im Winter, leuchtende Laternen
 nachts). Breite und Inhalt jeder Lücke stehen in `js/app.js` in der Tabelle `GAPS`.

@@ -29,7 +29,11 @@
     i: '#e8f6ff', // Eis Glanz
     c: '#f08a2a', // Karottennase
     q: '#2e8a3e', // Tanne
-    w: '#fffbe0'  // Stern Funkeln
+    w: '#fffbe0', // Stern Funkeln
+    H: '#a8481e', // Haare der winkenden Frau
+    h: '#7a3010', // Haare dunkel
+    J: '#3e62a8', // Jeans
+    j: '#2c4a88'  // Jeans dunkel
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -367,11 +371,58 @@
     '..KKKKK..'
   ];
 
+  // Winkende Frau vor Haus 3 (zwei Bilder: Arm oben, Arm leicht nach außen), nach ChatGPT-Vorlage nachgezeichnet
+  var WAVER = [
+    [
+      '..KK..KKKK....',
+      '.KSSK.KHHHHK..',
+      '.KSSKKHHHHHHK.',
+      '..KSKKHhhhhHK.',
+      '..KTKKHSSSSHHK',
+      '..KTKHKKSKSHHK',
+      '..KTKHSSSSSHHK',
+      '...KTKKSSSKHHK',
+      '...KTTKWKWKTHK',
+      '....KTTWTWTTTK',
+      '....KTTTTTTTK.',
+      '....KTTTTTTSK.',
+      '....KJJJjJJKK.',
+      '....KJJJjJJK..',
+      '....KJJKKJJK..',
+      '....KJJK.KJJK.',
+      '....KJJK.KJJK.',
+      '...KWWGK.KWWGK',
+      '...KKKKK.KKKKK'
+    ],
+    [
+      '......KKKK....',
+      'KK...KHHHHK...',
+      'KSSK.KHHHHHHK.',
+      '.KSSKHHhhhhHK.',
+      '..KTKKHSSSSHHK',
+      '..KTKHKKSKSHHK',
+      '..KTKHSSSSSHHK',
+      '...KTKKSSSKHHK',
+      '...KTTKWKWKTHK',
+      '....KTTWTWTTTK',
+      '....KTTTTTTTK.',
+      '....KTTTTTTSK.',
+      '....KJJJjJJKK.',
+      '....KJJJjJJK..',
+      '....KJJKKJJK..',
+      '....KJJK.KJJK.',
+      '....KJJK.KJJK.',
+      '...KWWGK.KWWGK',
+      '...KKKKK.KKKKK'
+    ]
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
     ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,
+    WAVER: WAVER,
     // Grundsatz für alle Welten; einzelne Welten ersetzen einzelne Hindernisse
     OBSTACLES: {
       low: [MOLEHILL],
