@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.6';
+  var VERSION = '1.7';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -80,14 +80,15 @@
   // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen,
   // E = Einfahrt mit Garage, C = Einfahrt mit Auto (und gelber Tonne davor), Z = Gartenzwerg,
   // K = Katze auf den Mülltonnen, F = Fahrrad, P = Bushaltestelle,
-  // W = drei Garagen nebeneinander mit Fahrspuren im Rasen und rotem Lieferwagen davor
+  // W = drei Garagen nebeneinander mit Fahrspuren im Rasen und rotem Lieferwagen davor,
+  // X = Treppe, die zwischen Bäumen einen Hang hinaufführt
   var GAPS = [
-    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [60, 'LYb'], [66, 'bC'], [78, 'BKL'],
+    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [88, 'bXY'], [66, 'bC'], [78, 'BKL'],
     [60, 'bFh'], [92, 'bPL'], [50, 'hZ'], [66, 'LbB'],
     [170, 'bhSZB']  // nach Haus 11: größte Lücke, Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
   ];
   // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)
-  var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74 };
+  var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74, X: 64 };
   // Besonderheiten einzelner Häuser: Zaun im Vorgarten mit Tor und Weg zur Haustür (Tor bei Anteil der Hausbreite)
   var HOUSE_EXTRA = { 6: { fence: true, gate: 0.5 } };
   var SIGN_X = 100;             // beim Start steht das Straßenschild an dieser Bildschirmposition
@@ -275,6 +276,59 @@
     return c;
   }
 
+  // Treppe den Berg hinauf (wie auf dem Foto): bewaldeter Hang, Treppe mit Absätzen, die nach hinten
+  // schmaler wird, Geländer rechts, niedrige Steinmauern unten, Laterne und Schild
+  function makeStairs(st) {
+    var W = 64, H = 64, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    var leaf = st.kind === 'bare' ? ['#6a6a62', '#58584e', '#46463e'] : st.c;
+    if (st.kind === 'leaf' && st.c[0] === '#ffd6e8') leaf = ['#8fd45a', '#5aa83c', '#2f6e2c']; // Hang bleibt grün
+    // Hang mit Bäumen: Grundfläche, darauf einzelne Baumkronen mit Licht von links oben
+    function ridgeAt(xx) { return 10 + 18 * Math.pow(Math.abs(xx - 32) / 32, 1.4) - 4 * Math.sin(xx * 0.5); }
+    for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+      if (yy < ridgeAt(xx)) continue;
+      x.fillStyle = leaf[2]; x.fillRect(xx, yy, 1, 1);
+    }
+    var crowns = [[6, 30, 7], [14, 22, 7], [22, 14, 6], [44, 14, 6], [51, 22, 7], [58, 30, 7], [4, 44, 8], [18, 36, 7], [46, 36, 7], [60, 44, 8], [12, 52, 7], [52, 52, 7]];
+    crowns.forEach(function (q) {
+      for (var yy2 = q[1] - q[2]; yy2 <= q[1] + q[2]; yy2++) for (var xx2 = q[0] - q[2]; xx2 <= q[0] + q[2]; xx2++) {
+        if (xx2 < 0 || xx2 >= W || yy2 < 0 || yy2 >= H) continue;
+        var d = Math.hypot(xx2 - q[0], yy2 - q[1]); if (d > q[2]) continue;
+        var l = (xx2 - q[0]) + (yy2 - q[1]);
+        x.fillStyle = d > q[2] - 1 ? '#141018' : l < -q[2] * 0.4 ? leaf[0] : l > q[2] * 0.4 ? leaf[2] : leaf[1];
+        if (hash(xx2 * 31 + yy2 * 17) > 0.94) x.fillStyle = leaf[0];
+        x.fillRect(xx2, yy2, 1, 1);
+      }
+    });
+    if (st.snow) for (var sx = 0; sx < W; sx++) {
+      x.fillStyle = st.snow; x.fillRect(sx, Math.ceil(ridgeAt(sx)), 1, 2);
+    }
+    // Treppe: unten breit, oben schmal, mit zwei Absätzen
+    for (var y = H - 1; y >= 8; y--) {
+      var t = (H - 1 - y) / (H - 9), half = Math.round(12 - 8 * t), landing = (t > 0.3 && t < 0.4) || (t > 0.64 && t < 0.72);
+      x.fillStyle = '#141018'; x.fillRect(32 - half - 1, y, 2 * half + 2, 1);
+      x.fillStyle = (!landing && (H - y) % 3 === 0) ? '#8e8980' : (st.snow ? '#e6eef6' : '#c4bfb4');
+      x.fillRect(32 - half, y, 2 * half, 1);
+      // Geländer rechts
+      if (y % 1 === 0) { x.fillStyle = '#e0dcd2'; x.fillRect(32 + half + 2, y - 4, 1, 1); if (y % 6 === 0) x.fillRect(32 + half + 2, y - 4, 1, 4); }
+    }
+    // niedrige Steinmauern unten links und rechts
+    [[0, 22], [42, 64]].forEach(function (seg) {
+      for (var mx = seg[0]; mx < seg[1]; mx++) {
+        var my = H - 7 + Math.round(2 * Math.sin((mx - seg[0]) / (seg[1] - seg[0]) * Math.PI));
+        x.fillStyle = '#141018'; x.fillRect(mx, my - 1, 1, 1);
+        x.fillStyle = (mx % 5 === 0) ? '#7a7468' : '#a8a194'; x.fillRect(mx, my, 1, H - my);
+        x.fillStyle = '#8a8478'; x.fillRect(mx, my + 3, 1, 1);
+        if (st.snow) { x.fillStyle = st.snow; x.fillRect(mx, my - 1, 1, 1); }
+      }
+    });
+    // Laterne und Schild
+    x.fillStyle = '#3e4048'; x.fillRect(16, 14, 2, H - 14); x.fillStyle = '#141018'; x.fillRect(14, 11, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(15, 12, 4, 2);
+    x.fillStyle = '#5a5c64'; x.fillRect(8, 36, 1, H - 36);
+    x.fillStyle = '#141018'; x.fillRect(4, 30, 9, 8); x.fillStyle = '#f2f0ea'; x.fillRect(5, 31, 7, 6);
+    x.fillStyle = '#8a8a92'; x.fillRect(6, 32, 5, 1); x.fillRect(6, 34, 4, 1);
+    return c;
+  }
+
   // Metallzaun in Anthrazit wie auf dem Foto: Pfosten, oben und unten ein Riegel, senkrechte Stäbe,
   // in der Mitte eine Reihe kleiner Rauten als Verzierung. Beim Weg zur Haustür ein geschlossenes Tor.
   function makeFence(W, gateX, snow) {
@@ -425,7 +479,7 @@
         M: pale(makeBins([LID.black], L.tree.snow)), T: pale(makeBins([LID.black, LID.blue], L.tree.snow)),
         Y: pale(makeBins([LID.yellow], L.tree.snow)), R: pale(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)),
         E: pale(makeGarage(L.tree.snow)), Z: pale(makeGnome()), K: pale(makeCatBins(L.tree.snow)), F: pale(makeBike()),
-        P: pale(makeBusStop(L.tree.snow)), C: pale(makeCar()), V: pale(makeCar(true)), W: pale(makeGarageRow(L.tree.snow)),
+        P: pale(makeBusStop(L.tree.snow)), C: pale(makeCar()), V: pale(makeCar(true)), W: pale(makeGarageRow(L.tree.snow)), X: pale(makeStairs(L.tree)),
         G: makeYellowBin(L.tree.snow), fences: {} };
     }
     return propCache[w];
@@ -677,6 +731,7 @@
           if (pr.kind === 'L') lampsLit.push(px);
           if (pr.kind === 'E') drivesAt.push(px + 6);
           if (pr.kind === 'C') { drivesAt.push(px + 8); binsAt.push(px + 8 + 6); carsAt.push([px + 7, 'C']); } // Auto auf dem Pflaster, gelbe Tonne vorn
+          if (pr.kind === 'X') drivesAt.push(px + 32 - 12);   // gepflasterter Platz vor der Treppe
           if (pr.kind === 'W') {
             GARAGE_DOORS.forEach(function (d) { tracksAt.push(px + d); });
             carsAt.push([px + GARAGE_DOORS[2] - 13, 'V']);                   // roter Lieferwagen vor der rechten Garage
