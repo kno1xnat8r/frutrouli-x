@@ -421,7 +421,10 @@
   function waverXmas(rows, frame) {
     var W = 18, out = rows.map(function (r) { return (r + '....').slice(0, W).split(''); });
     // drei Zeilen oben für das Geweih
-    var antlers = ['....A.A..A.A......', '....AAA..AAA......', '......A..A........']; // Stangen sitzen direkt auf dem Kopf
+    // Geweih wackelt im Takt: im zweiten Bild neigen sich beide Stangen nach außen (Stangen sitzen auf dem Kopf)
+    var antlers = frame === 0
+      ? ['....A.A..A.A......', '....AAA..AAA......', '......A..A........']
+      : ['...A.A....A.A.....', '...AAA....AAA.....', '.....A....A.......'];
     out = antlers.map(function (r) { return r.split(''); }).concat(out);
     // Tasse rechts neben der Hand, rot, oben dunkelroter Glühwein, Henkel rechts
     var mug = ['KKKK', 'KBBK', 'KRRKK', 'KRRK.', 'KKKK'];
