@@ -26,7 +26,10 @@
     P: '#5f86aa', // Pfütze
     p: '#b4d2ea', // Pfütze Glanz
     I: '#a8d4f0', // Eis
-    i: '#e8f6ff'  // Eis Glanz
+    i: '#e8f6ff', // Eis Glanz
+    c: '#f08a2a', // Karottennase
+    q: '#2e8a3e', // Tanne
+    w: '#fffbe0'  // Stern Funkeln
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -231,6 +234,104 @@
     '.KKKKKKKKKKKKKKKKKKKK.'
   ];
 
+  // ---------- Hindernisse Winter (hoch, fliegend) und Weihnachten ----------
+  var SNOWMAN = [
+    '.....KKKKKK.....',
+    '....KDDDDDDK....',
+    '....KDDDDDDK....',
+    '...KKKKKKKKKK...',
+    '....KWWWWWWK....',
+    '...KWWKWWKWWK...',
+    '...KWWWWWWWWK...',
+    '...KWWWccWWWK...',
+    '....KWWWWWWK....',
+    '...KRRRRRRRRK...',
+    '..KWWWRRWWWWWK..',
+    '.KWWWWWRWWWWWWK.',
+    '.KWWWWWWKWWWWWK.',
+    'KWWWWWWWWWWWWWWK',
+    'KWWWWWWWKWWWWWWK',
+    '.KWWWWWWWWWWWWK.',
+    '..KWWWWWWWWWWK..',
+    '.KWWWWWWWWWWWWK.',
+    'KWWWWWWWKWWWWWWK',
+    'KWWWWWWWWWWWWWWK',
+    'KWWWWWWWKWWWWWWK',
+    'KWWWWWWWWWWWWWWK',
+    '.KWWWWWWWWWWWWK.',
+    '..KKKKKKKKKKKK..'
+  ];
+  var SNOWBALL = [
+    '..KKKK..',
+    '.KWWWWK.',
+    'KWWWWLWK',
+    'KWWWWWLK',
+    'KWWWWWLK',
+    'KWWWLLLK',
+    '.KLLLLK.',
+    '..KKKK..'
+  ];
+  var GIFT = [
+    '.....KK.KK....',
+    '....KYYKYYK...',
+    '.....KKYKK....',
+    'KKKKKKKYKKKKKK',
+    'KRRRRRKYKRRRRK',
+    'KKKKKKKYKKKKKK',
+    '.KRRRRKYKRRRK.',
+    '.KRRRRKYKRRRK.',
+    '.KRRRRKYKRRRK.',
+    '.KRRRRKYKRRRK.',
+    '.KKKKKKKKKKKK.'
+  ];
+  var XMASTREE = [
+    '.......KK.......',
+    '......KYYK......',
+    '.......KK.......',
+    '......KqqK......',
+    '.....KqqqqK.....',
+    '....KqqRqqqK....',
+    '.....KqqqqK.....',
+    '....KqqqqqqK....',
+    '...KqqqqqYqqK...',
+    '..KqqqqqqqqqqK..',
+    '....KqqqqqqK....',
+    '...KqqRqqqqqK...',
+    '..KqqqqqqqqqqK..',
+    '.KqqqqqqqYqqqqK.',
+    '..KKqqqqqqqqKK..',
+    '...KqqqqqqqqK...',
+    '..KqqqqqRqqqqK..',
+    '.KqqYqqqqqqqqqK.',
+    'KqqqqqqqqqqRqqqK',
+    'KKKKKKKKKKKKKKKK',
+    '......KNNK......',
+    '......KNNK......',
+    '....KKKKKKKK....',
+    '....KRRRRRRK....',
+    '....KKKKKKKK....'
+  ];
+  var STAR1 = [
+    '.....K.....',
+    '....KYK....',
+    'KKKKYYYKKKK',
+    '.KYYYYYYYK.',
+    '..KYYYYYK..',
+    '..KYYKYYK..',
+    '.KYK...KYK.',
+    '.KK.....KK.'
+  ];
+  var STAR2 = [
+    '.....K.....',
+    '....KwK....',
+    'KKKKYwYKKKK',
+    '.KYYYwYYYK.',
+    '..KYYYYYK..',
+    '..KYYKYYK..',
+    '.KYK...KYK.',
+    '.KK.....KK.'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -243,7 +344,8 @@
     },
     WORLD_OBSTACLES: {
       herbst: { low: [PUDDLE], high: [LEAFPILE] },
-      winter: { low: [ICE] }
+      winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
+      weihnachten: { low: [GIFT], high: [XMASTREE], fly: [STAR1, STAR2] }
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 1.9 (Testversion)**
+**Stand: Prototyp 2.0 (Testversion)**
 
 ## Spielregeln
 
@@ -52,13 +52,18 @@ Grundsatz (alle Welten): Maulwurfshügel (niedrig), Baumstumpf (hoch), Biene (fl
 Einzelne Welten ersetzen einzelne Hindernisse (`WORLD_OBSTACLES` in `js/sprites.js`):
 
 - Herbst: Pfütze statt Maulwurfshügel, Laubhaufen statt Baumstumpf. Läuft Ulli in die Pfütze, spritzt es und er fällt.
-- Winter: Eisplatte statt Maulwurfshügel. Läuft Ulli aufs Eis, rutscht er noch ein Stück und fällt.
+- Winter: Eisplatte statt Maulwurfshügel (Ulli rutscht und fällt), Schneemann (hoch), Schneeball (fliegt).
+- Weihnachten: Geschenk (niedrig), Tannenbaum (hoch), Stern (fliegt).
 
 ## Straße und Häuser
 
-Ulli läuft auf einem Gehweg vor einer Häuserzeile. Die 11 Häuser wurden einzeln mit ChatGPT erzeugt
-(Originale in `haeuser/`) und mit `tools/haeuser.py` freigestellt und auf Spielgröße gebracht
-(`img/haeuser/sommer/`). Die Reihenfolge entspricht den Dateinamen, nach dem letzten Haus beginnt die
+Ulli läuft auf einem Gehweg vor einer Häuserzeile. Die 11 Häuser wurden einzeln mit ChatGPT erzeugt,
+je einmal im Sommer und einmal verschneit (Originale in `haeuser/` und `haeuser-winter/`), und mit
+`tools/haeuser.py` freigestellt und auf Spielgröße gebracht (`img/haeuser/sommer/`, `img/haeuser/winter/`).
+Beide Versionen werden mit demselben Ausschnitt verarbeitet und sind deshalb gleich groß.
+Frühling bis Halloween nutzen die Sommerhäuser, Winter und Weihnachten die verschneiten.
+Nachts (Halloween, Weihnachten) leuchten etwa drei Viertel der Fenster, an Weihnachten tragen die
+kahlen Bäume Lichterketten. Die Reihenfolge entspricht den Dateinamen, nach dem letzten Haus beginnt die
 Straße wieder von vorn. Zwischen Haus 11 und Haus 1 ist das Straßenende mit dem Schild „Buschmühlenweg“;
 jede Runde beginnt dort.
 
@@ -102,8 +107,8 @@ Zusätzlich im Browser:
 | `js/app.js` | Zeichnen, Eingabe, 8-bit-Töne (Web Audio), Speichern in `localStorage` |
 | `sw.js` | Service Worker (Cache-First, Versionsnummer im Cache-Namen) |
 | `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
-| `img/haeuser/sommer/` | Häuser im Spiel (freigestellt, Spielgröße) |
-| `haeuser/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
+| `img/haeuser/sommer/`, `img/haeuser/winter/` | Häuser im Spiel (freigestellt, Spielgröße) |
+| `haeuser/`, `haeuser-winter/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
 | `tools/haeuser.py` | Aufbereitung der Häuser |
 | `icons/` | App-Icons |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |

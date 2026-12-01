@@ -38,6 +38,13 @@
     check('Hantel', S.DUMBBELL);
     ['low', 'high', 'fly'].forEach(function (k) { S.OBSTACLES[k].forEach(function (r, i) { check(k + i, r); }); });
   });
+  test('Palette: kein Farbbuchstabe ist doppelt vergeben', function () {
+    if (!isNode) return;
+    var src = require('fs').readFileSync(__dirname + '/../js/sprites.js', 'utf8');
+    var block = src.slice(src.indexOf('var PALETTE = {'), src.indexOf('};', src.indexOf('var PALETTE = {')));
+    var keys = (block.match(/^\s+(\w):/gm) || []).map(function (k) { return k.trim()[0]; });
+    keys.forEach(function (k, i) { ok(keys.indexOf(k) === i, 'Buchstabe ' + k + ' doppelt'); });
+  });
   test('Ulli-Frames sind 28 breit und 40 hoch (Sprung kürzer)', function () {
     eq(S.ULLI.run1.length, C.ULLI_H); eq(S.ULLI.run2.length, C.ULLI_H); eq(S.ULLI.hit.length, C.ULLI_H);
     eq(S.ULLI.run1[0].length, C.ULLI_W);
