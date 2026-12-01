@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.7';
+  var VERSION = '1.8';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -83,7 +83,7 @@
   // W = drei Garagen nebeneinander mit Fahrspuren im Rasen und rotem Lieferwagen davor,
   // X = Treppe, die zwischen Bäumen einen Hang hinaufführt
   var GAPS = [
-    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [88, 'bXY'], [66, 'bC'], [78, 'BKL'],
+    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [96, 'XY'], [66, 'bC'], [78, 'BKL'],
     [60, 'bFh'], [92, 'bPL'], [50, 'hZ'], [66, 'LbB'],
     [170, 'bhSZB']  // nach Haus 11: größte Lücke, Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
   ];
@@ -311,16 +311,6 @@
       // Geländer rechts
       if (y % 1 === 0) { x.fillStyle = '#e0dcd2'; x.fillRect(32 + half + 2, y - 4, 1, 1); if (y % 6 === 0) x.fillRect(32 + half + 2, y - 4, 1, 4); }
     }
-    // niedrige Steinmauern unten links und rechts
-    [[0, 22], [42, 64]].forEach(function (seg) {
-      for (var mx = seg[0]; mx < seg[1]; mx++) {
-        var my = H - 7 + Math.round(2 * Math.sin((mx - seg[0]) / (seg[1] - seg[0]) * Math.PI));
-        x.fillStyle = '#141018'; x.fillRect(mx, my - 1, 1, 1);
-        x.fillStyle = (mx % 5 === 0) ? '#7a7468' : '#a8a194'; x.fillRect(mx, my, 1, H - my);
-        x.fillStyle = '#8a8478'; x.fillRect(mx, my + 3, 1, 1);
-        if (st.snow) { x.fillStyle = st.snow; x.fillRect(mx, my - 1, 1, 1); }
-      }
-    });
     // Laterne und Schild
     x.fillStyle = '#3e4048'; x.fillRect(16, 14, 2, H - 14); x.fillStyle = '#141018'; x.fillRect(14, 11, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(15, 12, 4, 2);
     x.fillStyle = '#5a5c64'; x.fillRect(8, 36, 1, H - 36);
@@ -423,7 +413,7 @@
     x.fillStyle = '#2c2834'; x.fillRect(2, 1, 5, 1);
     return c;
   }
-  var propCache = {}, lampsLit = [], signsAt = [], drivesAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
+  var propCache = {}, lampsLit = [], signsAt = [], drivesAt = [], plazasAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
   // damit Ulli und die Hindernisse sich abheben
@@ -707,7 +697,7 @@
     if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (housesReady) {
-      lampsLit.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
+      lampsLit.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
         for (var h = 0; h < houses.length; h++) {
@@ -731,7 +721,7 @@
           if (pr.kind === 'L') lampsLit.push(px);
           if (pr.kind === 'E') drivesAt.push(px + 6);
           if (pr.kind === 'C') { drivesAt.push(px + 8); binsAt.push(px + 8 + 6); carsAt.push([px + 7, 'C']); } // Auto auf dem Pflaster, gelbe Tonne vorn
-          if (pr.kind === 'X') drivesAt.push(px + 32 - 12);   // gepflasterter Platz vor der Treppe
+          if (pr.kind === 'X') plazasAt.push(px + 32);   // halbrunder Platz vor der Treppe
           if (pr.kind === 'W') {
             GARAGE_DOORS.forEach(function (d) { tracksAt.push(px + d); });
             carsAt.push([px + GARAGE_DOORS[2] - 13, 'V']);                   // roter Lieferwagen vor der rechten Garage
@@ -757,6 +747,20 @@
       var tx = Math.floor(scrollX * 0.85) % 12;
       for (var t = -tx; t < C.WORLD_W; t += 12) { bctx.fillRect(t + 2, top + 2, 1, 2); bctx.fillRect(t + 7, top + GRASS - 4, 1, 2); bctx.fillRect(t + 10, top + 5, 2, 1); }
       bctx.fillRect(0, top + GRASS - 1, C.WORLD_W, 1);
+      // Halbrunder gepflasterter Platz vor der Treppe, eingefasst von einer niedrigen Steinmauer
+      // (von oben gesehen ein Halbkreis, hier in Perspektive: hinten so breit wie die Treppe, vorn am Gehweg am breitesten)
+      for (var qi = 0; qi < plazasAt.length; qi++) {
+        var pc = plazasAt[qi];
+        for (var gy2 = 0; gy2 < GRASS; gy2++) {
+          var k2 = (gy2 + 1) / GRASS, half2 = Math.round(12 + 22 * Math.sqrt(1 - (1 - k2) * (1 - k2)));
+          bctx.fillStyle = (gy2 % 5 === 4) ? L.joint : L.walk; bctx.fillRect(pc - half2, top + gy2, 2 * half2, 1);
+          // Mauer am Rand: 2 Pixel Stein, oben dunkle Kante
+          var stone = L.tree.snow ? '#c8d0da' : '#a8a194';
+          bctx.fillStyle = stone; bctx.fillRect(pc - half2 - 3, top + gy2, 3, 1); bctx.fillRect(pc + half2, top + gy2, 3, 1);
+          bctx.fillStyle = '#7a7468'; bctx.fillRect(pc - half2 - 3, top + gy2, 1, 1); bctx.fillRect(pc + half2 + 2, top + gy2, 1, 1);
+          if (gy2 % 4 === 0) { bctx.fillStyle = '#8a8478'; bctx.fillRect(pc - half2 - 2, top + gy2, 1, 1); bctx.fillRect(pc + half2 + 1, top + gy2, 1, 1); }
+        }
+      }
       // Fahrspuren aus Beton im Rasen vor den Garagen (zwei Streifen je Tor)
       for (var ti = 0; ti < tracksAt.length; ti++) {
         for (var side = -1; side <= 1; side += 2) {
