@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.2';
+  var VERSION = '2.3';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -46,11 +46,18 @@
     }
     return out;
   }
+  var SPR_XMAS_ALL, SPR_ALL;
+  var SPR_XMAS = {
+    run1: makeSprite(S.ULLI_XMAS.run1), run2: makeSprite(S.ULLI_XMAS.run2),
+    jump: makeSprite(S.ULLI_XMAS.jump), hit: makeSprite(S.ULLI_XMAS.hit)
+  };
   var SPR = {
     run1: makeSprite(S.ULLI.run1), run2: makeSprite(S.ULLI.run2),
     jump: makeSprite(S.ULLI.jump), hit: makeSprite(S.ULLI.hit),
     dumb: makeSprite(S.DUMBBELL), dumbFlat: makeSprite(rotate(S.DUMBBELL)),
   };
+  SPR_ALL = SPR; SPR_XMAS_ALL = {};
+  for (var sk in SPR) SPR_XMAS_ALL[sk] = SPR_XMAS[sk] || SPR[sk];
   // Hindernisse je Welt (Grundsatz plus Ersatz aus WORLD_OBSTACLES)
   var obsCache = {};
   function obstaclesFor(w) {
@@ -494,7 +501,8 @@
     x.fillStyle = '#2c2834'; x.fillRect(2, 1, 5, 1);
     return c;
   }
-  var propCache = {}, nightHouses = [], glowAt = [], lampsLit = [], signsAt = [], drivesAt = [], plazasAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
+  var GROUND_TUCK = 6;
+  var propCache = {}, nightHouses = [], frontAt = [], glowAt = [], lampsLit = [], signsAt = [], drivesAt = [], plazasAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
   // damit Ulli und die Hindernisse sich abheben
@@ -779,7 +787,7 @@
     if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (housesReady) {
-      lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
+      lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
         var psBack = propSprites(w);
@@ -801,7 +809,8 @@
           if (ex && ex.fence) {
             var fw = hs.img.width + 8, gx = Math.round(hs.img.width * ex.gate) + 4, ps0 = propSprites(w);
             if (!ps0.fences[h]) ps0.fences[h] = pale(makeFence(fw, gx, L.tree.snow));
-            bctx.drawImage(ps0.fences[h], hx - 4, top - 11 + 1);
+            if (nativeNight) frontAt.push([ps0.fences[h], hx - 4, top - 11 + 1]); // vor das Nachthaus, das später gezeichnet wird
+            else bctx.drawImage(ps0.fences[h], hx - 4, top - 11 + 1);
             pathsAt.push(hx - 4 + gx);
           }
         }
@@ -828,7 +837,10 @@
       bctx.drawImage(ly.near, -nx, GROUND - 120); bctx.drawImage(ly.near, TILE - nx, GROUND - 120);
     }
     bctx = main;
-    bctx.globalAlpha = BG_ALPHA;
+    // Rasen reicht ein paar Pixel unter die Häuser: zwischen runden Büschen am Hausfuß scheint sonst Himmel durch,
+    // und die Häuser wirken, als würden sie schweben
+    bctx.fillStyle = L.lawn[0]; bctx.fillRect(0, top - GROUND_TUCK, C.WORLD_W, GROUND_TUCK);
+    bctx.globalAlpha = L.night >= 0.4 ? 1 : BG_ALPHA; // nachts deckend: dort dämpft schon die Dunkelheit, sonst wirkt alles durchsichtig
     bctx.drawImage(layer, 0, 0);
     bctx.globalAlpha = 1;
     signsAt.forEach(function (q) { bctx.drawImage(q[0], q[1], top - q[0].height); });
@@ -881,7 +893,7 @@
       // Auto steht in der Einfahrt (von vorn)
       for (var ci = 0; ci < carsAt.length; ci++) {
         var car = propSprites(currentWorld())[carsAt[ci][1]];
-        bctx.globalAlpha = BG_ALPHA; bctx.drawImage(car, carsAt[ci][0], top + 8 - car.height); bctx.globalAlpha = 1;
+        bctx.drawImage(car, carsAt[ci][0], top + 8 - car.height); // deckend, sonst wirken Autos durchsichtig
       }
       // Gelbe Tonne, die die Einfahrt blockiert
       for (var bi = 0; bi < binsAt.length; bi++) {
@@ -890,11 +902,12 @@
       }
     }
     // Nacht: Häuser und Himmel abdunkeln (Platzhalter, bis es Nachtversionen gibt)
-    if (L.night) { bctx.fillStyle = 'rgba(16, 18, 48, ' + L.night + ')'; bctx.fillRect(0, 0, C.WORLD_W, top); }
+    if (L.night) { bctx.fillStyle = 'rgba(16, 18, 48, ' + L.night + ')'; bctx.fillRect(0, 0, C.WORLD_W, top - GROUND_TUCK); }
     if (nightHouses.length) {
       bctx.globalAlpha = 0.9;
       for (var nh = 0; nh < nightHouses.length; nh++) bctx.drawImage(nightHouses[nh][0], nightHouses[nh][1], nightHouses[nh][2]);
       bctx.globalAlpha = 1;
+      for (var fi = 0; fi < frontAt.length; fi++) bctx.drawImage(frontAt[fi][0], frontAt[fi][1], frontAt[fi][2]);
     }
     for (var gi = 0; gi < glowAt.length; gi++) bctx.drawImage(glowAt[gi][0], glowAt[gi][1], glowAt[gi][2]);
     if (L.night >= 0.4) { // Laternen leuchten über der Abdunkelung
@@ -929,7 +942,7 @@
   }
 
   function drawUlli() {
-    var spr, bob = 0;
+    var spr, bob = 0, SPR = currentWorld() === 'weihnachten' ? SPR_XMAS_ALL : SPR_ALL; // an Weihnachten mit Mütze
     if (state.mode === 'over') spr = SPR.hit;
     else if (!state.grounded) spr = SPR.jump;
     else if (state.mode === 'ready') spr = SPR.run1;

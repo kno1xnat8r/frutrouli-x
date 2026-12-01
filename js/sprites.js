@@ -129,6 +129,27 @@
     hit: withoutDumbbell(HEAD_HIT.concat(BODY, LEGS_STRIDE))
   };
 
+  // Weihnachtsmütze: wird über die obersten Kopfzeilen gelegt ('.' = Original bleibt).
+  // Die Spitze mit Bommel hängt nach hinten (links), die weiße Krempe sitzt über der Stirn.
+  var SANTA_HAT = [
+    '.KWWK.......................',
+    'KWWWWKKKK...................',
+    '.KWWKRRRRKKKKKKK............',
+    '..KKRRRRRRRRRRRRRRK.........',
+    '....KrRRRRRRRRRRRRRK........',
+    '.......KWWWWWWWWWWWWWK......',
+    '.......KWWWWWWWWWWWWWK......'
+  ];
+  function withHat(rows) {
+    return rows.map(function (r, i) {
+      if (i >= SANTA_HAT.length) return r;
+      var h = SANTA_HAT[i], out = '';
+      for (var k = 0; k < r.length; k++) out += h[k] !== '.' ? h[k] : r[k];
+      return out;
+    });
+  }
+  var ULLI_XMAS = { run1: withHat(ULLI.run1), run2: withHat(ULLI.run2), jump: withHat(ULLI.jump), hit: withHat(ULLI.hit) };
+
   var DUMBBELL = [
     '.KKKK.',
     'KLLGGK',
@@ -349,6 +370,7 @@
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
+    ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,
     // Grundsatz für alle Welten; einzelne Welten ersetzen einzelne Hindernisse
     OBSTACLES: {

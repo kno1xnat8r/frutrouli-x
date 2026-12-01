@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 2.2 (Testversion)**
+**Stand: Prototyp 2.3 (Testversion)**
 
 ## Spielregeln
 
@@ -53,7 +53,7 @@ Einzelne Welten ersetzen einzelne Hindernisse (`WORLD_OBSTACLES` in `js/sprites.
 
 - Herbst: Pfütze statt Maulwurfshügel, Laubhaufen statt Baumstumpf. Läuft Ulli in die Pfütze, spritzt es und er fällt.
 - Winter: Eisplatte statt Maulwurfshügel (Ulli rutscht und fällt), Schneemann (hoch), Schneeball (fliegt).
-- Weihnachten: Geschenk (niedrig), Tannenbaum (hoch), rote Christbaumkugel (fliegt; rot, damit sie sich von den gelben Fenstern abhebt).
+- Weihnachten: Ulli trägt eine Weihnachtsmütze. Geschenk (niedrig), Tannenbaum (hoch), rote Christbaumkugel (fliegt; rot, damit sie sich von den gelben Fenstern abhebt).
 
 ## Straße und Häuser
 
