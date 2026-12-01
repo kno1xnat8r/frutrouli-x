@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.6 (Testversion)**
+**Stand: Prototyp 0.7 (Testversion)**
 
 ## Spielregeln
 
@@ -54,6 +54,10 @@ Ulli läuft auf einem Gehweg vor einer Häuserzeile. Die 11 Häuser wurden einze
 Straße wieder von vorn. Beim Start steht Haus 6 hinter Ulli.
 
 Die Höhe jedes Hauses im Spiel steht in `tools/haeuser.py` (Tabelle `H`).
+
+Zwischen den Häusern stehen Bäume, Büsche und Laternen. Sie sind im Code gezeichnet und ändern sich mit der
+Welt (Blüten im Frühling, grün im Sommer, bunt im Herbst, kahl und verschneit im Winter, leuchtende Laternen
+nachts). Breite und Inhalt jeder Lücke stehen in `js/app.js` in der Tabelle `GAPS`.
 
 ## Testversion
 
