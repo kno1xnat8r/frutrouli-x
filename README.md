@@ -125,9 +125,11 @@ Zusätzlich im Browser:
    - **iPhone (Safari):** Teilen → „Zum Home-Bildschirm“
    - **Android (Chrome):** Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“
 
-**Update:** Nach Änderungen die Versionsnummer in `sw.js` und `js/app.js` erhöhen. Ab Version 0.6 holt sich
-die App neue Versionen selbst: beim Öffnen wird im Hintergrund geprüft, und sobald die neue Version da ist,
-lädt die Seite einmal neu (nie mitten in einer Runde). Die Versionsnummer steht unten auf dem Startbildschirm.
+**Update:** Nach Änderungen die Versionsnummer in `sw.js` und `js/app.js` erhöhen. Die App sucht selbst
+nach neuen Versionen: beim Öffnen, wenn sie wieder in den Vordergrund kommt, alle 30 Minuten und auf
+Knopfdruck („NACH UPDATE SUCHEN“ auf dem Start- und Game-Over-Bildschirm). Eine neue Version wird im
+Hintergrund geladen; danach lädt die Seite einmal neu, aber nie mitten in einer Runde.
+Die Versionsnummer steht immer unten rechts, auch während des Spiels.
 
 ## Herkunft der Grafiken
 

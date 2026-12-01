@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.6';
+  var VERSION = '2.7';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1031,6 +1031,10 @@
     drawText(bctx, 'HI ' + hi, 6, y + 14, 1, col);
     drawText(bctx, G.LEVELS[state.level].name, 6, y + 22, 1, col);
 
+    // Versionsnummer immer sichtbar, unten rechts auf der Straße
+    var vtxt = 'V' + VERSION + (DEV ? ' TEST' : '');
+    drawText(bctx, vtxt, C.WORLD_W - textWidth(vtxt, 1) - 4, VIEW_H - 9, 1, '#c8c4d2');
+
     var mid = Math.round(GROUND * 0.26);
     var light = '#ffd23c', ink = '#141018';
     var small = dark ? '#ffffff' : '#141018';
@@ -1039,7 +1043,6 @@
       drawTextC(bctx, 'TIPPEN ZUM STARTEN', mid + 28, 1, small);
       drawTextC(bctx, 'KURZ TIPPEN: KLEINER SPRUNG', mid + 42, 1, small);
       drawTextC(bctx, 'HALTEN: HOHER SPRUNG', mid + 50, 1, small);
-      if (DEV) drawTextC(bctx, 'TEST ' + VERSION, VIEW_H - 12, 1, '#ffffff');
     } else if (state.mode === 'paused') {
       drawTextC(bctx, 'PAUSE', mid, 4, light, ink);
       drawTextC(bctx, 'TIPPEN ZUM WEITERSPIELEN', mid + 30, 1, small);
@@ -1117,6 +1120,9 @@
   var btnSound = document.getElementById('btn-sound');
   var btnWorld = document.getElementById('btn-world');
   var btnLevel = document.getElementById('btn-level');
+  var btnUpdate = document.getElementById('btn-update');
+  var updateMsg = '', updateMsgUntil = 0;
+  function setUpdateMsg(t, ms) { updateMsg = t; updateMsgUntil = ms ? Date.now() + ms : 0; updateButtons(true); }
 
   function guard(btn, fn) {
     btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); ensureAudio(); fn(); });
@@ -1136,6 +1142,7 @@
     state.level = level; hi = hiFor(level); newRecord = false;
     SFX.click(); updateButtons(true);
   });
+  guard(btnUpdate, function () { SFX.click(); checkForUpdate(true); });
   if (DEV) {
     guard(btnWorld, function () {
       var list = ['auto'].concat(G.WORLDS);
@@ -1146,7 +1153,7 @@
 
   var lastUi = '';
   function updateButtons(force) {
-    var key = state.mode + muted + worldPick + level;
+    var key = state.mode + muted + worldPick + level + updateMsg + !!swReg + (updateMsgUntil && Date.now() > updateMsgUntil);
     if (!force && key === lastUi) return;
     lastUi = key;
     btnPause.hidden = !(state.mode === 'running' || state.mode === 'countdown' || state.mode === 'paused');
@@ -1158,6 +1165,9 @@
     btnLevel.hidden = !menu;
     btnLevel.textContent = 'STUFE: ' + G.LEVELS[level].name;
     btnWorld.hidden = !(DEV && menu);
+    if (updateMsgUntil && Date.now() > updateMsgUntil) { updateMsg = ''; updateMsgUntil = 0; }
+    btnUpdate.hidden = !(menu && swReg);
+    btnUpdate.textContent = updateMsg || 'NACH UPDATE SUCHEN';
     btnWorld.textContent = 'WELT: ' + (worldPick === 'auto' ? 'AUTO (' + WORLD_LOOK[currentWorld()].name + ')' : WORLD_LOOK[worldPick].name);
   }
 
@@ -1173,6 +1183,18 @@
     if (state.mode === 'ready' || state.mode === 'over') location.reload();
     else setTimeout(reloadIfIdle, 1000);
   }
+  // Nach Updates suchen: beim Start, wenn die App wieder in den Vordergrund kommt, alle 30 Minuten
+  // und auf Knopfdruck. Eine neue Version wird im Hintergrund geladen und dann übernommen.
+  var swReg = null;
+  function checkForUpdate(manual) {
+    if (!swReg) return;
+    if (manual) setUpdateMsg('SUCHE …');
+    swReg.update().then(function () {
+      if (!manual) return;
+      if (swReg.installing || swReg.waiting) setUpdateMsg('NEUE VERSION WIRD GELADEN …');
+      else setUpdateMsg('AKTUELL: V' + VERSION, 4000);
+    }).catch(function () { if (manual) setUpdateMsg('KEINE VERBINDUNG', 4000); });
+  }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
@@ -1180,7 +1202,14 @@
       updateReady = true; reloadIfIdle();
     });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () { /* offline-Betrieb optional */ });
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        swReg = reg;
+        reg.addEventListener('updatefound', function () { if (navigator.serviceWorker.controller) setUpdateMsg('NEUE VERSION WIRD GELADEN …'); }); // nicht bei der allerersten Installation
+        updateButtons(true);
+        checkForUpdate(false);
+      }).catch(function () { /* offline-Betrieb optional */ });
     });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) checkForUpdate(false); });
+    setInterval(function () { checkForUpdate(false); }, 30 * 60 * 1000);
   }
 })();
