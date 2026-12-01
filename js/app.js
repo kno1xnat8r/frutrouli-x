@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.3';
+  var VERSION = '1.4';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -225,30 +225,31 @@
     if (snow) { x.fillStyle = snow; x.fillRect(1, 0, W - 2, 2); }
     return c;
   }
-  // Dunkler SUV (von der Seite), steht in der Einfahrt zwischen Haus 5 und 6
+  // Dunkler SUV von vorn, steht in der Einfahrt zwischen Haus 5 und 6
   var SUV = [
-    '....KKKKKKKKKKKKKKKKKKKKKKK.............',
-    '...KDDDDDDDDDDDDDDDDDDDDDDDK............',
-    '...KDHHHHHHHHHHHHHHHHHHHHHDK............',
-    '...KDGGGGGGKGGGGGGGKGGGGGGDDK...........',
-    '...KDGGGGGGKGGGGGGGKGGGGGGGDDK..........',
-    '...KDGGGGGGKGGGGGGGKGGGGGGGGDDK.........',
-    '...KDGGGGGGKGGGGGGGKGGGGGGGGGDDKKKKKK...',
-    '..KDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDK..',
-    '..KDHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHDYK.',
-    '..KRDDDDDDDDDDKDDDDDDDDDDKDDDDDDDDDDDYK.',
-    '..KRDDDDDDDDDDKDDDDDDDDDDKDDDDDDDDDDDDK.',
-    '..KDDDDDDDDDDDKDDDDDDDDDDKDDDDDDDDDDDDK.',
-    '..KDDDKKKKKKDDDDDDDDDDDDDDDDKKKKKKDDDDK.',
-    '..KDDKKKKKKKKDDDDDDDDDDDDDDKKKKKKKKDDDK.',
-    '..KKKKKKLLLKKKKKKKKKKKKKKKKKKKLLLKKKKKK.',
-    '.....KKLLLLLKK............KKLLLLLKK.....',
-    '.....KKLLLLLKK............KKLLLLLKK.....',
-    '......KKLLLKK..............KKLLLKK......',
-    '.......KKKKK................KKKKK.......'
+    '....KKKKKKKKKKKKKKKKKK....',
+    '....KHHHHHHHHHHHHHHHHK....',
+    '...KDDDDDDDDDDDDDDDDDDK...',
+    '...KDKKKKKKKKKKKKKKKKDK...',
+    '...KDKGGGGGGGGGGGGGGKDK...',
+    '.KKKDKGgGGGGGGGGGGGGKDKKK.',
+    'KDDKDKGGgGGGGGGGGGGGKDKDDK',
+    'KKKKDKGGGgGGGGGGGGGGKDKKKK',
+    '...KDKKKKKKKKKKKKKKKKDK...',
+    '..KDDDDDDDDDDDDDDDDDDDDK..',
+    '.KDHHHHHHHHHHHHHHHHHHHHDK.',
+    '.KYYYYKDKKKKKKKKKKDKYYYYK.',
+    '.KYYYYKDKLKLKLKLKKDKYYYYK.',
+    '.KDDDDDDKKKKKKKKKKDDDDDDK.',
+    '.KDDDDDDDDDDDDDDDDDDDDDDK.',
+    '.KLLLLLLLLKWWWWWKLLLLLLLK.',
+    '.KLLLLLLLLKWWWWWKLLLLLLLK.',
+    '.KKKKKKKKKKKKKKKKKKKKKKKK.',
+    '.KKKKK............KKKKKK..',
+    '.KKKKK............KKKKKK..'
   ];
   function makeCar() {
-    var col = { K: '#141018', D: '#2e3440', H: '#4a5466', G: '#6f8ca4', R: '#c0302a', Y: '#f0e0a0', L: '#8a8a92' };
+    var col = { K: '#141018', D: '#2e3440', H: '#4a5466', G: '#6f8ca4', g: '#a8c4d8', Y: '#f0e0a0', L: '#8a8a92', W: '#f4f4f4' };
     var c = document.createElement('canvas'); c.width = SUV[0].length; c.height = SUV.length; var x = c.getContext('2d');
     SUV.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (col[r[i]]) { x.fillStyle = col[r[i]]; x.fillRect(i, j, 1, 1); } });
     return c;
@@ -334,7 +335,7 @@
     x.fillStyle = '#2c2834'; x.fillRect(2, 1, 5, 1);
     return c;
   }
-  var propCache = {}, lampsLit = [], signsAt = [], drivesAt = [], pathsAt = [], binsAt = [];
+  var propCache = {}, lampsLit = [], signsAt = [], drivesAt = [], pathsAt = [], binsAt = [], carsAt = [];
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
   // damit Ulli und die Hindernisse sich abheben
@@ -617,7 +618,7 @@
     if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (housesReady) {
-      lampsLit.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0;
+      lampsLit.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
         for (var h = 0; h < houses.length; h++) {
@@ -637,10 +638,10 @@
           var pr = props[n], img = ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
           if (px > C.WORLD_W || px + img.width < 0) continue;
           if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
-          bctx.drawImage(img, px, top - img.height);
+          if (pr.kind !== 'C') bctx.drawImage(img, px, top - img.height);
           if (pr.kind === 'L') lampsLit.push(px);
           if (pr.kind === 'E') drivesAt.push(px + 6);
-          if (pr.kind === 'C') { drivesAt.push(px + 8); binsAt.push(px + 8 + 6); } // gelbe Tonne vorn in der Einfahrt
+          if (pr.kind === 'C') { drivesAt.push(px + 8); binsAt.push(px + 8 + 6); carsAt.push(px + 7); } // Auto auf dem Pflaster, gelbe Tonne vorn
         }
       }
     } else {
@@ -675,6 +676,11 @@
           bctx.fillStyle = L.joint; bctx.fillRect(dx0 - 1, top + gy, dw + 2, 1);
           bctx.fillStyle = gy % 6 === 5 ? L.joint : L.walk; bctx.fillRect(dx0, top + gy, dw, 1);
         }
+      }
+      // Auto steht in der Einfahrt (von vorn)
+      for (var ci = 0; ci < carsAt.length; ci++) {
+        var car = propSprites(currentWorld()).C;
+        bctx.globalAlpha = BG_ALPHA; bctx.drawImage(car, carsAt[ci], top + 8 - car.height); bctx.globalAlpha = 1;
       }
       // Gelbe Tonne, die die Einfahrt blockiert
       for (var bi = 0; bi < binsAt.length; bi++) {
