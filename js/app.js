@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0';
+  var VERSION = '1.1';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -77,12 +77,15 @@
   var HOUSE_COUNT = 11, HOUSE_PARALLAX = 0.7;
   // Lücken zwischen den Häusern (nach Haus 1, 2, …) und was darin steht:
   // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne,
-  // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen
+  // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen,
+  // E = Einfahrt mit Garage, Z = Gartenzwerg, K = Katze auf den Mülltonnen, F = Fahrrad
   var GAPS = [
-    [64, 'BhT'], [46, 'bh'], [72, 'BbhL'], [56, 'LYb'], [44, 'hb'], [70, 'BRL'],
-    [50, 'bM'], [78, 'BhbL'], [46, 'hT'], [62, 'LbB'],
-    [120, 'bShB']   // nach Haus 11: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
+    [70, 'BhT'], [50, 'bZh'], [92, 'bEh'], [60, 'LYb'], [50, 'hb'], [78, 'BKL'],
+    [60, 'bFh'], [96, 'BEL'], [50, 'hZ'], [66, 'LbB'],
+    [170, 'bhSZB']  // nach Haus 11: größte Lücke, Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
   ];
+  // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)
+  var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22 };
   var SIGN_X = 100;             // beim Start steht das Straßenschild an dieser Bildschirmposition
   var houses = [], streetW = 0, startOffset = 0, housesReady = false;
   (function loadHouses() {
@@ -103,11 +106,14 @@
       var w = h.img.naturalWidth || 0;
       x += w;
       var gap = GAPS[i % GAPS.length], items = gap[1].split('');
-      // Gegenstände gleichmäßig in der Lücke verteilen
-      items.forEach(function (k, n) {
-        var cx = x + Math.round(gap[0] * (n + 1) / (items.length + 1));
+      // Gegenstände mit gleichen Abständen in der Lücke verteilen
+      var used = items.reduce(function (a, k) { return a + PROP_W[k]; }, 0);
+      var space = Math.max(0, (gap[0] - used) / (items.length + 1)), px0 = x + space;
+      items.forEach(function (k) {
+        var cx = Math.round(px0 + PROP_W[k] / 2);
         props.push({ kind: k, cx: cx });
         if (k === 'S') startOffset = cx - SIGN_X;
+        px0 += PROP_W[k] + space;
       });
       x += gap[0];
     });
@@ -197,6 +203,53 @@
   }
   var LID = { black: '#2a2a32', blue: '#2a5aa8', yellow: '#e8c030', brown: '#7a5030' };
 
+  // Garage für die Einfahrt (die gepflasterte Einfahrt selbst wird über den Rasen gezeichnet)
+  function makeGarage(snow) {
+    var W = 36, H = 26, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    x.fillStyle = '#141018'; x.fillRect(0, 3, W, H - 3); x.fillRect(0, 0, W, 5);
+    x.fillStyle = '#5a5660'; x.fillRect(1, 1, W - 2, 3);                    // Flachdach
+    x.fillStyle = '#d8cfc0'; x.fillRect(1, 5, W - 2, H - 6);                // Wand
+    x.fillStyle = '#141018'; x.fillRect(5, 8, W - 10, H - 8);               // Torrahmen
+    x.fillStyle = '#9aa0a8'; x.fillRect(6, 9, W - 12, H - 9);               // Sektionaltor
+    x.fillStyle = '#7e848c'; for (var y = 11; y < H; y += 3) x.fillRect(6, y, W - 12, 1);
+    if (snow) { x.fillStyle = snow; x.fillRect(1, 0, W - 2, 2); }
+    return c;
+  }
+  // Gartenzwerg mit roter Mütze
+  function makeGnome() {
+    var c = document.createElement('canvas'); c.width = 9; c.height = 13; var x = c.getContext('2d');
+    var rows = ['....K....', '...KRK...', '...KRK...', '..KRRRK..', '.KRRRRRK.', '.KSSSSSK.', '.KSKSKSK.', 'KWWWWWWWK', 'KBWWWWWBK', 'KBBWWWBBK', '.KBBBBBK.', '.KNNKNNK.', '.KKK.KKK.'];
+    var col = { K: '#141018', R: '#d8282c', S: '#ffbe70', W: '#f0f0f0', B: '#2a5aa8', N: '#6a4020' };
+    rows.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (col[r[i]]) { x.fillStyle = col[r[i]]; x.fillRect(i, j, 1, 1); } });
+    return c;
+  }
+  // Zwei Mülltonnen, auf der linken sitzt eine schwarze Katze
+  function makeCatBins(snow) {
+    var bins = makeBins([LID.black, LID.blue], snow);
+    var c = document.createElement('canvas'); c.width = bins.width; c.height = bins.height + 8; var x = c.getContext('2d');
+    x.drawImage(bins, 0, 8);
+    var cat = ['K...K...', 'KK.KK...', 'KYKYK...', 'KKKKK...', '.KKKK...', '.KKKKK..', '.KKKKKKK', '.KKKKK.K'];
+    cat.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (r[i] !== '.') { x.fillStyle = r[i] === 'Y' ? '#ffd23c' : '#141018'; x.fillRect(2 + i, j + 1, 1, 1); } });
+    x.fillStyle = '#141018'; x.fillRect(9, 9, 1, 5); // Schwanz hängt über die Tonne
+    return c;
+  }
+  // Fahrrad
+  function makeBike() {
+    var W = 22, H = 14, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    function wheel(cx) {
+      for (var a = 0; a < 40; a++) { var t = a / 40 * Math.PI * 2; x.fillStyle = '#141018'; x.fillRect(Math.round(cx + Math.cos(t) * 4.5), Math.round(9 + Math.sin(t) * 4.5), 1, 1); }
+      x.fillStyle = '#8a8a92'; x.fillRect(cx, 9, 1, 1);
+    }
+    wheel(5); wheel(17);
+    x.fillStyle = '#d8282c';
+    [[5, 9, 10, 4], [10, 4, 17, 9], [10, 4, 9, 9], [9, 9, 5, 9], [9, 9, 15, 4], [15, 4, 17, 9]].forEach(function (l) {
+      var n = Math.max(Math.abs(l[2] - l[0]), Math.abs(l[3] - l[1]));
+      for (var i = 0; i <= n; i++) x.fillRect(Math.round(l[0] + (l[2] - l[0]) * i / n), Math.round(l[1] + (l[3] - l[1]) * i / n), 1, 1);
+    });
+    x.fillStyle = '#141018'; x.fillRect(8, 2, 4, 1); x.fillRect(14, 2, 1, 3); x.fillRect(13, 1, 3, 1); // Sattel, Lenker
+    return c;
+  }
+
   function makeLamp(night) {
     var W = 9, H = 46, c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
@@ -206,7 +259,7 @@
     x.fillStyle = '#2c2834'; x.fillRect(2, 1, 5, 1);
     return c;
   }
-  var propCache = {}, lampsLit = [], signsAt = [];
+  var propCache = {}, lampsLit = [], signsAt = [], drivesAt = [];
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
   // damit Ulli und die Hindernisse sich abheben
@@ -260,7 +313,8 @@
       var L = WORLD_LOOK[w];
       propCache[w] = { B: pale(makeTree(L.tree, true)), b: pale(makeTree(L.tree, false)), h: pale(makeBush(L.tree)), L: pale(makeLamp(L.night >= 0.4)), S: makeSign(),
         M: pale(makeBins([LID.black], L.tree.snow)), T: pale(makeBins([LID.black, LID.blue], L.tree.snow)),
-        Y: pale(makeBins([LID.yellow], L.tree.snow)), R: pale(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)) };
+        Y: pale(makeBins([LID.yellow], L.tree.snow)), R: pale(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)),
+        E: pale(makeGarage(L.tree.snow)), Z: pale(makeGnome()), K: pale(makeCatBins(L.tree.snow)), F: pale(makeBike()) };
     }
     return propCache[w];
   }
@@ -487,7 +541,7 @@
     if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (housesReady) {
-      lampsLit.length = 0;
+      lampsLit.length = 0; drivesAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
         for (var h = 0; h < houses.length; h++) {
@@ -502,6 +556,7 @@
           if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
           bctx.drawImage(img, px, top - img.height);
           if (pr.kind === 'L') lampsLit.push(px);
+          if (pr.kind === 'E') drivesAt.push(px + 6);
         }
       }
     } else {
@@ -523,6 +578,14 @@
       var tx = Math.floor(scrollX * 0.85) % 12;
       for (var t = -tx; t < C.WORLD_W; t += 12) { bctx.fillRect(t + 2, top + 2, 1, 2); bctx.fillRect(t + 7, top + GRASS - 4, 1, 2); bctx.fillRect(t + 10, top + 5, 2, 1); }
       bctx.fillRect(0, top + GRASS - 1, C.WORLD_W, 1);
+      // Einfahrten: gepflastert vom Garagentor bis zum Gehweg, nach vorn breiter (Perspektive)
+      for (var di = 0; di < drivesAt.length; di++) {
+        for (var gy = 0; gy < GRASS; gy++) {
+          var spread = Math.round(gy * 6 / GRASS), dx0 = drivesAt[di] - spread, dw = 24 + 2 * spread;
+          bctx.fillStyle = L.joint; bctx.fillRect(dx0 - 1, top + gy, dw + 2, 1);
+          bctx.fillStyle = gy % 6 === 5 ? L.joint : L.walk; bctx.fillRect(dx0, top + gy, dw, 1);
+        }
+      }
     }
     // Nacht: Häuser und Himmel abdunkeln (Platzhalter, bis es Nachtversionen gibt)
     if (L.night) { bctx.fillStyle = 'rgba(16, 18, 48, ' + L.night + ')'; bctx.fillRect(0, 0, C.WORLD_W, top); }
