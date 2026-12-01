@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.4';
+  var VERSION = '1.5';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -255,17 +255,31 @@
     return c;
   }
 
-  // Weißer Lattenzaun über die ganze Hausbreite, mit Lücke für das Gartentor
+  // Metallzaun in Anthrazit wie auf dem Foto: Pfosten, oben und unten ein Riegel, senkrechte Stäbe,
+  // in der Mitte eine Reihe kleiner Rauten als Verzierung. Beim Weg zur Haustür ein geschlossenes Tor.
   function makeFence(W, gateX, snow) {
-    var H = 9, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
-    for (var px = 0; px < W; px += 3) {
-      if (px + 2 > gateX - 6 && px < gateX + 6) continue;
-      x.fillStyle = '#141018'; x.fillRect(px, 1, 3, H - 1); x.fillRect(px + 1, 0, 1, 1);
-      x.fillStyle = '#f2eee6'; x.fillRect(px + 1, 1, 1, H - 1);
-      if (snow) { x.fillStyle = snow; x.fillRect(px + 1, 0, 1, 1); }
+    var H = 11, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    var dark = '#2e3038', mid = '#3e4048', light = '#6a6c76';
+    // senkrechte Stäbe mit Abstand, damit man hindurchsieht
+    x.fillStyle = mid;
+    for (var px = 2; px < W - 1; px += 3) x.fillRect(px, 2, 1, H - 3);
+    // Riegel oben und unten
+    x.fillStyle = dark; x.fillRect(0, 2, W, 1); x.fillRect(0, H - 2, W, 1);
+    // kleine Rauten in der Mitte, zwischen zwei Stäben
+    for (var rx = 6; rx < W - 4; rx += 12) {
+      x.fillStyle = dark; x.fillRect(rx + 1, 4, 1, 1); x.fillRect(rx, 5, 3, 1); x.fillRect(rx + 1, 6, 1, 1);
     }
-    x.fillStyle = '#f2eee6';
-    for (var q = 0; q < W; q++) if (!(q > gateX - 6 && q < gateX + 6)) { x.fillRect(q, 3, 1, 1); x.fillRect(q, 6, 1, 1); }
+    // Pfosten (etwas höher), dazu zwei Torpfosten am Weg
+    var posts = [0, W - 2];
+    for (var q = 24; q < W - 10; q += 24) if (Math.abs(q - gateX) > 10) posts.push(q);
+    posts.push(gateX - 7, gateX + 6);
+    posts.forEach(function (pp) {
+      x.fillStyle = '#141018'; x.fillRect(pp, 0, 2, H);
+      x.fillStyle = light; x.fillRect(pp, 0, 1, 1);
+    });
+    // Tor: Mittelspalt
+    x.fillStyle = '#141018'; x.fillRect(gateX, 2, 1, H - 3);
+    if (snow) { x.fillStyle = snow; x.fillRect(0, 0, W, 1); }
     return c;
   }
   // Bushaltestelle: Wartehäuschen mit Bank und Haltestellenschild (gelber Kreis, grünes H)
@@ -629,7 +643,7 @@
           if (ex && ex.fence) {
             var fw = hs.img.width + 8, gx = Math.round(hs.img.width * ex.gate) + 4, ps0 = propSprites(w);
             if (!ps0.fences[h]) ps0.fences[h] = pale(makeFence(fw, gx, L.tree.snow));
-            bctx.drawImage(ps0.fences[h], hx - 4, top - 9 + 1);
+            bctx.drawImage(ps0.fences[h], hx - 4, top - 11 + 1);
             pathsAt.push(hx - 4 + gx);
           }
         }
