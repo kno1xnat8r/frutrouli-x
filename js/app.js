@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.5';
+  var VERSION = '2.6';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -504,11 +504,13 @@
   }
   var GROUND_TUCK = 6;
   var WAVER_SPR = S.WAVER.map(makeSprite);
-  var WAVER_NIGHT = WAVER_SPR.map(function (src) {
+  var WAVER_XMAS_SPR = S.WAVER_XMAS.map(makeSprite);
+  function darker(src) {
     var c = document.createElement('canvas'); c.width = src.width; c.height = src.height; var x = c.getContext('2d');
     x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(16, 18, 48, 0.3)'; x.fillRect(0, 0, c.width, c.height);
     return c;
-  });
+  }
+  var WAVER_NIGHT = WAVER_SPR.map(darker), WAVER_XMAS_NIGHT = WAVER_XMAS_SPR.map(darker);
   var propCache = {}, nightHouses = [], frontAt = [], wavers = [], glowAt = [], lampsLit = [], signsAt = [], drivesAt = [], plazasAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
@@ -918,7 +920,8 @@
       for (var fi = 0; fi < frontAt.length; fi++) bctx.drawImage(frontAt[fi][0], frontAt[fi][1], frontAt[fi][2]);
     }
     // Winkende Frau steht im Vorgarten vor Haus 3 (vor dem Haus, hinter Ullis Gehweg)
-    var wf = Math.floor(performance.now() / 380) % 2, wset = L.night >= 0.4 ? WAVER_NIGHT : WAVER_SPR;
+    var wf = Math.floor(performance.now() / 380) % 2, wx = w === 'weihnachten';
+    var wset = wx ? (L.night >= 0.4 ? WAVER_XMAS_NIGHT : WAVER_XMAS_SPR) : (L.night >= 0.4 ? WAVER_NIGHT : WAVER_SPR);
     for (var wi = 0; wi < wavers.length; wi++) bctx.drawImage(wset[wf], wavers[wi], top + 5 - wset[wf].height);
     for (var gi = 0; gi < glowAt.length; gi++) bctx.drawImage(glowAt[gi][0], glowAt[gi][1], glowAt[gi][2]);
     if (L.night >= 0.4) { // Laternen leuchten über der Abdunkelung

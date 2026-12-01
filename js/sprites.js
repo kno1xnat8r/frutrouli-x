@@ -417,12 +417,29 @@
     ]
   ];
 
+  // Weihnachtsversion der winkenden Frau: Rentiergeweih-Haarreif und eine dampfende Tasse Glühwein
+  function waverXmas(rows, frame) {
+    var W = 18, out = rows.map(function (r) { return (r + '....').slice(0, W).split(''); });
+    // drei Zeilen oben für das Geweih
+    var antlers = ['....A.A..A.A......', '....AAA..AAA......', '......A..A........']; // Stangen sitzen direkt auf dem Kopf
+    out = antlers.map(function (r) { return r.split(''); }).concat(out);
+    // Tasse rechts neben der Hand, rot, oben dunkelroter Glühwein, Henkel rechts
+    var mug = ['KKKK', 'KBBK', 'KRRKK', 'KRRK.', 'KKKK'];
+    mug.forEach(function (m, j) { for (var k = 0; k < m.length; k++) if (m[k] !== '.') out[12 + j][13 + k] = m[k]; });
+    // Dampf, wechselt zwischen den beiden Bildern
+    var steam = frame === 0 ? [[11, 14], [10, 15], [9, 14]] : [[11, 15], [10, 14], [9, 15]];
+    steam.forEach(function (p) { out[p[0]][p[1]] = 'L'; });
+    return out.map(function (r) { return r.join(''); });
+  }
+  var WAVER_XMAS = [waverXmas(WAVER[0], 0), waverXmas(WAVER[1], 1)];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
     ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,
     WAVER: WAVER,
+    WAVER_XMAS: WAVER_XMAS,
     // Grundsatz für alle Welten; einzelne Welten ersetzen einzelne Hindernisse
     OBSTACLES: {
       low: [MOLEHILL],
