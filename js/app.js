@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.5';
+  var VERSION = '0.6';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -493,7 +493,22 @@
   resize();
   requestAnimationFrame(frame);
 
+  // Update: Sobald eine neue Version installiert ist, lädt die Seite einmal neu –
+  // aber nie mitten in einer Runde, sondern erst auf dem Start- oder Game-Over-Bildschirm.
+  var updateReady = false;
+  function reloadIfIdle() {
+    if (!updateReady) return;
+    if (state.mode === 'ready' || state.mode === 'over') location.reload();
+    else setTimeout(reloadIfIdle, 1000);
+  }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* offline-Betrieb optional */ }); });
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController) { hadController = true; return; } // allererste Installation: nichts neu laden
+      updateReady = true; reloadIfIdle();
+    });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () { /* offline-Betrieb optional */ });
+    });
   }
 })();

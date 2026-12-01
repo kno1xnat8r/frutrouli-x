@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.5 (Testversion)**
+**Stand: Prototyp 0.6 (Testversion)**
 
 ## Spielregeln
 
@@ -93,8 +93,9 @@ Zusätzlich im Browser:
    - **iPhone (Safari):** Teilen → „Zum Home-Bildschirm“
    - **Android (Chrome):** Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“
 
-**Update:** Nach Änderungen die Versionsnummer in `sw.js` und `js/app.js` erhöhen. Eine installierte App
-lädt die neue Version beim nächsten oder übernächsten Start.
+**Update:** Nach Änderungen die Versionsnummer in `sw.js` und `js/app.js` erhöhen. Ab Version 0.6 holt sich
+die App neue Versionen selbst: beim Öffnen wird im Hintergrund geprüft, und sobald die neue Version da ist,
+lädt die Seite einmal neu (nie mitten in einer Runde). Die Versionsnummer steht unten auf dem Startbildschirm.
 
 ## Herkunft der Grafiken
 
