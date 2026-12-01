@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.8';
+  var VERSION = '1.9';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -278,18 +278,26 @@
 
   // Treppe den Berg hinauf (wie auf dem Foto): bewaldeter Hang, Treppe mit Absätzen, die nach hinten
   // schmaler wird, Geländer rechts, niedrige Steinmauern unten, Laterne und Schild
+  // Der Wald ist viel breiter als die Lücke: er läuft zu beiden Seiten abfallend weiter und verschwindet
+  // hinter den Nachbarhäusern (wird deshalb vor den Häusern gezeichnet). Die Treppe liegt in der Mitte.
   function makeStairs(st) {
-    var W = 64, H = 64, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    var W = 200, H = 64, CX = 100, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
     var leaf = st.kind === 'bare' ? ['#6a6a62', '#58584e', '#46463e'] : st.c;
     if (st.kind === 'leaf' && st.c[0] === '#ffd6e8') leaf = ['#8fd45a', '#5aa83c', '#2f6e2c']; // Hang bleibt grün
-    // Hang mit Bäumen: Grundfläche, darauf einzelne Baumkronen mit Licht von links oben
-    function ridgeAt(xx) { return 10 + 18 * Math.pow(Math.abs(xx - 32) / 32, 1.4) - 4 * Math.sin(xx * 0.5); }
+    function ridgeAt(xx) { return 8 + 30 * Math.min(1, Math.pow(Math.abs(xx - CX) / 80, 1.1)) - 3 * Math.sin(xx * 0.45); }
     for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
-      if (yy < ridgeAt(xx)) continue;
+      if (yy < ridgeAt(xx) + 4) continue;
       x.fillStyle = leaf[2]; x.fillRect(xx, yy, 1, 1);
     }
-    var crowns = [[6, 30, 7], [14, 22, 7], [22, 14, 6], [44, 14, 6], [51, 22, 7], [58, 30, 7], [4, 44, 8], [18, 36, 7], [46, 36, 7], [60, 44, 8], [12, 52, 7], [52, 52, 7]];
+    // Baumkronen entlang des Hangs (zwei Reihen), Licht von links oben
+    var crowns = [];
+    for (var cx0 = 3; cx0 < W; cx0 += 8) {
+      var rr = 6 + Math.round(hash(cx0) * 2);
+      crowns.push([cx0, Math.round(ridgeAt(cx0)) + rr, rr]);
+      crowns.push([cx0 + 4, Math.round(ridgeAt(cx0)) + rr + 12, rr + 1]);
+    }
     crowns.forEach(function (q) {
+      if (Math.abs(q[0] - CX) < 10) return; // Platz für die Treppe
       for (var yy2 = q[1] - q[2]; yy2 <= q[1] + q[2]; yy2++) for (var xx2 = q[0] - q[2]; xx2 <= q[0] + q[2]; xx2++) {
         if (xx2 < 0 || xx2 >= W || yy2 < 0 || yy2 >= H) continue;
         var d = Math.hypot(xx2 - q[0], yy2 - q[1]); if (d > q[2]) continue;
@@ -300,22 +308,22 @@
       }
     });
     if (st.snow) for (var sx = 0; sx < W; sx++) {
-      x.fillStyle = st.snow; x.fillRect(sx, Math.ceil(ridgeAt(sx)), 1, 2);
+      x.fillStyle = st.snow; x.fillRect(sx, Math.ceil(ridgeAt(sx)) + 1, 1, 2);
     }
     // Treppe: unten breit, oben schmal, mit zwei Absätzen
     for (var y = H - 1; y >= 8; y--) {
       var t = (H - 1 - y) / (H - 9), half = Math.round(12 - 8 * t), landing = (t > 0.3 && t < 0.4) || (t > 0.64 && t < 0.72);
-      x.fillStyle = '#141018'; x.fillRect(32 - half - 1, y, 2 * half + 2, 1);
+      x.fillStyle = '#141018'; x.fillRect(CX - half - 1, y, 2 * half + 2, 1);
       x.fillStyle = (!landing && (H - y) % 3 === 0) ? '#8e8980' : (st.snow ? '#e6eef6' : '#c4bfb4');
-      x.fillRect(32 - half, y, 2 * half, 1);
+      x.fillRect(CX - half, y, 2 * half, 1);
       // Geländer rechts
-      if (y % 1 === 0) { x.fillStyle = '#e0dcd2'; x.fillRect(32 + half + 2, y - 4, 1, 1); if (y % 6 === 0) x.fillRect(32 + half + 2, y - 4, 1, 4); }
+      if (y % 1 === 0) { x.fillStyle = '#e0dcd2'; x.fillRect(CX + half + 2, y - 4, 1, 1); if (y % 6 === 0) x.fillRect(CX + half + 2, y - 4, 1, 4); }
     }
     // Laterne und Schild
-    x.fillStyle = '#3e4048'; x.fillRect(16, 14, 2, H - 14); x.fillStyle = '#141018'; x.fillRect(14, 11, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(15, 12, 4, 2);
-    x.fillStyle = '#5a5c64'; x.fillRect(8, 36, 1, H - 36);
-    x.fillStyle = '#141018'; x.fillRect(4, 30, 9, 8); x.fillStyle = '#f2f0ea'; x.fillRect(5, 31, 7, 6);
-    x.fillStyle = '#8a8a92'; x.fillRect(6, 32, 5, 1); x.fillRect(6, 34, 4, 1);
+    x.fillStyle = '#3e4048'; x.fillRect(CX - 16, 14, 2, H - 14); x.fillStyle = '#141018'; x.fillRect(CX - 18, 11, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(CX - 17, 12, 4, 2);
+    x.fillStyle = '#5a5c64'; x.fillRect(CX - 24, 36, 1, H - 36);
+    x.fillStyle = '#141018'; x.fillRect(CX - 28, 30, 9, 8); x.fillStyle = '#f2f0ea'; x.fillRect(CX - 27, 31, 7, 6);
+    x.fillStyle = '#8a8a92'; x.fillRect(CX - 26, 32, 5, 1); x.fillRect(CX - 26, 34, 4, 1);
     return c;
   }
 
@@ -700,6 +708,14 @@
       lampsLit.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
+        var psBack = propSprites(w);
+        for (var nb = 0; nb < props.length; nb++) {
+          if (props[nb].kind !== 'X') continue;
+          var imgB = psBack.X, pxB = props[nb].cx - off + rep2 * streetW - Math.floor(imgB.width / 2);
+          if (pxB > C.WORLD_W || pxB + imgB.width < 0) continue;
+          bctx.drawImage(imgB, pxB, top - imgB.height);
+          plazasAt.push(pxB + Math.floor(imgB.width / 2));   // halbrunder Platz vor der Treppe
+        }
         for (var h = 0; h < houses.length; h++) {
           var hs = houses[h], hx = hs.x - off + rep2 * streetW;
           if (hx > C.WORLD_W || hx + hs.img.width < 0) continue;
@@ -717,11 +733,11 @@
           var pr = props[n], img = ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
           if (px > C.WORLD_W || px + img.width < 0) continue;
           if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
+          if (pr.kind === 'X') continue; // schon hinter den Häusern gezeichnet
           if (pr.kind !== 'C') bctx.drawImage(img, px, top - img.height);
           if (pr.kind === 'L') lampsLit.push(px);
           if (pr.kind === 'E') drivesAt.push(px + 6);
           if (pr.kind === 'C') { drivesAt.push(px + 8); binsAt.push(px + 8 + 6); carsAt.push([px + 7, 'C']); } // Auto auf dem Pflaster, gelbe Tonne vorn
-          if (pr.kind === 'X') plazasAt.push(px + 32);   // halbrunder Platz vor der Treppe
           if (pr.kind === 'W') {
             GARAGE_DOORS.forEach(function (d) { tracksAt.push(px + d); });
             carsAt.push([px + GARAGE_DOORS[2] - 13, 'V']);                   // roter Lieferwagen vor der rechten Garage
