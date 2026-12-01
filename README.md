@@ -4,17 +4,18 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.2 (Testversion)**
+**Stand: Prototyp 0.3 (Testversion)**
 
 ## Spielregeln
 
 - **Kurz tippen**: kleiner Sprung (über niedrige Hindernisse)
 - **Gedrückt halten**: hoher Sprung (über hohe Hindernisse)
 - **Fliegende Hindernisse**: nicht springen, drunter durchlaufen
-- Das Tempo steigt laufend, Höchsttempo nach ca. 85 Sekunden. Eine Runde dauert etwa 30 bis 90 Sekunden.
+- Das Tempo steigt bis ca. 85 Sekunden zügig, danach langsamer. Eine Runde dauert etwa 30 bis 90 Sekunden.
 - Ab Sekunde 15 kommen Kombinationen: zwei niedrige Hindernisse dicht hintereinander (nur ein hoher Sprung
   kommt drüber), ab 30 s Biene mit Baumstumpf direkt dahinter, ab 45 s drei niedrige hintereinander.
-- Die Abstände zwischen den Hindernissen werden immer kürzer, auch nachdem das Höchsttempo erreicht ist.
+- Die ersten 45 Sekunden bleiben bewusst gemütlich, danach zieht es an: Die Abstände werden immer kürzer,
+  Kombinationen häufiger, und nach ca. 85 Sekunden steigt das Tempo langsam weiter.
 - Punkte = zurückgelegte Strecke. Der Highscore wird pro Gerät gespeichert.
 - Pause-Knopf und Ton-aus-Knopf oben rechts. Wechselt man die App, pausiert das Spiel automatisch.
 

@@ -17,14 +17,16 @@
     JUMP_V: 365,         // Sprung bei gehaltenem Finger: ca. 53 px hoch
     JUMP_CUT: 190,       // früh loslassen: Aufstieg wird auf diese Geschwindigkeit gebremst (ca. 14 px)
     SPEED_START: 95,
-    SPEED_MAX: 300,
+    SPEED_MAX: 330,      // absolute Obergrenze (ab ca. 160 s)
+    SPEED_CRUISE: 300,   // bis hierher steigt das Tempo zügig (ca. 85 s), danach nur noch langsam
+    SPEED_LATE: 0.4,     // px/s pro Sekunde nach dem zügigen Anstieg
     SPEED_ACCEL: 2.4,    // px/s pro Sekunde → Höchsttempo nach ca. 85 s
     FLY_EXTRA: 25,       // fliegende Hindernisse sind etwas schneller als der Boden
     FLY_BOTTOM: 46,      // Unterkante der Biene über dem Boden (Ulli ist 38 px hoch: drunter durchlaufen geht)
     SCORE_DIV: 8,        // Punkte = Strecke / 8
     GAP_MIN: 0.75,       // Mindestabstand zwischen Hindernissen in Sekunden Laufzeit
     GAP_RAND: 0.9,
-    GAP_FLOOR: 0.55,     // kürzester Abstand, ab ca. 150 s
+    GAP_FLOOR: 0.52,     // kürzester Abstand, ab ca. 130 s
     PATTERN_FROM: 15,    // ab hier kommen Kombinationen (Doppel, Dreier, Biene + Stumpf)
     PAIR_GAP: 14,        // Abstand zwischen dicht folgenden niedrigen Hindernissen
     ONLY_LOW_UNTIL: 6,   // die ersten Sekunden nur niedrige Hindernisse
@@ -67,7 +69,12 @@
   // ---------- Physik ----------
   function maxJumpHeight() { return C.JUMP_V * C.JUMP_V / (2 * C.GRAVITY); }
   function minJumpHeight() { return C.JUMP_CUT * C.JUMP_CUT / (2 * C.GRAVITY); }
-  function speedAt(t) { return Math.min(C.SPEED_MAX, C.SPEED_START + C.SPEED_ACCEL * t); }
+  function speedAt(t) {
+    var v = C.SPEED_START + C.SPEED_ACCEL * t;
+    if (v <= C.SPEED_CRUISE) return v;
+    var tc = (C.SPEED_CRUISE - C.SPEED_START) / C.SPEED_ACCEL;
+    return Math.min(C.SPEED_MAX, C.SPEED_CRUISE + C.SPEED_LATE * (t - tc));
+  }
 
   function overlap(a, b) {
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -136,11 +143,19 @@
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function lerp(a, b, k) { return a + (b - a) * clamp01(k); }
 
-  // Schwierigkeit über die Zeit. Das Tempo ist nach ca. 85 s am Anschlag,
-  // danach werden die Abstände weiter kürzer und Kombinationen häufiger.
-  function gapMin(t) { return t <= 90 ? lerp(C.GAP_MIN, 0.65, t / 90) : lerp(0.65, C.GAP_FLOOR, (t - 90) / 60); }
-  function gapRand(t) { return lerp(C.GAP_RAND, 0.3, t / 120); }
-  function patternChance(t) { return t < C.PATTERN_FROM ? 0 : lerp(0.15, 0.55, (t - C.PATTERN_FROM) / 105); }
+  // Schwierigkeit über die Zeit. Die ersten 45 s bleiben bewusst gemütlich (Einstieg für alle),
+  // danach zieht es an: kürzere Abstände, mehr Kombinationen, Tempo steigt langsam weiter.
+  function gapMin(t) {
+    if (t <= 45) return lerp(C.GAP_MIN, 0.7, t / 45);
+    if (t <= 90) return lerp(0.7, 0.6, (t - 45) / 45);
+    return lerp(0.6, C.GAP_FLOOR, (t - 90) / 40);
+  }
+  function gapRand(t) { return t <= 45 ? lerp(C.GAP_RAND, 0.7, t / 45) : lerp(0.7, 0.25, (t - 45) / 60); }
+  function patternChance(t) {
+    if (t < C.PATTERN_FROM) return 0;
+    if (t <= 45) return lerp(0.15, 0.3, (t - C.PATTERN_FROM) / 30);
+    return lerp(0.3, 0.65, (t - 45) / 55);
+  }
 
   // Kombinationen: [Art, Abstand zum vorigen Teil in px]
   // doppel/dreier: niedrige Hindernisse dicht hintereinander → nur ein hoher Sprung kommt drüber

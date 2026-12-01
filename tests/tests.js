@@ -85,7 +85,8 @@
   test('Tempo steigt und hat eine Obergrenze', function () {
     ok(G.speedAt(30) > G.speedAt(0));
     eq(G.speedAt(500), C.SPEED_MAX);
-    ok(G.speedAt(80) < C.SPEED_MAX, 'Höchsttempo erst nach ca. 85 s');
+    ok(G.speedAt(80) < C.SPEED_CRUISE, 'zügiger Anstieg bis ca. 85 s');
+    ok(G.speedAt(120) > C.SPEED_CRUISE && G.speedAt(120) < C.SPEED_MAX, 'danach langsam weiter');
   });
   test('Bei Höchsttempo bleibt genug Reaktionszeit (Sichtweite / Tempo > 0,5 s)', function () {
     var sight = C.WORLD_W - (C.ULLI_X + C.HIT.x + C.HIT.w);
@@ -102,8 +103,8 @@
   });
   test('Abstände werden mit der Zeit kürzer, auch nach dem Höchsttempo', function () {
     ok(G.gapMin(0) > G.gapMin(90), '0 → 90 s');
-    ok(G.gapMin(90) > G.gapMin(150), '90 → 150 s');
-    ok(G.gapMin(150) * C.SPEED_MAX > 120, 'kürzester Abstand bleibt lösbar');
+    ok(G.gapMin(90) > G.gapMin(130), '90 → 130 s');
+    ok(G.gapMin(200) * C.SPEED_MAX > 120, 'kürzester Abstand bleibt lösbar');
     eq(G.patternChance(10), 0);
     ok(G.patternChance(120) > G.patternChance(30));
   });
