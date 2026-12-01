@@ -145,7 +145,7 @@
         h.native = h.native || {};
         h.native[set] = !!im.naturalWidth;
         if (!im.naturalWidth) im = set === 'weihnachten' && h.imgs.winter.naturalWidth ? h.imgs.winter : h.imgs.sommer;
-        h.pale[set] = pale(im);
+        h.src = h.src || {}; h.src[set] = im;
         h.lights[set] = windowLights(im);
       });
     });
@@ -503,6 +503,12 @@
     return c;
   }
   var GROUND_TUCK = 6;
+  function housePale(hs, set, w) {
+    hs.paleW = hs.paleW || {};
+    var key = set + '/' + w;
+    if (!hs.paleW[key]) hs.paleW[key] = pale(hs.src ? hs.src[set] : hs.img, hazeFor(w));
+    return hs.paleW[key];
+  }
   var WAVER_SPR = S.WAVER.map(makeSprite);
   var WAVER_XMAS_SPR = S.WAVER_XMAS.map(makeSprite);
   function darker(src) {
@@ -513,10 +519,13 @@
   var WAVER_NIGHT = WAVER_SPR.map(darker), WAVER_XMAS_NIGHT = WAVER_XMAS_SPR.map(darker);
   var propCache = {}, nightHouses = [], frontAt = [], wavers = [], glowAt = [], lampsLit = [], signsAt = [], drivesAt = [], plazasAt = [], pathsAt = [], binsAt = [], carsAt = [], tracksAt = [];
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
-  // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern, dann leicht durchsichtig zeichnen,
-  // damit Ulli und die Hindernisse sich abheben
-  var BG_ALPHA = 0.72, BG_SAT = 0.6, BG_CONTRAST = 0.85;
-  function pale(src) {
+  // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern und leicht in die Himmelsfarbe
+  // mischen (Dunst), damit Ulli und die Hindernisse sich abheben. Die Grafiken bleiben dabei deckend –
+  // echte Durchsichtigkeit ließ Rasen und Himmel durch Büsche, Zwerge und Autos scheinen.
+  var BG_HAZE = 0.28, BG_SAT = 0.6, BG_CONTRAST = 0.85;
+  function hexRgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function hazeFor(w) { var L = WORLD_LOOK[w]; return L.night >= 0.4 ? null : hexRgb(L.sky[2]); } // nachts dämpft schon die Dunkelheit
+  function pale(src, haze) {
     var c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
     var x = c.getContext('2d'); x.drawImage(src, 0, 0);
     try {
@@ -525,7 +534,9 @@
         var g = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2];
         for (var k = 0; k < 3; k++) {
           var v = g + (p[i + k] - g) * BG_SAT;
-          p[i + k] = Math.max(0, Math.min(255, 128 + (v - 128) * BG_CONTRAST));
+          v = 128 + (v - 128) * BG_CONTRAST;
+          if (haze) v = v + (haze[k] - v) * BG_HAZE;
+          p[i + k] = Math.max(0, Math.min(255, v));
         }
       }
       x.putImageData(d, 0, 0);
@@ -562,13 +573,14 @@
   }
   function propSprites(w) {
     if (!propCache[w]) {
-      var L = WORLD_LOOK[w];
+      var L = WORLD_LOOK[w], hz = hazeFor(w);
+      var paleW = function (c) { return pale(c, hz); };
       propCache[w] = { Bl: L.tree.lights ? makeTreeLights(L.tree, true) : null, bl: L.tree.lights ? makeTreeLights(L.tree, false) : null,
-        B: pale(makeTree(L.tree, true)), b: pale(makeTree(L.tree, false)), h: pale(makeBush(L.tree)), L: pale(makeLamp(L.night >= 0.4)), S: makeSign(),
-        M: pale(makeBins([LID.black], L.tree.snow)), T: pale(makeBins([LID.black, LID.blue], L.tree.snow)),
-        Y: pale(makeBins([LID.yellow], L.tree.snow)), R: pale(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)),
-        E: pale(makeGarage(L.tree.snow)), Z: pale(makeGnome()), K: pale(makeCatBins(L.tree.snow)), F: pale(makeBike()),
-        P: pale(makeBusStop(L.tree.snow)), C: pale(makeCar()), V: pale(makeCar(true)), W: pale(makeGarageRow(L.tree.snow)), X: pale(makeStairs(L.tree)),
+        B: paleW(makeTree(L.tree, true)), b: paleW(makeTree(L.tree, false)), h: paleW(makeBush(L.tree)), L: paleW(makeLamp(L.night >= 0.4)), S: makeSign(),
+        M: paleW(makeBins([LID.black], L.tree.snow)), T: paleW(makeBins([LID.black, LID.blue], L.tree.snow)),
+        Y: paleW(makeBins([LID.yellow], L.tree.snow)), R: paleW(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)),
+        E: paleW(makeGarage(L.tree.snow)), Z: paleW(makeGnome()), K: paleW(makeCatBins(L.tree.snow)), F: paleW(makeBike()),
+        P: paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(makeStairs(L.tree)),
         G: makeYellowBin(L.tree.snow), fences: {} };
     }
     return propCache[w];
@@ -811,14 +823,20 @@
           var hs = houses[h], hx = hs.x - off + rep2 * streetW;
           if (hx > C.WORLD_W || hx + hs.img.width < 0) continue;
           var set = L.set || 'sommer', nativeNight = set === 'weihnachten' && hs.native && hs.native.weihnachten;
-          if (nativeNight) nightHouses.push([hs.pale[set], hx, top - hs.img.height]); // nachher, nicht abgedunkelt
-          else bctx.drawImage(hs.pale[set] || hs.img, hx, top - hs.img.height);
+          var hp = housePale(hs, set, w);
+          // Rasen reicht ein paar Pixel unter das Haus: zwischen runden Büschen am Hausfuß scheint sonst Himmel
+          // durch, und das Haus wirkt, als würde es schweben (nur hinter dem Haus, nicht in den Lücken)
+          bctx.globalCompositeOperation = 'destination-over';
+          bctx.fillStyle = L.lawn[0]; bctx.fillRect(hx, top - GROUND_TUCK, hs.img.width, GROUND_TUCK);
+          bctx.globalCompositeOperation = 'source-over';
+          if (nativeNight) nightHouses.push([hp, hx, top - hs.img.height]); // nachher, nicht abgedunkelt
+          else bctx.drawImage(hp, hx, top - hs.img.height);
           if (L.lit && !nativeNight) { var lc = lightsCanvas(hs.lights[set], L.lit); if (lc) glowAt.push([lc, hx, top - hs.img.height]); }
           var ex = HOUSE_EXTRA[h + 1];
           if (ex && ex.waver) wavers.push(hx + Math.round(hs.img.width * ex.waver));
           if (ex && ex.fence) {
             var fw = hs.img.width + 8, gx = Math.round(hs.img.width * ex.gate) + 4, ps0 = propSprites(w);
-            if (!ps0.fences[h]) ps0.fences[h] = pale(makeFence(fw, gx, L.tree.snow));
+            if (!ps0.fences[h]) ps0.fences[h] = pale(makeFence(fw, gx, L.tree.snow), hazeFor(w));
             if (nativeNight) frontAt.push([ps0.fences[h], hx - 4, top - 11 + 1]); // vor das Nachthaus, das später gezeichnet wird
             else bctx.drawImage(ps0.fences[h], hx - 4, top - 11 + 1);
             pathsAt.push(hx - 4 + gx);
@@ -847,10 +865,6 @@
       bctx.drawImage(ly.near, -nx, GROUND - 120); bctx.drawImage(ly.near, TILE - nx, GROUND - 120);
     }
     bctx = main;
-    // Rasen reicht ein paar Pixel unter die Häuser: zwischen runden Büschen am Hausfuß scheint sonst Himmel durch,
-    // und die Häuser wirken, als würden sie schweben
-    bctx.fillStyle = L.lawn[0]; bctx.fillRect(0, top - GROUND_TUCK, C.WORLD_W, GROUND_TUCK);
-    bctx.globalAlpha = L.night >= 0.4 ? 1 : BG_ALPHA; // nachts deckend: dort dämpft schon die Dunkelheit, sonst wirkt alles durchsichtig
     bctx.drawImage(layer, 0, 0);
     bctx.globalAlpha = 1;
     signsAt.forEach(function (q) { bctx.drawImage(q[0], q[1], top - q[0].height); });
@@ -912,9 +926,8 @@
       }
     }
     // Nacht: Häuser und Himmel abdunkeln (Platzhalter, bis es Nachtversionen gibt)
-    if (L.night) { bctx.fillStyle = 'rgba(16, 18, 48, ' + L.night + ')'; bctx.fillRect(0, 0, C.WORLD_W, top - GROUND_TUCK); }
+    if (L.night) { bctx.fillStyle = 'rgba(16, 18, 48, ' + L.night + ')'; bctx.fillRect(0, 0, C.WORLD_W, top); }
     if (nightHouses.length) {
-      bctx.globalAlpha = 0.9;
       for (var nh = 0; nh < nightHouses.length; nh++) bctx.drawImage(nightHouses[nh][0], nightHouses[nh][1], nightHouses[nh][2]);
       bctx.globalAlpha = 1;
       for (var fi = 0; fi < frontAt.length; fi++) bctx.drawImage(frontAt[fi][0], frontAt[fi][1], frontAt[fi][2]);
