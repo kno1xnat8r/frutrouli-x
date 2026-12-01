@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 1.2 (Testversion)**
+**Stand: Prototyp 1.3 (Testversion)**
 
 ## Spielregeln
 
@@ -72,7 +72,8 @@ abheben (Stärke: `BG_ALPHA`, `BG_SAT`, `BG_CONTRAST` in `js/app.js`).
 Die Höhe jedes Hauses im Spiel steht in `tools/haeuser.py` (Tabelle `H`).
 
 Zwischen den Häusern stehen Bäume, Büsche, Laternen, Mülltonnen, Einfahrten mit Garage, Gartenzwerge,
-ein Fahrrad und eine Katze auf den Mülltonnen. Einfahrten zwischen Haus 3 und 4 sowie 5 und 6,
+ein Fahrrad und eine Katze auf den Mülltonnen. Einfahrt mit Garage zwischen Haus 3 und 4, zwischen 5 und 6 eine Einfahrt mit dunklem SUV,
+die von einer gelben Tonne blockiert wird,
 eine Bushaltestelle zwischen Haus 8 und 9, vor Haus 6 ein weißer Zaun mit Gartentor und Weg zur Tür.
 Zwischen Haus 11 und Haus 1 ist die größte Lücke. Sie sind im Code gezeichnet und ändern sich mit der
 Welt (Blüten im Frühling, grün im Sommer, bunt im Herbst, kahl und verschneit im Winter, leuchtende Laternen
