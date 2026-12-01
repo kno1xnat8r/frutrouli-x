@@ -81,32 +81,39 @@
     ok(G.overlap(G.ulliBox(s), G.obstacleBox(bee)), 'im Sprung');
   });
 
-  // ---------- Tempo ----------
-  test('Tempo steigt und hat eine Obergrenze', function () {
-    ok(G.speedAt(30) > G.speedAt(0));
-    eq(G.speedAt(500), C.SPEED_MAX);
-    ok(G.speedAt(80) < C.SPEED_CRUISE, 'zügiger Anstieg bis ca. 85 s');
-    ok(G.speedAt(120) > C.SPEED_CRUISE && G.speedAt(120) < C.SPEED_MAX, 'danach langsam weiter');
+  // ---------- Tempo und Stufen (für jede Stufe) ----------
+  G.LEVEL_ORDER.forEach(function (name) {
+    var L = G.LEVELS[name];
+    test(name + ': Tempo steigt und hat eine Obergrenze', function () {
+      ok(G.speedAt(30, name) > G.speedAt(0, name));
+      eq(G.speedAt(1000, name), L.speed.max);
+    });
+    test(name + ': Bei Höchsttempo bleibt genug Reaktionszeit (Sichtweite / Tempo > 0,5 s)', function () {
+      var sight = C.WORLD_W - (C.ULLI_X + C.HIT.x + C.HIT.w);
+      ok(sight / L.speed.max > 0.5, (sight / L.speed.max).toFixed(2) + ' s');
+    });
+    test(name + ': Doppel und Dreier sind mit einem hohen Sprung lösbar, sobald sie kommen', function () {
+      var h = sizes().low[1] - L.inset, v = C.JUMP_V, g = C.GRAVITY;
+      var air = 2 * Math.sqrt(v * v - 2 * g * h) / g;
+      function needed(n) { return n * (sizes().low[0] - 2 * L.inset) + (n - 1) * (C.PAIR_GAP + 2 * L.inset) + C.HIT.w; }
+      if (L.combos.doppel !== undefined) ok(air * G.speedAt(L.combos.doppel, name) > needed(2) + 8, 'Doppel');
+      if (L.combos.dreier !== undefined) ok(air * G.speedAt(L.combos.dreier, name) > needed(3) + 8, 'Dreier');
+    });
+    test(name + ': Abstände werden kürzer, Kombinationen häufiger', function () {
+      ok(G.gapMin(0, name) > G.gapMin(200, name));
+      ok(G.gapMin(500, name) * L.speed.max > 120, 'kürzester Abstand bleibt lösbar');
+      eq(G.patternChance(0, name), 0);
+      ok(G.patternChance(200, name) > G.patternChance(L.pattern[0][0], name));
+    });
   });
-  test('Bei Höchsttempo bleibt genug Reaktionszeit (Sichtweite / Tempo > 0,5 s)', function () {
-    var sight = C.WORLD_W - (C.ULLI_X + C.HIT.x + C.HIT.w);
-    ok(sight / C.SPEED_MAX > 0.5, (sight / C.SPEED_MAX).toFixed(2) + ' s');
+  test('Stufen: Spaziergang < Joggen < Sprint (Tempo nach 30 s)', function () {
+    ok(G.speedAt(30, 'spaziergang') < G.speedAt(30, 'joggen'));
+    ok(G.speedAt(30, 'joggen') < G.speedAt(30, 'sprint'));
   });
-
-  test('Doppel und Dreier: ein hoher Sprung reicht ab dem Zeitpunkt, ab dem sie kommen', function () {
-    // Zeit, in der Ulli beim hohen Sprung höher als ein niedriges Hindernis ist
-    var h = sizes().low[1] - 2, v = C.JUMP_V, g = C.GRAVITY;
-    var disc = Math.sqrt(v * v - 2 * g * h), air = 2 * disc / g;
-    function needed(n) { return n * sizes().low[0] + (n - 1) * C.PAIR_GAP + C.HIT.w - 4 * n; }
-    ok(air * G.speedAt(C.PATTERN_FROM) > needed(2) + 8, 'Doppel bei ' + C.PATTERN_FROM + ' s');
-    ok(air * G.speedAt(45) > needed(3) + 8, 'Dreier bei 45 s');
-  });
-  test('Abstände werden mit der Zeit kürzer, auch nach dem Höchsttempo', function () {
-    ok(G.gapMin(0) > G.gapMin(90), '0 → 90 s');
-    ok(G.gapMin(90) > G.gapMin(130), '90 → 130 s');
-    ok(G.gapMin(200) * C.SPEED_MAX > 120, 'kürzester Abstand bleibt lösbar');
-    eq(G.patternChance(10), 0);
-    ok(G.patternChance(120) > G.patternChance(30));
+  test('Stufe wird beim Neustart beibehalten, unbekannte Stufe → Joggen', function () {
+    var s = G.newState({ sizes: sizes(), level: 'sprint' });
+    G.press(s); eq(s.level, 'sprint'); eq(s.speed, G.LEVELS.sprint.speed.start);
+    eq(G.newState({ level: 'quatsch' }).level, G.DEFAULT_LEVEL);
   });
 
   // ---------- Ablauf ----------
@@ -136,7 +143,7 @@
     var s = G.newState({ sizes: sizes(), rand: function () { return 0.9; } });
     G.press(s); G.release(s);
     var kinds = {};
-    for (var i = 0; i < 120 * (C.ONLY_LOW_UNTIL - 0.5); i++) {
+    for (var i = 0; i < 120 * (G.LEVELS.joggen.onlyLowUntil - 0.5); i++) {
       G.step(s, STEP);
       if (s.mode !== 'running') { s.mode = 'running'; s.obstacles = []; }
       s.obstacles.forEach(function (o) { kinds[o.kind] = 1; });

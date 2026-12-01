@@ -1,6 +1,6 @@
 /*
  * Pixel-Grafiken als Text: ein Zeichen = ein Pixel, '.' = transparent.
- * Ulli ist von Hand nachgezeichnet nach der ChatGPT-Vorlage (28×40 Pixel).
+ * Ulli ist von Hand nachgezeichnet nach der ChatGPT-Vorlage (28×40 Pixel), mit kürzeren Haaren.
  */
 (function (root) {
   'use strict';
@@ -24,20 +24,20 @@
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
   var HEAD = [
-    '...............KK...........',
-    '............KKKWWK..........',
-    '..........KKWWWWWWKK........',
-    '.........KWWWWLWWWWWK.......',
-    '........KWWWLWWWWWWWWK......',
-    '........KWWLWWWWWWWWWK......',
-    '.......KWWWWWWLSSSSSSK......',
-    '.......KWWLWWLSSWWWWSSK.....',
-    '......KLWWWWWLSKKKKKKKKK....',
-    '......KLLWWWWSSKSSSSKSSSK...',
-    '......KLLLWWSSSKSKSSKSKSK...',
-    '.......KLLLWSSSKKKKKKKKKK...',
-    '.......KKLLSOSSSSSSSSSSK....',
-    '........KKLSBBSSSKKKKKKK....',
+    '............................',
+    '............................',
+    '...........KKKKKKK..........',
+    '.........KKWWLWWWWKK........',
+    '........KWWLWWWWWWWWK.......',
+    '........KWLWWWWWWWWWK.......',
+    '.......KWWLWWWWSSSSSSK......',
+    '.......KLWWLWSSSWWWWSSK.....',
+    '.......KLLWSSSSKKKKKKKKK....',
+    '.......KLLSSOSSKSSSSKSSSK...',
+    '.......KLSSOBSSKSKSSKSKSK...',
+    '.......KSSSSOSSKKKKKKKKKK...',
+    '........KSSSSSSSSSSSSSSK....',
+    '........KKSSBBSSSKKKKKKK....',
     '.........KKSSSSSKWWWWWK.....',
     '..........KSSSSSKKRRRK......'
   ];
@@ -107,7 +107,7 @@
     });
   }
   var HEAD_HIT = HEAD.slice(0, 13).concat([
-    '........KKLSBBSSSKKKKKKK....',
+    '........KKSSBBSSSKKKKKKK....',
     '.........KKSSSSSKRRRRRK.....',
     '..........KSSSSSKKKKKK......'
   ]);

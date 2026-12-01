@@ -4,20 +4,33 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.3 (Testversion)**
+**Stand: Prototyp 0.4 (Testversion)**
 
 ## Spielregeln
 
 - **Kurz tippen**: kleiner Sprung (über niedrige Hindernisse)
 - **Gedrückt halten**: hoher Sprung (über hohe Hindernisse)
 - **Fliegende Hindernisse**: nicht springen, drunter durchlaufen
-- Das Tempo steigt bis ca. 85 Sekunden zügig, danach langsamer. Eine Runde dauert etwa 30 bis 90 Sekunden.
-- Ab Sekunde 15 kommen Kombinationen: zwei niedrige Hindernisse dicht hintereinander (nur ein hoher Sprung
-  kommt drüber), ab 30 s Biene mit Baumstumpf direkt dahinter, ab 45 s drei niedrige hintereinander.
-- Die ersten 45 Sekunden bleiben bewusst gemütlich, danach zieht es an: Die Abstände werden immer kürzer,
-  Kombinationen häufiger, und nach ca. 85 Sekunden steigt das Tempo langsam weiter.
+- Das Tempo steigt laufend. Wie schnell und wie dicht die Hindernisse kommen, hängt von der Stufe ab (siehe unten).
+- Kombinationen: zwei oder drei niedrige Hindernisse dicht hintereinander (nur ein hoher Sprung kommt drüber)
+  und Biene mit Baumstumpf direkt dahinter. Die Abstände werden mit der Zeit immer kürzer.
 - Punkte = zurückgelegte Strecke. Der Highscore wird pro Gerät gespeichert.
 - Pause-Knopf und Ton-aus-Knopf oben rechts. Wechselt man die App, pausiert das Spiel automatisch.
+
+## Stufen
+
+Auf dem Startbildschirm (und nach jeder Runde) wählt der gelbe Knopf **STUFE** die Schwierigkeit.
+Das Handy merkt sich die Stufe, jede Stufe hat ihren eigenen Highscore.
+
+| | Spaziergang | Joggen | Sprint |
+|---|---|---|---|
+| Starttempo → Höchsttempo | 75 → 220 | 95 → 330 | 120 → 340 |
+| Bienen ab | 25 s | 12 s | 5 s |
+| Kombinationen | ab 40 s, nur Doppel | ab 15 s, alle | ab 5 s, alle |
+| Trefferzone der Hindernisse | etwas kleiner (gnädiger) | normal | normal |
+
+Spaziergang ist bewusst sehr gemütlich, Joggen entspricht Version 0.3. Beim ersten Start ist Joggen eingestellt.
+Die Werte stehen in `js/game.js` unter `LEVELS`.
 
 ## Welten
 
@@ -73,5 +86,5 @@ lädt die neue Version beim nächsten oder übernächsten Start.
 
 ## Herkunft der Grafiken
 
-Ulli wurde nach einer mit ChatGPT erzeugten Vorlage von Hand als Pixel-Art (28×40) nachgezeichnet.
+Ulli wurde nach einer mit ChatGPT erzeugten Vorlage von Hand als Pixel-Art (28×40) nachgezeichnet, mit kürzeren Haaren.
 Hindernisse, Hintergründe und Töne sind im Code erzeugt.

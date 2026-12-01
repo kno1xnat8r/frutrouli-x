@@ -16,24 +16,64 @@
     GRAVITY: 1250,
     JUMP_V: 365,         // Sprung bei gehaltenem Finger: ca. 53 px hoch
     JUMP_CUT: 190,       // früh loslassen: Aufstieg wird auf diese Geschwindigkeit gebremst (ca. 14 px)
-    SPEED_START: 95,
-    SPEED_MAX: 330,      // absolute Obergrenze (ab ca. 160 s)
-    SPEED_CRUISE: 300,   // bis hierher steigt das Tempo zügig (ca. 85 s), danach nur noch langsam
-    SPEED_LATE: 0.4,     // px/s pro Sekunde nach dem zügigen Anstieg
-    SPEED_ACCEL: 2.4,    // px/s pro Sekunde → Höchsttempo nach ca. 85 s
     FLY_EXTRA: 25,       // fliegende Hindernisse sind etwas schneller als der Boden
     FLY_BOTTOM: 46,      // Unterkante der Biene über dem Boden (Ulli ist 38 px hoch: drunter durchlaufen geht)
     SCORE_DIV: 8,        // Punkte = Strecke / 8
-    GAP_MIN: 0.75,       // Mindestabstand zwischen Hindernissen in Sekunden Laufzeit
-    GAP_RAND: 0.9,
-    GAP_FLOOR: 0.52,     // kürzester Abstand, ab ca. 130 s
-    PATTERN_FROM: 15,    // ab hier kommen Kombinationen (Doppel, Dreier, Biene + Stumpf)
     PAIR_GAP: 14,        // Abstand zwischen dicht folgenden niedrigen Hindernissen
-    ONLY_LOW_UNTIL: 6,   // die ersten Sekunden nur niedrige Hindernisse
-    FLY_FROM: 12,        // Bienen erst ab Sekunde 12
     OVER_LOCK: 1.0,      // so lange nach dem Treffer wird Tippen ignoriert
     COUNTDOWN: 1.5       // Countdown nach der Pause
   };
+
+
+  // ---------- Schwierigkeitsstufen ----------
+  // Zeitverläufe als Stützpunkte [Sekunde, Wert], dazwischen linear, davor/danach konstant.
+  // Joggen entspricht Version 0.3. Spaziergang ist bewusst sehr gemütlich (lieber zu leicht als zu schwer).
+  var LEVELS = {
+    spaziergang: {
+      name: 'SPAZIERGANG',
+      speed: { start: 75, accel: 1.6, cruise: 200, late: 0.3, max: 220 },
+      gapMin: [[0, 0.95], [60, 0.85], [120, 0.75], [180, 0.7]],
+      gapRand: [[0, 1.0], [120, 0.6]],
+      pattern: [[40, 0.08], [90, 0.2], [150, 0.3]],
+      onlyLowUntil: 10, flyFrom: 25, flyShare: 0.15,
+      combos: { doppel: 40 },
+      inset: 3
+    },
+    joggen: {
+      name: 'JOGGEN',
+      speed: { start: 95, accel: 2.4, cruise: 300, late: 0.4, max: 330 },
+      gapMin: [[0, 0.75], [45, 0.7], [90, 0.6], [130, 0.52]],
+      gapRand: [[0, 0.9], [45, 0.7], [105, 0.25]],
+      pattern: [[15, 0.15], [45, 0.3], [100, 0.65]],
+      onlyLowUntil: 6, flyFrom: 12, flyShare: 0.2,
+      combos: { doppel: 15, 'biene-stumpf': 30, dreier: 45 },
+      inset: 2
+    },
+    sprint: {
+      name: 'SPRINT',
+      speed: { start: 120, accel: 3.0, cruise: 310, late: 0.5, max: 340 },
+      gapMin: [[0, 0.7], [30, 0.63], [70, 0.58], [110, 0.56]],
+      gapRand: [[0, 0.7], [60, 0.2]],
+      pattern: [[5, 0.25], [40, 0.5], [80, 0.7]],
+      onlyLowUntil: 3, flyFrom: 5, flyShare: 0.22,
+      combos: { doppel: 5, 'biene-stumpf': 12, dreier: 20 },
+      inset: 2
+    }
+  };
+  var LEVEL_ORDER = ['spaziergang', 'joggen', 'sprint'];
+  var DEFAULT_LEVEL = 'joggen';
+  function lv(name) { return LEVELS[name] || LEVELS[DEFAULT_LEVEL]; }
+
+  function curve(points, t) {
+    if (t <= points[0][0]) return points[0][1];
+    for (var i = 1; i < points.length; i++) {
+      if (t <= points[i][0]) {
+        var a = points[i - 1], b = points[i];
+        return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+      }
+    }
+    return points[points.length - 1][1];
+  }
 
   // ---------- Welten nach Kalender (gleiche Regeln wie im Poker-Spiel) ----------
   // Winter 27.12.–14.03. · Frühling 15.03.–31.05. · Sommer 01.06.–31.08. · Herbst 01.09.–30.11.
@@ -69,11 +109,13 @@
   // ---------- Physik ----------
   function maxJumpHeight() { return C.JUMP_V * C.JUMP_V / (2 * C.GRAVITY); }
   function minJumpHeight() { return C.JUMP_CUT * C.JUMP_CUT / (2 * C.GRAVITY); }
-  function speedAt(t) {
-    var v = C.SPEED_START + C.SPEED_ACCEL * t;
-    if (v <= C.SPEED_CRUISE) return v;
-    var tc = (C.SPEED_CRUISE - C.SPEED_START) / C.SPEED_ACCEL;
-    return Math.min(C.SPEED_MAX, C.SPEED_CRUISE + C.SPEED_LATE * (t - tc));
+  // Tempo: zügiger Anstieg bis "cruise", danach langsam weiter bis "max"
+  function speedAt(t, level) {
+    var p = lv(level).speed;
+    var v = p.start + p.accel * t;
+    if (v <= p.cruise) return v;
+    var tc = (p.cruise - p.start) / p.accel;
+    return Math.min(p.max, p.cruise + p.late * (t - tc));
   }
 
   function overlap(a, b) {
@@ -84,8 +126,9 @@
   function ulliBox(s) {
     return { x: C.ULLI_X + C.HIT.x, y: s.y + (C.ULLI_H - C.HIT.y - C.HIT.h), w: C.HIT.w, h: C.HIT.h };
   }
-  function obstacleBox(o) {
-    return { x: o.x + 2, y: o.y, w: o.w - 4, h: o.h - 2 };
+  function obstacleBox(o, level) {
+    var k = lv(level).inset;
+    return { x: o.x + k, y: o.y, w: o.w - 2 * k, h: o.h - k };
   }
 
   // sizes: { low: [w,h], high: [w,h], fly: [w,h] } kommt aus den Grafiken
@@ -97,7 +140,8 @@
       rand: opts.rand || Math.random,
       t: 0,                    // Laufzeit dieser Runde
       dist: 0,
-      speed: C.SPEED_START,
+      level: LEVELS[opts.level] ? opts.level : DEFAULT_LEVEL,
+      speed: 0,
       y: 0, vy: 0, grounded: true, holding: false,
       obstacles: [],
       sinceSpawn: 0, nextGap: 0,
@@ -108,10 +152,11 @@
   }
 
   function start(s) {
-    var keep = { sizes: s.sizes, rand: s.rand };
+    var keep = { sizes: s.sizes, rand: s.rand, level: s.level };
     var n = newState(keep);
     for (var k in n) s[k] = n[k];
     s.mode = 'running';
+    s.speed = speedAt(0, s.level);
     s.nextGap = C.WORLD_W * 0.6;
   }
 
@@ -140,39 +185,29 @@
     if (s.mode === 'running' || s.mode === 'countdown') { s.mode = 'paused'; s.holding = false; }
   }
 
-  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function lerp(a, b, k) { return a + (b - a) * clamp01(k); }
-
-  // Schwierigkeit über die Zeit. Die ersten 45 s bleiben bewusst gemütlich (Einstieg für alle),
-  // danach zieht es an: kürzere Abstände, mehr Kombinationen, Tempo steigt langsam weiter.
-  function gapMin(t) {
-    if (t <= 45) return lerp(C.GAP_MIN, 0.7, t / 45);
-    if (t <= 90) return lerp(0.7, 0.6, (t - 45) / 45);
-    return lerp(0.6, C.GAP_FLOOR, (t - 90) / 40);
-  }
-  function gapRand(t) { return t <= 45 ? lerp(C.GAP_RAND, 0.7, t / 45) : lerp(0.7, 0.25, (t - 45) / 60); }
-  function patternChance(t) {
-    if (t < C.PATTERN_FROM) return 0;
-    if (t <= 45) return lerp(0.15, 0.3, (t - C.PATTERN_FROM) / 30);
-    return lerp(0.3, 0.65, (t - 45) / 55);
+  function gapMin(t, level) { return curve(lv(level).gapMin, t); }
+  function gapRand(t, level) { return curve(lv(level).gapRand, t); }
+  function patternChance(t, level) {
+    var pts = lv(level).pattern;
+    return t < pts[0][0] ? 0 : curve(pts, t);
   }
 
-  // Kombinationen: [Art, Abstand zum vorigen Teil in px]
-  // doppel/dreier: niedrige Hindernisse dicht hintereinander → nur ein hoher Sprung kommt drüber
-  // biene-stumpf: erst unter der Biene durch, dann sofort hoch springen
+  // Kombinationen: doppel/dreier = niedrige Hindernisse dicht hintereinander (nur ein hoher Sprung kommt drüber),
+  // biene-stumpf = erst unter der Biene durch, dann sofort hoch springen
   function choosePattern(s) {
-    var t = s.t, r = s.rand();
-    if (t < C.ONLY_LOW_UNTIL) return [['low', 0]];
-    if (s.rand() < patternChance(t)) {
-      var list = ['doppel'];
-      if (t >= 30) list.push('biene-stumpf');
-      if (t >= 45) list.push('dreier');
-      var p = list[Math.floor(s.rand() * list.length)];
-      if (p === 'doppel') return [['low', 0], ['low', C.PAIR_GAP]];
-      if (p === 'dreier') return [['low', 0], ['low', C.PAIR_GAP], ['low', C.PAIR_GAP]];
-      return [['fly', 0], ['high', Math.round(s.speed * 0.55)]];
+    var L = lv(s.level), t = s.t, r = s.rand();
+    if (t < L.onlyLowUntil) return [['low', 0]];
+    if (s.rand() < patternChance(t, s.level)) {
+      var list = [];
+      for (var k in L.combos) if (t >= L.combos[k]) list.push(k);
+      if (list.length) {
+        var p = list[Math.floor(s.rand() * list.length)];
+        if (p === 'doppel') return [['low', 0], ['low', C.PAIR_GAP]];
+        if (p === 'dreier') return [['low', 0], ['low', C.PAIR_GAP], ['low', C.PAIR_GAP]];
+        return [['fly', 0], ['high', Math.round(s.speed * 0.55)]];
+      }
     }
-    if (t >= C.FLY_FROM && r < 0.2) return [['fly', 0]];
+    if (t >= L.flyFrom && r < L.flyShare) return [['fly', 0]];
     return [[r < 0.6 ? 'low' : 'high', 0]];
   }
 
@@ -189,7 +224,7 @@
       x += size[0];
     }
     s.sinceSpawn = 0;
-    s.nextGap = s.speed * (gapMin(s.t) + s.rand() * gapRand(s.t)) + (x - C.WORLD_W - 4);
+    s.nextGap = s.speed * (gapMin(s.t, s.level) + s.rand() * gapRand(s.t, s.level)) + (x - C.WORLD_W - 4);
   }
 
   function step(s, dt) {
@@ -211,7 +246,7 @@
     if (s.mode !== 'running') return;
 
     s.t += dt;
-    s.speed = speedAt(s.t);
+    s.speed = speedAt(s.t, s.level);
     var dx = s.speed * dt;
     s.dist += dx;
     var oldScore = s.score;
@@ -234,7 +269,7 @@
       o.age += dt;
       o.x -= dx + (o.kind === 'fly' ? C.FLY_EXTRA * dt : 0);
       if (o.x + o.w < -4) { s.obstacles.splice(i, 1); continue; }
-      if (overlap(me, obstacleBox(o))) {
+      if (overlap(me, obstacleBox(o, s.level))) {
         s.mode = 'over';
         s.overT = 0;
         s.holding = false;
@@ -248,6 +283,7 @@
     C: C, WORLDS: WORLDS, worldFor: worldFor, easterSunday: easterSunday,
     maxJumpHeight: maxJumpHeight, gapMin: gapMin, patternChance: patternChance, minJumpHeight: minJumpHeight, speedAt: speedAt,
     overlap: overlap, ulliBox: ulliBox, obstacleBox: obstacleBox,
+    LEVELS: LEVELS, LEVEL_ORDER: LEVEL_ORDER, DEFAULT_LEVEL: DEFAULT_LEVEL, curve: curve,
     newState: newState, start: start, press: press, release: release, pause: pause, step: step
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

@@ -34,12 +34,20 @@ html, body {
 .is-paused .ico.pause { display: none; }
 .is-paused .ico.play { display: block; }
 
-.btn-world {
-  position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 56px);
-  font: bold 14px/1 ui-monospace, Menlo, Consolas, monospace;
-  padding: 12px 14px; border: 3px solid #141018; border-radius: 0;
-  background: #ffd23c; color: #141018; box-shadow: 3px 3px 0 #141018;
-  touch-action: none; white-space: nowrap;
+.menu {
+  position: fixed; left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 40px);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  pointer-events: none;
 }
-.btn-world[hidden] { display: none; }
+.btn-menu {
+  pointer-events: auto;
+  min-width: 220px;
+  font: bold 15px/1 ui-monospace, Menlo, Consolas, monospace;
+  padding: 14px 16px; border: 3px solid #141018; border-radius: 0;
+  background: #ffd23c; color: #141018; box-shadow: 3px 3px 0 #141018;
+  touch-action: none; white-space: nowrap; cursor: pointer;
+}
+.btn-menu:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141018; }
+.btn-menu[hidden] { display: none; }
+.btn-dev { background: #ffffff; font-size: 13px; padding: 10px 12px; }

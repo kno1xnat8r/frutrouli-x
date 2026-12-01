@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3';
+  var VERSION = '0.4';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -17,7 +17,11 @@
   function load(key, def) { try { var v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
   function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* egal */ } }
 
-  var hi = load('ulli.hi', 0);
+  // Stufe und Highscore je Stufe (der alte gemeinsame Highscore aus 0.1–0.3 gehört zu Joggen)
+  var level = load('ulli.stufe', G.DEFAULT_LEVEL);
+  if (!G.LEVELS[level]) level = G.DEFAULT_LEVEL;
+  function hiFor(l) { return load('ulli.hi.' + l, l === 'joggen' ? load('ulli.hi', 0) : 0); }
+  var hi = hiFor(level);
   var muted = load('ulli.mute', false);
   var worldPick = DEV ? (params.get('welt') || load('ulli.welt', 'auto')) : 'auto';
   if (worldPick !== 'auto' && G.WORLDS.indexOf(worldPick) < 0) worldPick = 'auto';
@@ -185,7 +189,7 @@
   window.addEventListener('resize', resize);
 
   // ---------- Zustand ----------
-  var state = G.newState({ sizes: sizes });
+  var state = G.newState({ sizes: sizes, level: level });
   var scrollX = 0;        // für Hintergrund-Parallax
   var particles = [];
   var dumbbell = null;    // fallende Hantel nach dem Treffer
@@ -199,7 +203,7 @@
       if (e === 'hit') {
         SFX.hit();
         dumbbell = { x: C.ULLI_X + 1, y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
-        if (state.score > hi) { hi = state.score; save('ulli.hi', hi); newRecord = true; } else newRecord = false;
+        if (state.score > hi) { hi = state.score; save('ulli.hi.' + state.level, hi); newRecord = true; } else newRecord = false;
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) { /* egal */ } }
       }
     }
@@ -307,6 +311,7 @@
     var y = safeTop + 6;
     drawText(bctx, String(state.score), 6, y, 2, col);
     drawText(bctx, 'HI ' + hi, 6, y + 14, 1, col);
+    drawText(bctx, G.LEVELS[state.level].name, 6, y + 22, 1, col);
 
     var mid = Math.round(GROUND * 0.32);
     var light = '#ffd23c', ink = '#141018';
@@ -390,6 +395,7 @@
   var btnPause = document.getElementById('btn-pause');
   var btnSound = document.getElementById('btn-sound');
   var btnWorld = document.getElementById('btn-world');
+  var btnLevel = document.getElementById('btn-level');
 
   function guard(btn, fn) {
     btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); ensureAudio(); fn(); });
@@ -401,6 +407,14 @@
   }
   guard(btnPause, function () { togglePause(); SFX.click(); });
   guard(btnSound, function () { muted = !muted; save('ulli.mute', muted); SFX.click(); updateButtons(true); });
+  guard(btnLevel, function () {
+    if (state.mode !== 'ready' && state.mode !== 'over') return;
+    var order = G.LEVEL_ORDER;
+    level = order[(order.indexOf(level) + 1) % order.length];
+    save('ulli.stufe', level);
+    state.level = level; hi = hiFor(level); newRecord = false;
+    SFX.click(); updateButtons(true);
+  });
   if (DEV) {
     guard(btnWorld, function () {
       var list = ['auto'].concat(G.WORLDS);
@@ -411,7 +425,7 @@
 
   var lastUi = '';
   function updateButtons(force) {
-    var key = state.mode + muted + worldPick;
+    var key = state.mode + muted + worldPick + level;
     if (!force && key === lastUi) return;
     lastUi = key;
     btnPause.hidden = !(state.mode === 'running' || state.mode === 'countdown' || state.mode === 'paused');
@@ -419,7 +433,10 @@
     btnPause.setAttribute('aria-label', state.mode === 'paused' ? 'Weiterspielen' : 'Pause');
     btnSound.classList.toggle('is-muted', muted);
     btnSound.setAttribute('aria-label', muted ? 'Ton an' : 'Ton aus');
-    btnWorld.hidden = !(DEV && (state.mode === 'ready' || state.mode === 'over'));
+    var menu = state.mode === 'ready' || state.mode === 'over';
+    btnLevel.hidden = !menu;
+    btnLevel.textContent = 'STUFE: ' + G.LEVELS[level].name;
+    btnWorld.hidden = !(DEV && menu);
     btnWorld.textContent = 'WELT: ' + (worldPick === 'auto' ? 'AUTO (' + WORLD_LOOK[currentWorld()].name + ')' : WORLD_LOOK[worldPick].name);
   }
 
