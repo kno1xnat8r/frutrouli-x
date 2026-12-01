@@ -92,6 +92,22 @@
     ok(sight / C.SPEED_MAX > 0.5, (sight / C.SPEED_MAX).toFixed(2) + ' s');
   });
 
+  test('Doppel und Dreier: ein hoher Sprung reicht ab dem Zeitpunkt, ab dem sie kommen', function () {
+    // Zeit, in der Ulli beim hohen Sprung höher als ein niedriges Hindernis ist
+    var h = sizes().low[1] - 2, v = C.JUMP_V, g = C.GRAVITY;
+    var disc = Math.sqrt(v * v - 2 * g * h), air = 2 * disc / g;
+    function needed(n) { return n * sizes().low[0] + (n - 1) * C.PAIR_GAP + C.HIT.w - 4 * n; }
+    ok(air * G.speedAt(C.PATTERN_FROM) > needed(2) + 8, 'Doppel bei ' + C.PATTERN_FROM + ' s');
+    ok(air * G.speedAt(45) > needed(3) + 8, 'Dreier bei 45 s');
+  });
+  test('Abstände werden mit der Zeit kürzer, auch nach dem Höchsttempo', function () {
+    ok(G.gapMin(0) > G.gapMin(90), '0 → 90 s');
+    ok(G.gapMin(90) > G.gapMin(150), '90 → 150 s');
+    ok(G.gapMin(150) * C.SPEED_MAX > 120, 'kürzester Abstand bleibt lösbar');
+    eq(G.patternChance(10), 0);
+    ok(G.patternChance(120) > G.patternChance(30));
+  });
+
   // ---------- Ablauf ----------
   test('Ohne Springen endet die Runde, mit Treffer und Punkten', function () {
     var s = G.newState({ sizes: sizes(), rand: function () { return 0.1; } });

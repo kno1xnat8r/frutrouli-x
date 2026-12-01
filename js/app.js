@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.1';
+  var VERSION = '0.2';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;

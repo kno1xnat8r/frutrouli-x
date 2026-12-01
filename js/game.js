@@ -17,13 +17,16 @@
     JUMP_V: 365,         // Sprung bei gehaltenem Finger: ca. 53 px hoch
     JUMP_CUT: 190,       // früh loslassen: Aufstieg wird auf diese Geschwindigkeit gebremst (ca. 14 px)
     SPEED_START: 95,
-    SPEED_MAX: 290,
-    SPEED_ACCEL: 2.3,    // px/s pro Sekunde → Höchsttempo nach ca. 85 s
+    SPEED_MAX: 300,
+    SPEED_ACCEL: 2.4,    // px/s pro Sekunde → Höchsttempo nach ca. 85 s
     FLY_EXTRA: 25,       // fliegende Hindernisse sind etwas schneller als der Boden
     FLY_BOTTOM: 46,      // Unterkante der Biene über dem Boden (Ulli ist 38 px hoch: drunter durchlaufen geht)
     SCORE_DIV: 8,        // Punkte = Strecke / 8
     GAP_MIN: 0.75,       // Mindestabstand zwischen Hindernissen in Sekunden Laufzeit
     GAP_RAND: 0.9,
+    GAP_FLOOR: 0.55,     // kürzester Abstand, ab ca. 150 s
+    PATTERN_FROM: 15,    // ab hier kommen Kombinationen (Doppel, Dreier, Biene + Stumpf)
+    PAIR_GAP: 14,        // Abstand zwischen dicht folgenden niedrigen Hindernissen
     ONLY_LOW_UNTIL: 6,   // die ersten Sekunden nur niedrige Hindernisse
     FLY_FROM: 12,        // Bienen erst ab Sekunde 12
     OVER_LOCK: 1.0,      // so lange nach dem Treffer wird Tippen ignoriert
@@ -130,22 +133,48 @@
     if (s.mode === 'running' || s.mode === 'countdown') { s.mode = 'paused'; s.holding = false; }
   }
 
-  function chooseKind(s) {
-    if (s.t < C.ONLY_LOW_UNTIL) return 'low';
-    var r = s.rand();
-    if (s.t >= C.FLY_FROM && r < 0.2) return 'fly';
-    return r < 0.6 ? 'low' : 'high';
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function lerp(a, b, k) { return a + (b - a) * clamp01(k); }
+
+  // Schwierigkeit über die Zeit. Das Tempo ist nach ca. 85 s am Anschlag,
+  // danach werden die Abstände weiter kürzer und Kombinationen häufiger.
+  function gapMin(t) { return t <= 90 ? lerp(C.GAP_MIN, 0.65, t / 90) : lerp(0.65, C.GAP_FLOOR, (t - 90) / 60); }
+  function gapRand(t) { return lerp(C.GAP_RAND, 0.3, t / 120); }
+  function patternChance(t) { return t < C.PATTERN_FROM ? 0 : lerp(0.15, 0.55, (t - C.PATTERN_FROM) / 105); }
+
+  // Kombinationen: [Art, Abstand zum vorigen Teil in px]
+  // doppel/dreier: niedrige Hindernisse dicht hintereinander → nur ein hoher Sprung kommt drüber
+  // biene-stumpf: erst unter der Biene durch, dann sofort hoch springen
+  function choosePattern(s) {
+    var t = s.t, r = s.rand();
+    if (t < C.ONLY_LOW_UNTIL) return [['low', 0]];
+    if (s.rand() < patternChance(t)) {
+      var list = ['doppel'];
+      if (t >= 30) list.push('biene-stumpf');
+      if (t >= 45) list.push('dreier');
+      var p = list[Math.floor(s.rand() * list.length)];
+      if (p === 'doppel') return [['low', 0], ['low', C.PAIR_GAP]];
+      if (p === 'dreier') return [['low', 0], ['low', C.PAIR_GAP], ['low', C.PAIR_GAP]];
+      return [['fly', 0], ['high', Math.round(s.speed * 0.55)]];
+    }
+    if (t >= C.FLY_FROM && r < 0.2) return [['fly', 0]];
+    return [[r < 0.6 ? 'low' : 'high', 0]];
   }
 
   function spawn(s) {
-    var kind = chooseKind(s);
-    var size = s.sizes[kind];
-    s.obstacles.push({
-      kind: kind, x: C.WORLD_W + 4, w: size[0], h: size[1],
-      y: kind === 'fly' ? C.FLY_BOTTOM : 0, age: 0
-    });
+    var parts = choosePattern(s);
+    var x = C.WORLD_W + 4;
+    for (var i = 0; i < parts.length; i++) {
+      var kind = parts[i][0], size = s.sizes[kind];
+      if (i > 0) x += parts[i][1];
+      s.obstacles.push({
+        kind: kind, x: x, w: size[0], h: size[1],
+        y: kind === 'fly' ? C.FLY_BOTTOM : 0, age: 0
+      });
+      x += size[0];
+    }
     s.sinceSpawn = 0;
-    s.nextGap = s.speed * (C.GAP_MIN + s.rand() * C.GAP_RAND) + size[0];
+    s.nextGap = s.speed * (gapMin(s.t) + s.rand() * gapRand(s.t)) + (x - C.WORLD_W - 4);
   }
 
   function step(s, dt) {
@@ -202,7 +231,7 @@
 
   var api = {
     C: C, WORLDS: WORLDS, worldFor: worldFor, easterSunday: easterSunday,
-    maxJumpHeight: maxJumpHeight, minJumpHeight: minJumpHeight, speedAt: speedAt,
+    maxJumpHeight: maxJumpHeight, gapMin: gapMin, patternChance: patternChance, minJumpHeight: minJumpHeight, speedAt: speedAt,
     overlap: overlap, ulliBox: ulliBox, obstacleBox: obstacleBox,
     newState: newState, start: start, press: press, release: release, pause: pause, step: step
   };
