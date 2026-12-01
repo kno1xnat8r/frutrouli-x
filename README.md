@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.9 (Testversion)**
+**Stand: Prototyp 1.0 (Testversion)**
 
 ## Spielregeln
 
@@ -64,12 +64,14 @@ jede Runde beginnt dort.
 
 Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter liegt ein Rasenstreifen, dahinter die Häuser.
 Der Rasen ist so breit, dass die Bienen davor fliegen und nicht vor den Häusern.
+Die Laufebene liegt bei ca. 60 % der Bildschirmhöhe, damit der Daumen unten nicht das Spielfeld verdeckt
+(auf kurzen Bildschirmen so hoch, wie es der Platz für Titel und Häuser erlaubt).
 Häuser und Bäume werden blass und leicht durchsichtig gezeichnet, damit Ulli und die Hindernisse sich
 abheben (Stärke: `BG_ALPHA`, `BG_SAT`, `BG_CONTRAST` in `js/app.js`).
 
 Die Höhe jedes Hauses im Spiel steht in `tools/haeuser.py` (Tabelle `H`).
 
-Zwischen den Häusern stehen Bäume, Büsche und Laternen. Sie sind im Code gezeichnet und ändern sich mit der
+Zwischen den Häusern stehen Bäume, Büsche, Laternen und Mülltonnen. Sie sind im Code gezeichnet und ändern sich mit der
 Welt (Blüten im Frühling, grün im Sommer, bunt im Herbst, kahl und verschneit im Winter, leuchtende Laternen
 nachts). Breite und Inhalt jeder Lücke stehen in `js/app.js` in der Tabelle `GAPS`.
 

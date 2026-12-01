@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.9';
+  var VERSION = '1.0';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -76,11 +76,12 @@
   // ---------- Häuser (Reihenfolge wie hochgeladen) ----------
   var HOUSE_COUNT = 11, HOUSE_PARALLAX = 0.7;
   // Lücken zwischen den Häusern (nach Haus 1, 2, …) und was darin steht:
-  // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne
+  // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne,
+  // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen
   var GAPS = [
-    [38, 'LB'], [26, 'h'], [44, 'bB'], [30, 'Lb'], [24, 'h'], [40, 'BL'],
-    [28, 'b'], [46, 'BhL'], [26, 'h'], [36, 'Lb'],
-    [110, 'bShB']   // nach Haus 11: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
+    [64, 'BhT'], [46, 'bh'], [72, 'BbhL'], [56, 'LYb'], [44, 'hb'], [70, 'BRL'],
+    [50, 'bM'], [78, 'BhbL'], [46, 'hT'], [62, 'LbB'],
+    [120, 'bShB']   // nach Haus 11: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
   ];
   var SIGN_X = 100;             // beim Start steht das Straßenschild an dieser Bildschirmposition
   var houses = [], streetW = 0, startOffset = 0, housesReady = false;
@@ -178,6 +179,24 @@
     if (st.snow) { x.fillStyle = st.snow; x.fillRect(3, 1, 5, 1); x.fillRect(9, 0, 6, 1); }
     return c;
   }
+  // Mülltonnen nebeneinander, Deckelfarben: schwarz (Rest), blau (Papier), gelb, braun (Bio)
+  function makeBins(lids, snow) {
+    var bw = 10, W = lids.length * (bw + 1) + 1, H = 16, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    lids.forEach(function (lid, i) {
+      var ox = i * (bw + 1);
+      x.fillStyle = '#141018'; x.fillRect(ox, 2, bw + 2, H - 4); x.fillRect(ox, 0, bw + 2, 4);
+      x.fillStyle = '#5c6470'; x.fillRect(ox + 1, 4, bw, H - 7);
+      x.fillStyle = '#727a86'; x.fillRect(ox + 2, 5, 2, H - 9);
+      x.fillStyle = '#4a515c'; x.fillRect(ox + bw - 2, 5, 2, H - 9);
+      x.fillStyle = lid; x.fillRect(ox + 1, 1, bw, 2);
+      x.fillStyle = '#141018'; x.fillRect(ox + 1, H - 3, 3, 3); x.fillRect(ox + bw - 2, H - 3, 3, 3); // Räder
+      if (snow) { x.fillStyle = snow; x.fillRect(ox + 1, 0, bw, 1); }
+    });
+    return c;
+  }
+  var LID = { black: '#2a2a32', blue: '#2a5aa8', yellow: '#e8c030', brown: '#7a5030' };
+
   function makeLamp(night) {
     var W = 9, H = 46, c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
@@ -239,7 +258,9 @@
   function propSprites(w) {
     if (!propCache[w]) {
       var L = WORLD_LOOK[w];
-      propCache[w] = { B: pale(makeTree(L.tree, true)), b: pale(makeTree(L.tree, false)), h: pale(makeBush(L.tree)), L: pale(makeLamp(L.night >= 0.4)), S: makeSign() };
+      propCache[w] = { B: pale(makeTree(L.tree, true)), b: pale(makeTree(L.tree, false)), h: pale(makeBush(L.tree)), L: pale(makeLamp(L.night >= 0.4)), S: makeSign(),
+        M: pale(makeBins([LID.black], L.tree.snow)), T: pale(makeBins([LID.black, LID.blue], L.tree.snow)),
+        Y: pale(makeBins([LID.yellow], L.tree.snow)), R: pale(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)) };
     }
     return propCache[w];
   }
@@ -354,9 +375,11 @@
     var scale = cw / C.WORLD_W;
     VIEW_H = Math.ceil(ch / scale);
     buf.width = C.WORLD_W; buf.height = VIEW_H;
-    GROUND = Math.round(VIEW_H * 0.72);
     var probe = document.getElementById('safe');
     safeTop = Math.ceil((probe ? probe.offsetHeight : 0) / scale);
+    // Ulli läuft bei ca. 60 % der Höhe, damit der Daumen unten nicht das Spielfeld verdeckt.
+    // Auf kurzen Bildschirmen so hoch wie möglich, ohne dass Titel und Text in die Häuser laufen.
+    GROUND = Math.max(Math.round(VIEW_H * 0.6), safeTop + 275);
     K = Math.max(1, Math.floor(canvas.width / C.WORLD_W));
     up.width = C.WORLD_W * K; up.height = VIEW_H * K;
     uctx.imageSmoothingEnabled = false;
