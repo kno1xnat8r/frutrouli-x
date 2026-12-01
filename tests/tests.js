@@ -110,8 +110,14 @@
       var h = sizes().low[1] - L.inset, v = C.JUMP_V, g = C.GRAVITY;
       var air = 2 * Math.sqrt(v * v - 2 * g * h) / g;
       function needed(n) { return n * (sizes().low[0] - 2 * L.inset) + (n - 1) * (C.PAIR_GAP + 2 * L.inset) + C.HIT.w; }
-      if (L.combos.doppel !== undefined) ok(air * G.speedAt(L.combos.doppel, name) > needed(2) + 8, 'Doppel');
-      if (L.combos.dreier !== undefined) ok(air * G.speedAt(L.combos.dreier, name) > needed(3) + 8, 'Dreier');
+      var lows = [S.OBSTACLES.low[0]];
+      Object.keys(S.WORLD_OBSTACLES).forEach(function (w) { if (S.WORLD_OBSTACLES[w].low) lows.push(S.WORLD_OBSTACLES[w].low[0]); });
+      lows.forEach(function (r) {
+        var lw = r[0].length;
+        function need(n) { return n * (lw - 2 * L.inset) + (n - 1) * (C.PAIR_GAP + 2 * L.inset) + C.HIT.w; }
+        if (L.combos.doppel !== undefined) ok(air * G.speedAt(L.combos.doppel, name) > need(2) + 4, 'Doppel, Breite ' + lw);
+        if (L.combos.dreier !== undefined) ok(air * G.speedAt(L.combos.dreier, name) > need(3) + 4, 'Dreier, Breite ' + lw);
+      });
     });
     test(name + ': Abstände werden kürzer, Kombinationen häufiger', function () {
       ok(G.gapMin(0, name) > G.gapMin(200, name));

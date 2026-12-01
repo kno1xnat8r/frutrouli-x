@@ -56,7 +56,7 @@
       gapRand: [[0, 0.7], [60, 0.2]],
       pattern: [[5, 0.25], [40, 0.5], [80, 0.7]],
       onlyLowUntil: 3, flyFrom: 5, flyShare: 0.22,
-      combos: { doppel: 5, 'biene-stumpf': 12, dreier: 20 },
+      combos: { doppel: 5, 'biene-stumpf': 12, dreier: 25 },
       inset: 2
     }
   };
@@ -273,6 +273,7 @@
         s.mode = 'over';
         s.overT = 0;
         s.holding = false;
+        s.hitKind = o.kind;
         s.events.push('hit');
         return;
       }

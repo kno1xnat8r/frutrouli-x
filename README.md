@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 0.8 (Testversion)**
+**Stand: Prototyp 0.9 (Testversion)**
 
 ## Spielregeln
 
@@ -51,7 +51,8 @@ Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
 Grundsatz (alle Welten): Maulwurfshügel (niedrig), Baumstumpf (hoch), Biene (fliegt).
 Einzelne Welten ersetzen einzelne Hindernisse (`WORLD_OBSTACLES` in `js/sprites.js`):
 
-- Herbst: Laubhaufen statt Baumstumpf
+- Herbst: Pfütze statt Maulwurfshügel, Laubhaufen statt Baumstumpf. Läuft Ulli in die Pfütze, spritzt es und er fällt.
+- Winter: Eisplatte statt Maulwurfshügel. Läuft Ulli aufs Eis, rutscht er noch ein Stück und fällt.
 
 ## Straße und Häuser
 
@@ -62,6 +63,7 @@ Straße wieder von vorn. Zwischen Haus 11 und Haus 1 ist das Straßenende mit de
 jede Runde beginnt dort.
 
 Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter liegt ein Rasenstreifen, dahinter die Häuser.
+Der Rasen ist so breit, dass die Bienen davor fliegen und nicht vor den Häusern.
 Häuser und Bäume werden blass und leicht durchsichtig gezeichnet, damit Ulli und die Hindernisse sich
 abheben (Stärke: `BG_ALPHA`, `BG_SAT`, `BG_CONTRAST` in `js/app.js`).
 

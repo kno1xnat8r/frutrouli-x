@@ -22,7 +22,11 @@
     Y: '#ffd23c', // Biene gelb
     F: '#e07a2a', // Laub orange
     f: '#f4b040', // Laub gelb
-    r: '#b8401c'  // Laub rot
+    r: '#b8401c', // Laub rot
+    P: '#5f86aa', // Pfütze
+    p: '#b4d2ea', // Pfütze Glanz
+    I: '#a8d4f0', // Eis
+    i: '#e8f6ff'  // Eis Glanz
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -209,6 +213,24 @@
     'KKKKKKKKKKKKKKKKKKKKKK'
   ];
 
+  // Flach, aber breit: ein kleiner Sprung reicht von der Höhe, man muss nur rechtzeitig abspringen
+  var PUDDLE = [
+    '....KKKKKKKKKKKKKK....',
+    '..KKPPPPPPpppPPPPPKK..',
+    '.KPPPppPPPPPPPPPPPPPK.',
+    'KPPPPPPPPPPPPPPpppPPPK',
+    '.KKKPPPPPPPPPPPPPPKKK.',
+    '....KKKKKKKKKKKKKK....'
+  ];
+  // ---------- Hindernisse Winter ----------
+  var ICE = [
+    '...KKKKKKKKKKKKKKKK...',
+    '.KKIiiIIIIIIIIiIIIIKK.',
+    'KIIIIIIIiiIIIIIIIIiIIK',
+    'KIiIIIIIIIIIIIiiIIIIIK',
+    '.KKKKKKKKKKKKKKKKKKKK.'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -220,7 +242,8 @@
       fly: [BEE1, BEE2]
     },
     WORLD_OBSTACLES: {
-      herbst: { high: [LEAFPILE] }
+      herbst: { low: [PUDDLE], high: [LEAFPILE] },
+      winter: { low: [ICE] }
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

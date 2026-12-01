@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.8';
+  var VERSION = '0.9';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -328,6 +328,8 @@
     jump: function () { tone('square', 280, 620, 0.12, 0.08); },
     hit: function () { noise(0.18, 0.25); tone('square', 220, 55, 0.35, 0.1); },
     clank: function () { tone('triangle', 900, 700, 0.08, 0.15); noise(0.05, 0.12); },
+    splash: function () { noise(0.3, 0.3); tone('sine', 500, 120, 0.25, 0.08); },
+    slip: function () { tone('square', 900, 1400, 0.18, 0.05); tone('square', 300, 70, 0.35, 0.08, 0.15); },
     milestone: function () { tone('square', 660, 660, 0.07, 0.06); tone('square', 990, 990, 0.1, 0.06, 0.08); },
     click: function () { tone('square', 500, 500, 0.04, 0.05); }
   };
@@ -368,6 +370,8 @@
   var scrollX = 0;        // für Hintergrund-Parallax
   var particles = [];
   var dumbbell = null;    // fallende Hantel nach dem Treffer
+  var fall = null;        // Ausrutschen: { kind: 'splash' | 'ice' }
+  var drops = [];         // Spritzer
   var newRecord = false;
 
   function onEvents() {
@@ -376,11 +380,35 @@
       if (e === 'jump') SFX.jump();
       if (e === 'milestone') SFX.milestone();
       if (e === 'hit') {
-        SFX.hit();
+        var w = currentWorld(), lowOwn = S.WORLD_OBSTACLES[w] && S.WORLD_OBSTACLES[w].low;
+        fall = null;
+        if (state.hitKind === 'low' && lowOwn && w === 'herbst') fall = { kind: 'splash' };
+        if (state.hitKind === 'low' && lowOwn && w === 'winter') fall = { kind: 'ice' };
+        if (fall && fall.kind === 'splash') {
+          SFX.splash();
+          for (var d = 0; d < 16; d++) drops.push({
+            x: C.ULLI_X + 14 + (Math.random() * 16 - 4), y: GROUND - 2, vx: (Math.random() * 2 - 1) * 70 + 20,
+            vy: -(80 + Math.random() * 120), col: Math.random() < 0.4 ? '#e8f6ff' : '#5f86aa', life: 0.9
+          });
+        } else if (fall && fall.kind === 'ice') {
+          SFX.slip();
+          for (var d2 = 0; d2 < 8; d2++) drops.push({
+            x: C.ULLI_X + 14 + Math.random() * 10, y: GROUND - 1, vx: 30 + Math.random() * 60, vy: -(20 + Math.random() * 50),
+            col: '#e8f6ff', life: 0.5
+          });
+        } else SFX.hit();
         dumbbell = { x: C.ULLI_X + 1, y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
         if (state.score > hi) { hi = state.score; save('ulli.hi.' + state.level, hi); newRecord = true; } else newRecord = false;
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) { /* egal */ } }
       }
+    }
+  }
+
+  function updateDrops(dt) {
+    for (var i = drops.length - 1; i >= 0; i--) {
+      var p = drops[i];
+      p.life -= dt; p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.life <= 0 || p.y > GROUND + 2) drops.splice(i, 1);
     }
   }
 
@@ -428,7 +456,7 @@
     if (L.fx === 'moon') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(152, safeTop + 40, 16, 16); bctx.fillRect(150, safeTop + 42, 20, 12); bctx.fillStyle = L.sky[0]; bctx.fillRect(160, safeTop + 38, 12, 14); }
     if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; for (var s = 0; s < 18; s++) bctx.fillRect((s * 53) % C.WORLD_W, safeTop + 20 + (s * 37) % 120, 1, 1); }
     // Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter Rasen, dahinter die Häuser.
-    var WALKH = 30, GRASS = 12;
+    var WALKH = 30, GRASS = 28; // Rasen so breit, dass die Bienen davor fliegen und nicht vor den Häusern
     var walkTop = GROUND - 28;
     var top = walkTop - GRASS; // Unterkante Häuser
     // Häuser und Bäume kommen in eine eigene Ebene, die blass und leicht durchsichtig über den Himmel gelegt wird
@@ -515,8 +543,23 @@
       var f = Math.floor(state.dist / 14) % 2;
       spr = f ? SPR.run2 : SPR.run1; bob = f ? 1 : 0;
     }
+    if (state.mode === 'over' && fall) {
+      var t = state.overT;
+      var k = Math.min(1, t / (fall.kind === 'ice' ? 0.45 : 0.3));
+      var ang = -k * k * Math.PI / 2;                       // nach hinten umkippen
+      var slide = fall.kind === 'ice' ? Math.round(Math.min(1, t / 0.6) * 22) : 0; // auf dem Eis weiterrutschen
+      bctx.save();
+      bctx.translate(C.ULLI_X + 14 + slide, GROUND - Math.round(state.y) - Math.round(14 * k)); // liegend auf dem Gehweg, nicht halb in der Straße
+      bctx.rotate(ang);
+      bctx.drawImage(spr, -14, -spr.height);
+      bctx.restore();
+      return;
+    }
     var top = GROUND - Math.round(state.y) - spr.height - bob;
     bctx.drawImage(spr, C.ULLI_X, top);
+  }
+  function drawDrops() {
+    for (var i = 0; i < drops.length; i++) { var p = drops[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 2); }
   }
 
   function drawObstacles(time) {
@@ -581,6 +624,7 @@
     drawBackground(w);
     drawObstacles();
     drawDumbbell();
+    drawDrops();
     drawUlli();
     for (var i = 0; i < particles.length; i++) { var p = particles[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }
     if (DEBUG) drawDebug();
@@ -600,6 +644,7 @@
       onEvents();
       if (state.mode === 'running') scrollX += state.speed * STEP;
       if (state.mode === 'over') updateDumbbell(STEP);
+      updateDrops(STEP);
       acc -= STEP;
     }
     updateParticles(dt, currentWorld());
@@ -614,7 +659,7 @@
     ensureAudio();
     var before = state.mode;
     G.press(state);
-    if (before !== 'running' && state.mode === 'running') { dumbbell = null; newRecord = false; if (before === 'over') scrollX = 0; }
+    if (before !== 'running' && state.mode === 'running') { dumbbell = null; fall = null; drops = []; newRecord = false; if (before === 'over') scrollX = 0; }
     onEvents();
   }
   function up(e) { if (e) e.preventDefault(); G.release(state); }
