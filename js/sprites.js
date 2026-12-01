@@ -1,0 +1,197 @@
+/*
+ * Pixel-Grafiken als Text: ein Zeichen = ein Pixel, '.' = transparent.
+ * Ulli ist von Hand nachgezeichnet nach der ChatGPT-Vorlage (28×40 Pixel).
+ */
+(function (root) {
+  'use strict';
+
+  var PALETTE = {
+    K: '#141018', // Umriss
+    W: '#ffffff', // Haare, Handtuch, Schuhe
+    L: '#c8c4d2', // Hellgrau
+    G: '#8c8698', // Hantel
+    D: '#4e485a', // Shorts, Hantel-Schatten
+    T: '#2c2834', // Tanktop
+    S: '#ffbe70', // Haut
+    O: '#e87a34', // Haut-Schatten
+    B: '#a84e1e', // Wangen, Faust
+    R: '#e21c2c', // Zunge
+    N: '#8a5a2b', // Erde, Rinde
+    M: '#5e3a1a', // Erde dunkel
+    A: '#c08a50', // Holz hell
+    Y: '#ffd23c'  // Biene gelb
+  };
+
+  // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
+  var HEAD = [
+    '...............KK...........',
+    '............KKKWWK..........',
+    '..........KKWWWWWWKK........',
+    '.........KWWWWLWWWWWK.......',
+    '........KWWWLWWWWWWWWK......',
+    '........KWWLWWWWWWWWWK......',
+    '.......KWWWWWWLSSSSSSK......',
+    '.......KWWLWWLSSWWWWSSK.....',
+    '......KLWWWWWLSKKKKKKKKK....',
+    '......KLLWWWWSSKSSSSKSSSK...',
+    '......KLLLWWSSSKSKSSKSKSK...',
+    '.......KLLLWSSSKKKKKKKKKK...',
+    '.......KKLLSOSSSSSSSSSSK....',
+    '........KKLSBBSSSKKKKKKK....',
+    '.........KKSSSSSKWWWWWK.....',
+    '..........KSSSSSKKRRRK......'
+  ];
+  var BODY = [
+    '..KKKK....KOSSSSSKKKK..KKK..',
+    '.KLLGGK..KWWKOOSSKTK..KSSSK.',
+    '.KLGGDK.KWWWWKKKKTTTK.KSSSSK',
+    '.KGGDDKKKSWWWTTTTTTTK.KSBSSK',
+    '..KKKKSSSSKWWTTTTTTTTKKBSBSK',
+    '...KSSSSSSKWWTTTTTTTSSKSSSOK',
+    '..KSSSOOSKWWWTTTTTTKSSKKKKK.',
+    '.KKKSSOOKKWWWTTTTTTKSSK.....',
+    '.KLLKKKK.KWWTTTTTTTKSSK.....',
+    '.KLGGGDK.KWTTTTTTTTKSOK.....',
+    '.KGGDDDK.KTTTTTTTTTKKK......'
+  ];
+  var LEGS_STRIDE = [
+    '..KKKKK.KDDDDDDDDDDDK.......',
+    '........KDDDDDDDDDDDDK......',
+    '.......KDDDDDKKDDDDDDK......',
+    '......KSSKDDK.KDDDDDDK......',
+    '.....KSSSSKKK..KKSSSSK......',
+    '....KSSSSSK.....KSSSSSK.....',
+    '...KSSSSK........KSSSSK.....',
+    '..KSSSK...........KSSSK.....',
+    '.KWWWK............KSSSK.....',
+    'KWWKWWK............KSSK.KK..',
+    'KWWWWWK............KWWKKWWK.',
+    '.KKKKK.............KWWWWWWWK',
+    '...................KKKKKKKK.'
+  ];
+  var LEGS_PASS = [
+    '..KKKKK.KDDDDDDDDDDDK.......',
+    '........KDDDDDDDDDDDDK......',
+    '........KDDDDDKDDDDDDK......',
+    '........KSSSSK.KSSSSK.......',
+    '.......KSSSSK..KSSSSK.......',
+    '......KSSSSK...KSSSK........',
+    '.....KSSSK.....KSSSK........',
+    '....KWWWK......KSSSK........',
+    '...KWWKWK......KSSSK........',
+    '...KWWWWK......KSSSK........',
+    '....KKKK......KWWWWKK.......',
+    '..............KWKWWWWK......',
+    '..............KKKKKKKK......'
+  ];
+  var LEGS_JUMP = [
+    '..KKKKK.KDDDDDDDDDDDK.......',
+    '........KDDDDDDDDDDDDK......',
+    '........KDDDDDDDDDDDDKK.....',
+    '.......KSSSKDDDDDDDKSSSK....',
+    '......KSSSSKKKKKKKKSSSSSK...',
+    '.....KSSSK.........KSSSK....',
+    '....KWWWK.........KWWWK.....',
+    '....KWKWWK........KWKWWK....',
+    '.....KKKKK.........KKKKK....'
+  ];
+
+  // Ohne Hantel (für den Treffer): Hantel-Pixel links entfernt, Hand bekommt einen Umriss.
+  function withoutDumbbell(rows) {
+    return rows.map(function (r, i) {
+      if (i >= 16 && i <= 19) return '.......' + r.slice(7);
+      if (i === 23) return '...K' + r.slice(4);
+      if (i === 24) return '...KKKKK' + r.slice(8);
+      if (i >= 25 && i <= 27) return '........' + r.slice(8);
+      return r;
+    });
+  }
+  var HEAD_HIT = HEAD.slice(0, 13).concat([
+    '........KKLSBBSSSKKKKKKK....',
+    '.........KKSSSSSKRRRRRK.....',
+    '..........KSSSSSKKKKKK......'
+  ]);
+
+  var ULLI = {
+    run1: HEAD.concat(BODY, LEGS_STRIDE),
+    run2: HEAD.concat(BODY, LEGS_PASS),
+    jump: HEAD.concat(BODY, LEGS_JUMP),
+    hit: withoutDumbbell(HEAD_HIT.concat(BODY, LEGS_STRIDE))
+  };
+
+  var DUMBBELL = [
+    '.KKKK.',
+    'KLLGGK',
+    'KLGGDK',
+    'KGGDDK',
+    '.KKKK.',
+    '..KGK.',
+    '..KGK.',
+    '..KGK.',
+    '.KKKK.',
+    'KLGGDK',
+    'KGGDDK',
+    '.KKKK.'
+  ];
+
+  // ---------- Hindernisse Frühling ----------
+  var MOLEHILL = [
+    '.....KKKKKK.....',
+    '...KKNNNNNNKK...',
+    '..KNNNMNNNNNNK..',
+    '.KNNNNNNNMNNNNK.',
+    '.KNMNNNNNNNNMNK.',
+    'KNNNNNMNNNNNNNNK',
+    'KNNNNNNNNNMNNNNK',
+    'KMNNMNNNNNNNNMNK',
+    'KKKKKKKKKKKKKKKK'
+  ];
+  var STUMP = (function () {
+    var top = [
+      '...KKKKKKKK...',
+      '.KKAAAAAAAAKK.',
+      'KAAANNNNNNAAAK',
+      'KAANNAAAANNAAK',
+      'KAAANNNNNNAAAK',
+      '.KKAAAAAAAAKK.'
+    ];
+    var bark = ['.KMNNMNNNMNNK.', '.KNNMNNMNNNMK.', '.KNMNNNMNNMNK.'];
+    var rows = top.slice();
+    for (var i = 0; i < 14; i++) rows.push(bark[i % 3]);
+    rows.push('KMNNMNNNMNNNMK', 'KMNMKNNMNKMNMK', 'KKKKKKKKKKKKKK');
+    return rows;
+  })();
+  var BEE1 = [
+    '....KK..KK....',
+    '...KWWKKWWK...',
+    '...KWWKKWWK...',
+    '.KKKKKKKKKKK..',
+    'KKWKYYKYYKYYK.',
+    'KKKKYYKYYKYYKK',
+    'KKKKYYKYYKYYK.',
+    '.KKKKKKKKKKK..'
+  ];
+  var BEE2 = [
+    '..............',
+    '..............',
+    '..KKKKKKKKK...',
+    '.KKWWKKKWWKK..',
+    'KKWKYYKYYKYYK.',
+    'KKKKYYKYYKYYKK',
+    'KKKKYYKYYKYYK.',
+    '.KKKKKKKKKKK..'
+  ];
+
+  var api = {
+    PALETTE: PALETTE,
+    ULLI: ULLI,
+    DUMBBELL: DUMBBELL,
+    OBSTACLES: {
+      low: [MOLEHILL],
+      high: [STUMP],
+      fly: [BEE1, BEE2]
+    }
+  };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.UlliSprites = api;
+})(this);

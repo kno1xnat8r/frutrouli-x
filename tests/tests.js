@@ -1,0 +1,162 @@
+/*
+ * Tests für Spiellogik, Sprungphysik, Welten und Grafiken.
+ * Browser: tests/index.html öffnen.  Node: node tests/tests.js
+ */
+(function () {
+  'use strict';
+  var isNode = typeof module === 'object' && module.exports;
+  var G = isNode ? require('../js/game.js') : window.UlliGame;
+  var S = isNode ? require('../js/sprites.js') : window.UlliSprites;
+  var C = G.C;
+
+  var results = [];
+  function test(name, fn) {
+    try { fn(); results.push({ name: name, ok: true }); }
+    catch (e) { results.push({ name: name, ok: false, err: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) { if (a !== b) throw new Error((msg ? msg + ': ' : '') + 'erwartet ' + JSON.stringify(b) + ', erhalten ' + JSON.stringify(a)); }
+  function ok(v, msg) { if (!v) throw new Error(msg || 'Bedingung nicht erfüllt'); }
+  function d(y, m, day) { return new Date(y, m - 1, day); }
+  var STEP = 1 / 120;
+  function sizes() {
+    return {
+      low: [S.OBSTACLES.low[0][0].length, S.OBSTACLES.low[0].length],
+      high: [S.OBSTACLES.high[0][0].length, S.OBSTACLES.high[0].length],
+      fly: [S.OBSTACLES.fly[0][0].length, S.OBSTACLES.fly[0].length]
+    };
+  }
+
+  // ---------- Grafiken ----------
+  test('Alle Grafiken sind rechteckig und nutzen nur bekannte Farben', function () {
+    function check(name, rows) {
+      rows.forEach(function (r, i) {
+        eq(r.length, rows[0].length, name + ' Zeile ' + i);
+        for (var k = 0; k < r.length; k++) ok(r[k] === '.' || S.PALETTE[r[k]], name + ': unbekannte Farbe ' + r[k]);
+      });
+    }
+    Object.keys(S.ULLI).forEach(function (k) { check('Ulli ' + k, S.ULLI[k]); });
+    check('Hantel', S.DUMBBELL);
+    ['low', 'high', 'fly'].forEach(function (k) { S.OBSTACLES[k].forEach(function (r, i) { check(k + i, r); }); });
+  });
+  test('Ulli-Frames sind 28 breit und 40 hoch (Sprung kürzer)', function () {
+    eq(S.ULLI.run1.length, C.ULLI_H); eq(S.ULLI.run2.length, C.ULLI_H); eq(S.ULLI.hit.length, C.ULLI_H);
+    eq(S.ULLI.run1[0].length, C.ULLI_W);
+    ok(S.ULLI.jump.length <= C.ULLI_H);
+  });
+
+  // ---------- Sprung ----------
+  test('Hoher Sprung überwindet das hohe Hindernis mit Reserve', function () {
+    ok(G.maxJumpHeight() > sizes().high[1] + 20, 'max ' + G.maxJumpHeight());
+  });
+  test('Kleiner Sprung überwindet das niedrige, aber nicht das hohe Hindernis', function () {
+    var h = G.minJumpHeight();
+    ok(h > sizes().low[1], 'min ' + h);
+    ok(h < sizes().high[1], 'min ' + h);
+  });
+  test('Gedrückt halten springt höher als kurz tippen', function () {
+    function peak(holdSteps) {
+      var s = G.newState({ sizes: sizes(), rand: function () { return 0.99; } });
+      G.press(s); var top = 0;
+      for (var i = 0; i < 200; i++) {
+        if (i === holdSteps) G.release(s);
+        G.step(s, STEP); top = Math.max(top, s.y);
+      }
+      return top;
+    }
+    var shortHop = peak(1), longHop = peak(1000);
+    ok(longHop > shortHop * 2, 'kurz ' + shortHop.toFixed(1) + ', lang ' + longHop.toFixed(1));
+  });
+  test('Kein Doppelsprung in der Luft', function () {
+    var s = G.newState({ sizes: sizes() });
+    G.press(s); G.step(s, STEP * 5);
+    var vy = s.vy; G.release(s); G.press(s);
+    ok(s.vy <= vy, 'zweiter Sprung darf nicht neu beschleunigen');
+  });
+  test('Biene: Stehen ist sicher, hoher Sprung trifft sie', function () {
+    var s = G.newState({ sizes: sizes() });
+    var me = G.ulliBox(s);
+    var bee = { kind: 'fly', x: me.x, y: C.FLY_BOTTOM, w: sizes().fly[0], h: sizes().fly[1] };
+    ok(!G.overlap(me, G.obstacleBox(bee)), 'stehend');
+    s.y = 20;
+    ok(G.overlap(G.ulliBox(s), G.obstacleBox(bee)), 'im Sprung');
+  });
+
+  // ---------- Tempo ----------
+  test('Tempo steigt und hat eine Obergrenze', function () {
+    ok(G.speedAt(30) > G.speedAt(0));
+    eq(G.speedAt(500), C.SPEED_MAX);
+    ok(G.speedAt(80) < C.SPEED_MAX, 'Höchsttempo erst nach ca. 85 s');
+  });
+  test('Bei Höchsttempo bleibt genug Reaktionszeit (Sichtweite / Tempo > 0,5 s)', function () {
+    var sight = C.WORLD_W - (C.ULLI_X + C.HIT.x + C.HIT.w);
+    ok(sight / C.SPEED_MAX > 0.5, (sight / C.SPEED_MAX).toFixed(2) + ' s');
+  });
+
+  // ---------- Ablauf ----------
+  test('Ohne Springen endet die Runde, mit Treffer und Punkten', function () {
+    var s = G.newState({ sizes: sizes(), rand: function () { return 0.1; } });
+    G.press(s); G.release(s);
+    for (var i = 0; i < 120 * 30 && s.mode === 'running'; i++) G.step(s, STEP);
+    eq(s.mode, 'over'); ok(s.score > 0);
+  });
+  test('Nach Game Over startet Tippen erst nach der Sperrzeit', function () {
+    var s = G.newState({ sizes: sizes() });
+    G.press(s); s.mode = 'over'; s.overT = 0;
+    G.press(s); eq(s.mode, 'over', 'sofort');
+    s.overT = C.OVER_LOCK; G.press(s); eq(s.mode, 'running', 'nach Sperrzeit');
+    eq(s.score, 0);
+  });
+  test('Pause friert ein, Tippen startet den Countdown', function () {
+    var s = G.newState({ sizes: sizes() });
+    G.press(s); G.release(s); G.step(s, 1);
+    var dist = s.dist;
+    G.pause(s); eq(s.mode, 'paused');
+    G.step(s, 1); eq(s.dist, dist, 'bewegt sich nicht');
+    G.press(s); eq(s.mode, 'countdown'); eq(s.vy, 0, 'Tippen zum Fortsetzen springt nicht');
+    G.step(s, C.COUNTDOWN + 0.01); eq(s.mode, 'running');
+  });
+  test('Die ersten Sekunden kommen nur niedrige Hindernisse', function () {
+    var s = G.newState({ sizes: sizes(), rand: function () { return 0.9; } });
+    G.press(s); G.release(s);
+    var kinds = {};
+    for (var i = 0; i < 120 * (C.ONLY_LOW_UNTIL - 0.5); i++) {
+      G.step(s, STEP);
+      if (s.mode !== 'running') { s.mode = 'running'; s.obstacles = []; }
+      s.obstacles.forEach(function (o) { kinds[o.kind] = 1; });
+    }
+    ok(!kinds.high && !kinds.fly, JSON.stringify(kinds));
+  });
+
+  // ---------- Welten nach Kalender ----------
+  test('Welten: Grenzen wie im Poker-Spiel', function () {
+    eq(G.worldFor(d(2027, 3, 14)), 'winter');
+    eq(G.worldFor(d(2027, 3, 15)), 'fruehling');
+    eq(G.worldFor(d(2027, 6, 1)), 'sommer');
+    eq(G.worldFor(d(2027, 9, 1)), 'herbst');
+    eq(G.worldFor(d(2027, 10, 15)), 'halloween');
+    eq(G.worldFor(d(2027, 10, 31)), 'halloween');
+    eq(G.worldFor(d(2027, 11, 1)), 'herbst');
+    eq(G.worldFor(d(2026, 12, 1)), 'weihnachten');
+    eq(G.worldFor(d(2026, 12, 26)), 'weihnachten');
+    eq(G.worldFor(d(2026, 12, 27)), 'winter');
+  });
+  test('Ostern 2027: Palmsonntag 21.03. bis Ostermontag 29.03.', function () {
+    eq(G.easterSunday(2027).getDate(), 28);
+    eq(G.worldFor(d(2027, 3, 20)), 'fruehling');
+    eq(G.worldFor(d(2027, 3, 21)), 'ostern');
+    eq(G.worldFor(d(2027, 3, 29)), 'ostern');
+    eq(G.worldFor(d(2027, 3, 30)), 'fruehling');
+  });
+
+  // ---------- Ausgabe ----------
+  var failed = results.filter(function (r) { return !r.ok; });
+  if (isNode) {
+    results.forEach(function (r) { console.log((r.ok ? '  ok  ' : 'FEHLER ') + r.name + (r.ok ? '' : ' → ' + r.err)); });
+    console.log('\n' + (results.length - failed.length) + '/' + results.length + ' Tests bestanden');
+    if (failed.length) process.exit(1);
+  } else {
+    document.getElementById('out').innerHTML = results.map(function (r) {
+      return '<li class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓ ' : '✗ ') + r.name + (r.ok ? '' : ' → ' + r.err) + '</li>';
+    }).join('') + '<li><b>' + (results.length - failed.length) + '/' + results.length + ' bestanden</b></li>';
+  }
+})();

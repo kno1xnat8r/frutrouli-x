@@ -1,1 +1,73 @@
-# frutrouli-x
+# Ulli
+
+8-bit Endless Runner im Hochformat als Progressive Web App. Ulli rennt, man tippt zum Springen.
+Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
+Nach der Installation läuft das Spiel komplett offline.
+
+**Stand: Prototyp 0.1 (Testversion)**
+
+## Spielregeln
+
+- **Kurz tippen**: kleiner Sprung (über niedrige Hindernisse)
+- **Gedrückt halten**: hoher Sprung (über hohe Hindernisse)
+- **Fliegende Hindernisse**: nicht springen, drunter durchlaufen
+- Das Tempo steigt laufend, Höchsttempo nach ca. 85 Sekunden. Eine Runde dauert etwa 30 bis 90 Sekunden.
+- Punkte = zurückgelegte Strecke. Der Highscore wird pro Gerät gespeichert.
+- Pause-Knopf und Ton-aus-Knopf oben rechts. Wechselt man die App, pausiert das Spiel automatisch.
+
+## Welten
+
+Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
+
+| Welt | Zeitraum |
+|---|---|
+| Winter | 27.12.–14.03. |
+| Frühling | 15.03.–31.05. |
+| Ostern | Palmsonntag bis Ostermontag (statt Frühling) |
+| Sommer | 01.06.–31.08. |
+| Herbst | 01.09.–30.11. |
+| Halloween | 15.10.–31.10. (statt Herbst) |
+| Weihnachten | 01.12.–26.12. |
+
+## Testversion
+
+In der Testversion (`DEV = true` in `js/app.js`) gibt es auf dem Startbildschirm den gelben Knopf
+**WELT**. Damit lässt sich jede Welt sofort auswählen. In der Endversion wird `DEV` auf `false` gesetzt,
+dann erscheinen die Welten nur noch nach Kalender.
+
+Zusätzlich im Browser:
+
+- `?welt=halloween` (oder `fruehling`, `ostern`, `sommer`, `herbst`, `winter`, `weihnachten`): Welt direkt wählen
+- `?debug=1`: Trefferzonen (rot = Ulli, blau = Hindernisse) und Tempo anzeigen
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Seite, Canvas, Knöpfe |
+| `css/style.css` | Vollbild-Layout und Knöpfe |
+| `js/sprites.js` | Pixel-Grafiken als Text: Ulli (Laufen, Springen, Treffer), Hantel, Hindernisse |
+| `js/game.js` | Spiellogik ohne DOM: Sprungphysik, Tempo, Hindernisse, Kollision, Welten nach Kalender |
+| `js/app.js` | Zeichnen, Eingabe, 8-bit-Töne (Web Audio), Speichern in `localStorage` |
+| `sw.js` | Service Worker (Cache-First, Versionsnummer im Cache-Namen) |
+| `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
+| `icons/` | App-Icons |
+| `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |
+
+## Auf dem Handy testen (GitHub Pages)
+
+1. Auf github.com im Repository **Settings → Pages** öffnen.
+2. Unter **Build and deployment** bei *Source* „Deploy from a branch“ wählen.
+3. Den Branch auswählen, auf dem die aktuelle Version liegt, Ordner `/ (root)`, **Save**.
+4. Nach ein bis zwei Minuten erscheint oben die Adresse, z. B. `https://kno1xnat8r.github.io/frutrouli-x/`.
+5. Auf dem Handy öffnen. Zum Installieren:
+   - **iPhone (Safari):** Teilen → „Zum Home-Bildschirm“
+   - **Android (Chrome):** Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“
+
+**Update:** Nach Änderungen die Versionsnummer in `sw.js` und `js/app.js` erhöhen. Eine installierte App
+lädt die neue Version beim nächsten oder übernächsten Start.
+
+## Herkunft der Grafiken
+
+Ulli wurde nach einer mit ChatGPT erzeugten Vorlage von Hand als Pixel-Art (28×40) nachgezeichnet.
+Hindernisse, Hintergründe und Töne sind im Code erzeugt.
