@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.28';
+  var VERSION = '2.29';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -436,7 +436,8 @@
       }
     }
     function darker(cols, f) { return cols.map(function (h) { var r = hexRgb(h); return 'rgb(' + r.map(function (v) { return Math.round(v * f); }).join(',') + ')'; }); }
-    var back = darker(leaf, 0.72), mid = darker(leaf, 0.86);
+    // gleiche Helligkeit wie die übrigen Bäume; im Frühling/an Ostern blühen die mittleren Bäume wie die anderen
+    var back = darker(leaf, 0.95), mid = st.kind === 'leaf' ? st.c : leaf;
     if (st.kind === 'bare') {
       // Winter, Halloween: kahle Bäume statt Kronen, dahinter dunkles Gehölz
       for (var gx = 0; gx < W; gx++) { var gh = 30 + Math.round(4 * Math.sin(gx * 0.3) + 3 * hash(gx)); x.fillStyle = back[2]; x.fillRect(gx, gh, 1, H - gh); }

@@ -478,9 +478,9 @@
   var STORK1 = [
     '...............KKK..........',
     '..............KDDDK.........',
-    '.............KDDDWK.........',
-    '............KDDWWWK.........',
-    '...........KDWWWWWK.........',
+    '.............KDDDDK.........',
+    '............KDDDWWK.........',
+    '...........KDDWWWWK.........',
     '..KKKKKKKKKWWWWWWWWKKKK.....',
     'ccKWKWWWWWWWWWWWWWWWWWWKcccc',
     '..KKKKKKKKKKWWWWWWWWWWK.....',
@@ -498,25 +498,27 @@
     '..KKKKKKKKKKKKKKKKKKKKK.....',
     'ccKWKWWWWWWWWWWWWWWWWWWKcccc',
     '..KKKKKKKKKKWWWWWWWWWWK.....',
-    '...........KDWWWWWK.........',
-    '............KDDWWWK.........',
-    '.............KDDDWK.........',
+    '...........KDDWWWWK.........',
+    '............KDDDWWK.........',
+    '.............KDDDDK.........',
     '..............KDDDK.........'
   ];
 
   // ---------- Hindernisse Ostern, Sommer, Herbst (Krähe), Halloween ----------
   var EGG = [
-    '...KKKK...',
-    '..KppppK..',
-    '.KpWppWpK.',
-    '.KRRRRRRK.',
-    'KYYYYYYYYK',
-    'KYqYYqYYqK',
-    'KYYYYYYYYK',
-    'KRRRRRRRRK',
-    'KppWpppWpK',
-    '.KppppppK.',
-    '..KKKKKK..'
+    '....KKKK....',
+    '...KppppK...',
+    '..KpWppppK..',
+    '.KpWpppppK..',
+    '.KRRRRRRRRK.',
+    'KYYqYYqYYqYK',
+    'KYYYYYYYYYYK',
+    'KqYYqYYqYYqK',
+    'KRRRRRRRRRRK',
+    'KppWppppppWK',
+    '.KppppWpppK.',
+    '..KppppppK..',
+    '...KKKKKK...'
   ];
   var BASKET = [
     '......KKKKKK......',
@@ -762,6 +764,34 @@
     'KK............KK'
   ];
 
+  // Osterhase (Ostern, hoch): sitzend, mit langen Ohren, schaut Ulli entgegen
+  var BUNNY = [
+    '.......KK...KK..',
+    '......KWWK.KWWK.',
+    '......KpWK.KpWK.',
+    '......KpWK.KpWK.',
+    '......KpWK.KpWK.',
+    '......KpWK.KpWK.',
+    '......KpWK.KpWK.',
+    '......KWWKKKWWK.',
+    '.....KWWWWWWWK..',
+    '....KWWWWWWKWWK.',
+    '....KWWWWWWWWWK.',
+    '....KWWWWWWWWKpK',
+    '.....KWWWWWWWKK.',
+    '...KKWWWWWWWK...',
+    '..KWWWWWWWWWWK..',
+    '.KWWWWWWWWWWWWK.',
+    '.KLWWWWWWWWWWWK.',
+    'KWLWWWWWWWWWWWWK',
+    'KWLLWWWWWWWWWWWK',
+    'KWLLWWWWWWWWWWWK',
+    '.KLLLWWWWWWWLWWK',
+    '..KLLWWWWLWWWWK.',
+    '..KKWWKKKKWWKK..',
+    '...KKKK..KKKK...'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -779,7 +809,7 @@
     WORLD_OBSTACLES: {
       fruehling: { low: [FLOWERPOT], high: [SOILSACKS], fly: [STORK1, STORK2] },
       herbst: { low: [PUDDLE], high: [LEAFPILE], fly: [CROW1, CROW2] },
-      ostern: { low: [EGG], high: [BASKET], fly: [BFLY1, BFLY2] },
+      ostern: { low: [EGG], high: [BUNNY], fly: [BFLY1, BFLY2] },
       sommer: { low: [BALL], high: [GRILL] },
       halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },

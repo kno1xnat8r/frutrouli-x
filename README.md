@@ -62,7 +62,7 @@ Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
 | Welt | niedrig | hoch | fliegend |
 |---|---|---|---|
 | Frühling | Blumenkübel | Säcke Pflanzenerde | Storch |
-| Ostern | Osterei | Osterkorb | Schmetterling |
+| Ostern | Osterei | Osterhase | Schmetterling |
 | Sommer | Wasserball | Grill mit Rauch | Biene |
 | Herbst | Pfütze (Ulli spritzt und fällt) | Laubhaufen | Krähe |
 | Halloween | Kürbis | Geist | Fledermaus |
