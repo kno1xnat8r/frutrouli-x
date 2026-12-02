@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.11';
+  var VERSION = '2.12';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -974,7 +974,7 @@
       var gc = L.lawn;
       bctx.fillStyle = gc[0]; bctx.fillRect(0, top, C.WORLD_W, GRASS);
       bctx.fillStyle = gc[1];
-      var tx = Math.floor(scrollX * 0.85) % 12;
+      var tx = ((Math.floor(scrollX * 0.85) % 12) + 12) % 12;
       for (var t = -tx; t < C.WORLD_W; t += 12) { bctx.fillRect(t + 2, top + 2, 1, 2); bctx.fillRect(t + 7, top + GRASS - 4, 1, 2); bctx.fillRect(t + 10, top + 5, 2, 1); }
       bctx.fillRect(0, top + GRASS - 1, C.WORLD_W, 1);
       // Halbrunder gepflasterter Platz vor der Treppe, eingefasst von einer niedrigen Steinmauer
@@ -1047,7 +1047,7 @@
     }
 
     // Gehweg mit Pflaster, Bordstein, Straße
-    var gx = Math.floor(scrollX) % 16;
+    var gx = ((Math.floor(scrollX) % 16) + 16) % 16;
     bctx.fillStyle = L.walk; bctx.fillRect(0, walkTop, C.WORLD_W, WALKH);
     bctx.fillStyle = L.joint;
     bctx.fillRect(0, walkTop, C.WORLD_W, 1);
@@ -1065,7 +1065,7 @@
     bctx.fillStyle = L.joint; bctx.fillRect(0, walkTop + WALKH + 2, C.WORLD_W, 2);
     bctx.fillStyle = L.road; bctx.fillRect(0, walkTop + WALKH + 4, C.WORLD_W, VIEW_H - walkTop - WALKH - 4);
     bctx.fillStyle = L.mark;
-    var mx = Math.floor(scrollX) % 40;
+    var mx = ((Math.floor(scrollX) % 40) + 40) % 40;
     for (var x2 = -mx; x2 < C.WORLD_W; x2 += 40) bctx.fillRect(x2, walkTop + WALKH + 36, 20, 2); // Mittelstreifen
   }
 
@@ -1128,6 +1128,13 @@
     var dark = (w === 'halloween' || w === 'weihnachten');
     var col = dark ? '#ffffff' : '#141018';
     var y = safeTop + 6;
+    if (exploring) {
+      drawTextC(bctx, 'ERKUNDEN', y + 6, 2, '#ffd23c', '#141018');
+      drawTextC(bctx, 'MIT DEM FINGER WISCHEN', y + 24, 1, col);
+      var vt = 'V' + VERSION + (DEV ? ' TEST' : '');
+      drawText(bctx, vt, C.WORLD_W - textWidth(vt, 1) - 4, VIEW_H - 9, 1, '#c8c4d2');
+      return;
+    }
     drawText(bctx, String(state.score), 6, y, 2, col);
     drawText(bctx, 'HI ' + hi, 6, y + 14, 1, col);
     drawText(bctx, G.LEVELS[state.level].name, 6, y + 22, 1, col);
@@ -1144,6 +1151,11 @@
       drawTextC(bctx, 'TIPPEN ZUM STARTEN', mid + 28, 1, small);
       drawTextC(bctx, 'KURZ TIPPEN: KLEINER SPRUNG', mid + 42, 1, small);
       drawTextC(bctx, 'HALTEN: HOHER SPRUNG', mid + 50, 1, small);
+      // Tage bis zur nächsten Welt (ohne den Namen zu verraten), nur wenn die Welt nach Kalender läuft
+      if (worldPick === 'auto') {
+        var nd = G.daysUntilNextWorld(new Date());
+        if (nd) drawTextC(bctx, nd === 1 ? 'NAECHSTE WELT AB MORGEN' : 'NAECHSTE WELT IN ' + nd + ' TAGEN', mid + 64, 1, small);
+      }
     } else if (state.mode === 'paused') {
       drawTextC(bctx, 'PAUSE', mid, 4, light, ink);
       drawTextC(bctx, 'TIPPEN ZUM WEITERSPIELEN', mid + 30, 1, small);
@@ -1160,10 +1172,12 @@
   function render() {
     var w = currentWorld();
     drawBackground(w);
-    drawObstacles();
-    drawDumbbell();
-    drawDrops();
-    drawUlli();
+    if (!exploring) {
+      drawObstacles();
+      drawDumbbell();
+      drawDrops();
+      drawUlli();
+    }
     for (var i = 0; i < particles.length; i++) { var p = particles[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }
     if (DEBUG) drawDebug();
     drawHud(w);
@@ -1186,29 +1200,58 @@
       acc -= STEP;
     }
     updateParticles(dt, currentWorld());
+    updateExplore(dt);
     updateMusic();
     render();
     updateButtons();
     requestAnimationFrame(frame);
   }
 
+  // ---------- Erkunden: ohne Ulli mit dem Finger durch die Straße wischen ----------
+  var exploring = false, drag = null, exploreV = 0;
+  function startExplore() {
+    exploring = true; exploreV = 0; drag = null; state.obstacles = []; dumbbell = null; fall = null; drops = [];
+    G.pause(state); state.mode = 'ready'; // Spiel ruht im Startzustand
+    updateButtons(true);
+  }
+  function stopExplore() { exploring = false; drag = null; exploreV = 0; scrollX = 0; updateButtons(true); }
+  function toWorld(px) { return px * C.WORLD_W / window.innerWidth; }   // CSS-Pixel → Spielpixel
+  function exploreDown(e) { drag = { x: e.clientX, t: performance.now() }; exploreV = 0; }
+  function exploreMove(e) {
+    if (!drag) return;
+    var now = performance.now(), dx = toWorld(e.clientX - drag.x), dt = Math.max(1, now - drag.t) / 1000;
+    scrollX -= dx / HOUSE_PARALLAX;                 // Häuser folgen dem Finger genau
+    exploreV = -dx / HOUSE_PARALLAX / dt;
+    drag = { x: e.clientX, t: now };
+  }
+  function exploreUp() { drag = null; }
+  function updateExplore(dt) {                     // Nachgleiten nach dem Loslassen
+    if (!exploring || drag) return;
+    scrollX += exploreV * dt;
+    exploreV *= Math.pow(0.04, dt);
+    if (Math.abs(exploreV) < 2) exploreV = 0;
+  }
+
   // ---------- Eingabe ----------
   function down(e) {
     if (e) e.preventDefault();
+    if (exploring) { exploreDown(e); return; }
     ensureAudio();
     var before = state.mode;
     G.press(state);
     if (before !== 'running' && state.mode === 'running') { roundNo++; dumbbell = null; fall = null; drops = []; newRecord = false; if (before === 'over') scrollX = 0; }
     onEvents();
   }
-  function up(e) { if (e) e.preventDefault(); G.release(state); }
+  function up(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } G.release(state); }
 
   canvas.addEventListener('pointerdown', down);
   canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointermove', function (e) { if (exploring) { e.preventDefault(); exploreMove(e); } });
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   window.addEventListener('keydown', function (e) {
     if (e.repeat) return;
+    if (exploring) return;
     if (e.code === 'Space' || e.code === 'ArrowUp') down(e);
     if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
   });
@@ -1223,6 +1266,8 @@
   var btnWorld = document.getElementById('btn-world');
   var btnLevel = document.getElementById('btn-level');
   var btnUpdate = document.getElementById('btn-update');
+  var btnExplore = document.getElementById('btn-explore');
+  var btnBack = document.getElementById('btn-back');
   var updateMsg = '', updateMsgUntil = 0;
   function setUpdateMsg(t, ms) { updateMsg = t; updateMsgUntil = ms ? Date.now() + ms : 0; updateButtons(true); }
 
@@ -1245,6 +1290,8 @@
     SFX.click(); updateButtons(true);
   });
   guard(btnUpdate, function () { SFX.click(); checkForUpdate(true); });
+  guard(btnExplore, function () { SFX.click(); startExplore(); });
+  guard(btnBack, function () { SFX.click(); stopExplore(); });
   if (DEV) {
     guard(btnWorld, function () {
       var list = ['auto'].concat(G.WORLDS);
@@ -1255,7 +1302,7 @@
 
   var lastUi = '';
   function updateButtons(force) {
-    var key = state.mode + muted + worldPick + level + updateMsg + !!swReg + (updateMsgUntil && Date.now() > updateMsgUntil);
+    var key = state.mode + exploring + muted + worldPick + level + updateMsg + !!swReg + (updateMsgUntil && Date.now() > updateMsgUntil);
     if (!force && key === lastUi) return;
     lastUi = key;
     btnPause.hidden = !(state.mode === 'running' || state.mode === 'countdown' || state.mode === 'paused');
@@ -1263,7 +1310,10 @@
     btnPause.setAttribute('aria-label', state.mode === 'paused' ? 'Weiterspielen' : 'Pause');
     btnSound.classList.toggle('is-muted', muted);
     btnSound.setAttribute('aria-label', muted ? 'Ton an' : 'Ton aus');
-    var menu = state.mode === 'ready' || state.mode === 'over';
+    var menu = (state.mode === 'ready' || state.mode === 'over') && !exploring;
+    btnExplore.hidden = !menu;
+    btnBack.hidden = !exploring;
+    btnSound.hidden = exploring;
     btnLevel.hidden = !menu;
     btnLevel.textContent = 'STUFE: ' + G.LEVELS[level].name;
     btnWorld.hidden = !(DEV && menu);

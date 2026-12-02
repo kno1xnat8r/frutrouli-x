@@ -211,6 +211,14 @@
     eq(G.worldFor(d(2027, 3, 30)), 'fruehling');
   });
 
+  test('Tage bis zur nächsten Welt', function () {
+    eq(G.daysUntilNextWorld(d(2026, 12, 2)), 25, '02.12. → Winter ab 27.12.');
+    eq(G.daysUntilNextWorld(d(2026, 12, 26)), 1, 'letzter Weihnachtstag');
+    eq(G.daysUntilNextWorld(d(2027, 10, 14)), 1, 'morgen Halloween');
+    eq(G.daysUntilNextWorld(d(2027, 3, 14)), 1, 'morgen Frühling');
+    eq(G.daysUntilNextWorld(d(2027, 3, 20)), 1, 'morgen Palmsonntag (Ostern 2027)');
+  });
+
   // ---------- Ausgabe ----------
   var failed = results.filter(function (r) { return !r.ok; });
   if (isNode) {

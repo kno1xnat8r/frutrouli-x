@@ -106,6 +106,16 @@
     return 'herbst';
   }
 
+  // Wie viele Tage, bis eine andere Welt beginnt (0 gibt es nicht: frühestens morgen = 1)
+  function daysUntilNextWorld(date) {
+    var now = worldFor(date), d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    for (var i = 1; i <= 400; i++) {
+      d.setDate(d.getDate() + 1);
+      if (worldFor(d) !== now) return i;
+    }
+    return 0;
+  }
+
   // ---------- Physik ----------
   function maxJumpHeight() { return C.JUMP_V * C.JUMP_V / (2 * C.GRAVITY); }
   function minJumpHeight() { return C.JUMP_CUT * C.JUMP_CUT / (2 * C.GRAVITY); }
@@ -283,7 +293,7 @@
   }
 
   var api = {
-    C: C, WORLDS: WORLDS, worldFor: worldFor, easterSunday: easterSunday,
+    C: C, WORLDS: WORLDS, worldFor: worldFor, daysUntilNextWorld: daysUntilNextWorld, easterSunday: easterSunday,
     maxJumpHeight: maxJumpHeight, gapMin: gapMin, patternChance: patternChance, minJumpHeight: minJumpHeight, speedAt: speedAt,
     overlap: overlap, ulliBox: ulliBox, obstacleBox: obstacleBox,
     LEVELS: LEVELS, LEVEL_ORDER: LEVEL_ORDER, DEFAULT_LEVEL: DEFAULT_LEVEL, curve: curve,

@@ -17,7 +17,10 @@ Nach der Installation läuft das Spiel komplett offline.
 - Punkte = zurückgelegte Strecke. Der Highscore wird pro Gerät gespeichert.
 - Musik: an Weihnachten Jingle Bells, an Ostern Vivaldis „Frühling“ (eigene 8-bit-Fassungen der gemeinfreien
   Melodien). Sie startet mit der Runde und schweigt auf Start- und Game-Over-Bildschirm.
-- Pause-Knopf und Ton-aus-Knopf oben rechts (schaltet Effekte und Musik). Wechselt man die App, pausiert das Spiel automatisch.
+- Pause-Knopf und Ton-aus-Knopf oben rechts (schaltet Effekte und Musik).
+- **Erkunden** (Knopf auf dem Startbildschirm): ohne Ulli mit dem Finger durch die Straße wischen, nur die
+  aktuelle Welt. „Zurück“ führt zum Startbildschirm.
+- Der Startbildschirm zeigt, in wie vielen Tagen die nächste Welt beginnt (ohne ihren Namen zu verraten). Wechselt man die App, pausiert das Spiel automatisch.
 
 ## Stufen
 
