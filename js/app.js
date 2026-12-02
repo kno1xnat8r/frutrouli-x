@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.25';
+  var VERSION = '2.26';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1449,60 +1449,71 @@
     drawText(bctx, 'V ' + Math.round(state.speed), 4, VIEW_H - 10, 1, '#ffffff');
   }
 
+  // Dunkles, leicht durchsichtiges Feld hinter Textzeilen: große, helle Schrift bleibt vor jedem Hintergrund lesbar
+  function textPanel(lines, top, sc) {
+    var lh = 6 * sc + 3, w = 0;
+    lines.forEach(function (l) { w = Math.max(w, textWidth(l[0], sc)); });
+    var px = Math.round((C.WORLD_W - w) / 2) - 6, h = lines.length * lh + 7;
+    bctx.fillStyle = 'rgba(20, 16, 24, 0.72)'; bctx.fillRect(px, top, w + 12, h);
+    bctx.fillStyle = '#141018'; bctx.fillRect(px, top - 1, w + 12, 1); bctx.fillRect(px, top + h, w + 12, 1);
+    lines.forEach(function (l, i) { drawTextC(bctx, l[0], top + 5 + i * lh, sc, l[1] || '#ffffff'); });
+    return top + h;
+  }
+  function badge(text, top, sc) {
+    var tw = textWidth(text, sc), bx = Math.round((C.WORLD_W - tw) / 2) - 6, h = 5 * sc + 8;
+    bctx.fillStyle = '#141018'; bctx.fillRect(bx - 1, top - 1, tw + 14, h + 2);
+    bctx.fillStyle = '#ffd23c'; bctx.fillRect(bx, top, tw + 12, h);
+    bctx.fillStyle = '#c89a10'; bctx.fillRect(bx, top + h - 1, tw + 12, 1);
+    drawTextC(bctx, text, top + 4, sc, '#141018');
+    return top + h;
+  }
+
   function drawHud(w) {
-    var L = WORLD_LOOK[w];
     var dark = (w === 'halloween' || w === 'weihnachten');
     var col = dark ? '#ffffff' : '#141018';
     var y = safeTop + 6;
+    var vtxt = 'V' + VERSION + (DEV ? ' TEST' : '');
     if (exploring) {
-      drawTextC(bctx, 'ERKUNDEN', y + 6, 2, '#ffd23c', '#141018');
-      drawTextC(bctx, 'MIT DEM FINGER WISCHEN', y + 24, 1, col);
-      var vt = 'V' + VERSION + (DEV ? ' TEST' : '');
-      drawText(bctx, vt, C.WORLD_W - textWidth(vt, 1) - 4, VIEW_H - 9, 1, '#c8c4d2');
+      drawTextC(bctx, 'ERKUNDEN', y + 6, 3, '#ffd23c', '#141018');
+      textPanel([['MIT DEM FINGER'], ['WISCHEN']], y + 30, 2);
+      drawText(bctx, vtxt, C.WORLD_W - textWidth(vtxt, 1) - 4, VIEW_H - 9, 1, '#c8c4d2');
       return;
     }
-    drawText(bctx, String(state.score), 6, y, 2, col);
-    drawText(bctx, 'HI ' + hi, 6, y + 14, 1, col);
-    drawText(bctx, G.LEVELS[state.level].name, 6, y + 22, 1, col);
+    drawText(bctx, String(state.score), 6, y, 3, col);
+    drawText(bctx, 'HI ' + hi, 6, y + 20, 2, col);
+    drawText(bctx, G.LEVELS[state.level].name, 6, y + 34, 1, col);
 
     // Versionsnummer immer sichtbar, unten rechts auf der Straße
-    var vtxt = 'V' + VERSION + (DEV ? ' TEST' : '');
     drawText(bctx, vtxt, C.WORLD_W - textWidth(vtxt, 1) - 4, VIEW_H - 9, 1, '#c8c4d2');
 
-    var mid = Math.round(GROUND * 0.26);
     var light = '#ffd23c', ink = '#141018';
-    var small = dark ? '#ffffff' : '#141018';
+    var top = safeTop + 46;                       // unter Punktestand und Highscore
     if (state.mode === 'ready') {
-      drawTextC(bctx, 'LAUF', mid - 22, 3, light, ink);
-      drawTextC(bctx, 'ULLI', mid - 4, 5, light, ink);
-      drawTextC(bctx, 'TIPPEN ZUM STARTEN', mid + 28, 1, small);
-      drawTextC(bctx, 'KURZ TIPPEN: KLEINER SPRUNG', mid + 42, 1, small);
-      drawTextC(bctx, 'HALTEN: HOHER SPRUNG', mid + 50, 1, small);
+      drawTextC(bctx, 'LAUF', top, 3, light, ink);
+      drawTextC(bctx, 'ULLI', top + 18, 5, light, ink);
+      var yy = textPanel([['TIPPEN ZUM STARTEN', '#ffd23c'], ['KURZ TIPPEN:'], ['KLEINER SPRUNG'], ['HALTEN:'], ['HOHER SPRUNG']], top + 50, 2);
       // Tage bis zur nächsten Welt (ohne den Namen zu verraten), nur wenn die Welt nach Kalender läuft
       if (worldPick === 'auto') {
         var nd = G.daysUntilNextWorld(new Date());
         if (nd) {
-          // farbig hinterlegtes Schild, damit man die Anzeige nicht überliest
-          var nt = nd === 1 ? 'NAECHSTE WELT AB MORGEN' : 'NAECHSTE WELT IN ' + nd + ' TAGEN';
-          var tw = textWidth(nt, 1), bx = Math.round((C.WORLD_W - tw) / 2) - 5, by = mid + 60;
-          bctx.fillStyle = '#141018'; bctx.fillRect(bx - 1, by - 1, tw + 12, 15);
-          bctx.fillStyle = '#ffd23c'; bctx.fillRect(bx, by, tw + 10, 13);
-          bctx.fillStyle = '#c89a10'; bctx.fillRect(bx, by + 12, tw + 10, 1);
-          drawTextC(bctx, nt, by + 4, 1, '#141018');
+          if (nd === 1) badge('NAECHSTE WELT AB MORGEN', yy + 6, 1);
+          else { var b2 = badge('NAECHSTE WELT', yy + 6, 2); badge('IN ' + nd + ' TAGEN', b2 + 2, 2); }
         }
       }
     } else if (state.mode === 'paused') {
-      drawTextC(bctx, 'PAUSE', mid, 4, light, ink);
-      drawTextC(bctx, 'TIPPEN ZUM WEITERSPIELEN', mid + 30, 1, small);
+      drawTextC(bctx, 'PAUSE', top + 10, 5, light, ink);
+      textPanel([['TIPPEN ZUM'], ['WEITERSPIELEN']], top + 48, 2);
     } else if (state.mode === 'countdown') {
-      drawTextC(bctx, String(Math.ceil(state.countdown / (C.COUNTDOWN / 3))), mid, 5, light, ink);
+      drawTextC(bctx, String(Math.ceil(state.countdown / (C.COUNTDOWN / 3))), top + 10, 6, light, ink);
     } else if (state.mode === 'over') {
-      drawTextC(bctx, 'AUTSCH!', mid - 6, 4, light, ink);
-      drawTextC(bctx, state.score + ' PUNKTE', mid + 22, 2, light, ink);
-      if (newRecord) drawTextC(bctx, 'NEUER REKORD!', mid + 40, 1, dark ? '#ffd23c' : '#b03010');
-      if (state.overT >= C.OVER_LOCK) drawTextC(bctx, 'TIPPEN FUER NEUE RUNDE', mid + 52, 1, small);
+      drawTextC(bctx, 'AUTSCH!', top + 4, 5, light, ink);
+      var lines = [[state.score + ' PUNKTE', '#ffd23c']];
+      if (newRecord) lines.push(['NEUER REKORD!', '#ff8a6a']);
+      if (state.overT >= C.OVER_LOCK) lines.push(['TIPPEN FUER'], ['NEUE RUNDE']);
+      textPanel(lines, top + 40, 2);
     }
   }
+
 
   function render() {
     var w = currentWorld();

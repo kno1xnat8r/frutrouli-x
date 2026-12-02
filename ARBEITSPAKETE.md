@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.25 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.26 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -9,6 +9,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.25 · kein Zeitdruck, Übergabe zurück
 | Häuser je Jahreszeit | Frühling (auch Ostern), Herbst, Halloween (Nacht) von ChatGPT eingebaut | 2.16 |
 | Weihnachten/Halloween-Ausstattung | Weihnachtsmarkt A und B, großer Baum, Schlitten mit Rentier, Weihnachtsmänner; Geist, Friedhof A und B, Vampire | 2.16 |
 | iPad-Variante | Spielfeld höchstens im Handy-Format, auf dem iPad (hoch und quer) Ränder links und rechts; Spiel und Highscores unverändert | 2.23 |
+| Größere Schrift | Start-, Pause- und Game-Over-Bildschirm in doppelter Schriftgröße auf dunklem Feld, Punkte und Highscore größer, Knöpfe größer | 2.26 |
 | Tage-Anzeige hervorgehoben | „Nächste Welt in X Tagen“ als gelbes Schild | 2.24 |
 | Name und Icon | App heißt „Lauf Ulli“, neues Icon (Ulli groß im Vordergrund am Buschmühlenweg) | 2.22 |
 | Häuser tagsüber gedämpft | Einstellung „schwächer“, damit Ulli besser sichtbar ist | 2.19 |
