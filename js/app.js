@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.23';
+  var VERSION = '2.24';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1470,7 +1470,15 @@
       // Tage bis zur nächsten Welt (ohne den Namen zu verraten), nur wenn die Welt nach Kalender läuft
       if (worldPick === 'auto') {
         var nd = G.daysUntilNextWorld(new Date());
-        if (nd) drawTextC(bctx, nd === 1 ? 'NAECHSTE WELT AB MORGEN' : 'NAECHSTE WELT IN ' + nd + ' TAGEN', mid + 64, 1, small);
+        if (nd) {
+          // farbig hinterlegtes Schild, damit man die Anzeige nicht überliest
+          var nt = nd === 1 ? 'NAECHSTE WELT AB MORGEN' : 'NAECHSTE WELT IN ' + nd + ' TAGEN';
+          var tw = textWidth(nt, 1), bx = Math.round((C.WORLD_W - tw) / 2) - 5, by = mid + 60;
+          bctx.fillStyle = '#141018'; bctx.fillRect(bx - 1, by - 1, tw + 12, 15);
+          bctx.fillStyle = '#ffd23c'; bctx.fillRect(bx, by, tw + 10, 13);
+          bctx.fillStyle = '#c89a10'; bctx.fillRect(bx, by + 12, tw + 10, 1);
+          drawTextC(bctx, nt, by + 4, 1, '#141018');
+        }
       }
     } else if (state.mode === 'paused') {
       drawTextC(bctx, 'PAUSE', mid, 4, light, ink);
