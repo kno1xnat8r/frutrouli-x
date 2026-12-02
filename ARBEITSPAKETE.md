@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.9 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.10 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -8,7 +8,8 @@ Stand: 02.12.2026 · aktuelle Version: 2.9 · kein Zeitdruck, Übergabe zurückg
 |---|---|---|
 | Fehler und Feinschliff | Eis-Bug auf „Spaziergang“, Autos nachts gleichmäßig abgedunkelt, Hintergrund in Originalfarben | 2.8 |
 | Musik | Jingle Bells (Weihnachten), Vivaldi „Frühling“ (Ostern), nur während der Runde, über Ton-Knopf abschaltbar | 2.8 |
-| Hindernisse Frühling | Blumenkübel, gestapelte Säcke Pflanzenerde, Storch | 2.9 |
+| Hindernisse Frühling | Blumenkübel, gestapelte Säcke Pflanzenerde, Storch (ab 2.10 mit langem Hals) | 2.9 |
+| Vivaldi nach Noten | Ostermusik nach den bereitgestellten Noten (Takte 2–6, Viertel = 100) | 2.10 |
 
 ## Offen (in dieser Reihenfolge)
 
@@ -28,8 +29,7 @@ Verworfen: Querformat auf dem Handy.
 ## Offene Prüfungen durch dich
 
 - Originalfarben tagsüber: gut genug, oder Ulli und Bienen schlecht zu sehen? Dann Einstellung „schwächer“.
-- Vivaldi „Frühling“ an Ostern (über den Test-Knopf WELT): Ist die Melodie erkennbar? Mögliche Abweichungen bitte beschreiben
-  (ich kann Videos nicht anhören).
+- Vivaldi „Frühling“ an Ostern (über den Test-Knopf WELT): Passt die Umsetzung nach den Noten?
 
 ## Hindernisse: Stand und Vorschläge
 

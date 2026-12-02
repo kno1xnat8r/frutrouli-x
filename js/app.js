@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.9';
+  var VERSION = '2.10';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -707,18 +707,25 @@
       bass: ['C', 'C', 'C', 'C', 'F', 'C', 'G', 'G', 'C', 'C', 'C', 'C', 'F', 'C', 'G', 'C'],
       chords: { C: [48, 55], F: [53, 60], G: [55, 62] }
     },
-    // „Der Frühling“ aus den Vier Jahreszeiten (Antonio Vivaldi, 1725, gemeinfrei) – eigene 8-bit-Fassung, E-Dur
+    // „Der Frühling“ aus den Vier Jahreszeiten (Antonio Vivaldi, 1725, gemeinfrei) – 8-bit-Fassung nach den
+    // vom Nutzer bereitgestellten Noten (E-Dur, Viertel = 100): Takte 2–6 mit Wiederholungen
     ostern: {
-      beat: 0.42,
+      beat: 0.6,
       melody: bars([
-        [80, 0.5], [80, 0.5], [80, 0.5], [78, 0.25], [76, 0.25], [83, 2],
-        [83, 0.5], [81, 0.5], [80, 0.5], [80, 0.5], [80, 0.5], [78, 0.25], [76, 0.25], [83, 1],
-        [83, 0.5], [81, 0.5], [80, 0.5], [81, 0.5], [83, 0.5], [81, 0.5], [80, 1],
-        [78, 0.5], [75, 0.5], [71, 1], [76, 1.5], [76, 0.5],
-        [88, 0.25], [87, 0.25], [88, 0.25], [87, 0.25], [88, 0.25], [87, 0.25], [88, 0.25], [87, 0.25], [83, 1], [80, 1],
-        [81, 0.5], [80, 0.5], [78, 0.5], [76, 0.5], [75, 1], [76, 1]
+        // Takt 2 (zweimal): Gis Gis Gis Fis-E, H, H-A
+        [80, 0.5], [80, 0.5], [80, 0.5], [78, 0.25], [76, 0.25], [83, 1.5], [83, 0.25], [81, 0.25],
+        [80, 0.5], [80, 0.5], [80, 0.5], [78, 0.25], [76, 0.25], [83, 1.5], [83, 0.25], [81, 0.25],
+        // Takt 3: Gis-A-H A Gis Fis Dis H E
+        [80, 0.25], [81, 0.25], [83, 0.5], [81, 0.5], [80, 0.5], [78, 0.5], [75, 0.5], [71, 0.5], [76, 0.5],
+        // Takt 4 = Takt 2
+        [80, 0.5], [80, 0.5], [80, 0.5], [78, 0.25], [76, 0.25], [83, 1.5], [83, 0.25], [81, 0.25],
+        // Takt 5: Gis-A-H A Gis Fis, Pause, E
+        [80, 0.25], [81, 0.25], [83, 0.5], [81, 0.5], [80, 0.5], [78, 1], [null, 0.5], [76, 0.5],
+        // Takt 6 (zweimal): Gis-A-H A Gis A H Gis E
+        [80, 0.25], [81, 0.25], [83, 0.5], [81, 0.5], [80, 0.5], [81, 0.5], [83, 0.5], [80, 0.5], [76, 0.5],
+        [80, 0.25], [81, 0.25], [83, 0.5], [81, 0.5], [80, 0.5], [81, 0.5], [83, 0.5], [80, 0.5], [76, 0.5]
       ]),
-      bass: ['E', 'E', 'E', 'B', 'E', 'B'],
+      bass: ['E', 'E', 'B', 'E', 'B', 'E', 'E'],
       chords: { E: [52, 59], B: [47, 54] }
     }
   };
