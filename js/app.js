@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.31';
+  var VERSION = '2.32';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -208,8 +208,9 @@
     branches.forEach(function (b) {
       var steps = Math.max(Math.abs(b[2] - b[0]), Math.abs(b[3] - b[1]));
       for (var i = 2; i <= steps; i += 3) {
-        x.fillStyle = cols[k++ % cols.length];
-        x.fillRect(Math.round(b[0] + (b[2] - b[0]) * i / steps), Math.round(b[1] + (b[3] - b[1]) * i / steps) + 1, 1, 1);
+        var lpx = Math.round(b[0] + (b[2] - b[0]) * i / steps), lpy = Math.round(b[1] + (b[3] - b[1]) * i / steps) + 1;
+        x.fillStyle = 'rgba(255, 230, 150, 0.22)'; x.fillRect(lpx - 1, lpy - 1, 3, 3);   // Lichtschein
+        x.fillStyle = cols[k++ % cols.length]; x.fillRect(lpx, lpy, 1, 1);
       }
     });
     return c;
@@ -370,7 +371,7 @@
   // Der Wald ist viel breiter als die Lücke: er läuft zu beiden Seiten abfallend weiter und verschwindet
   // hinter den Nachbarhäusern (wird deshalb vor den Häusern gezeichnet). Die Treppe liegt in der Mitte.
   function makeStairs(st) {
-    var W = 200, H = 64, CX = 100, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    var W = 200, H = 84, CX = 100, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
     var leaf = st.kind === 'bare' ? ['#6a6a62', '#58584e', '#46463e'] : st.c;
     if (st.kind === 'leaf' && st.c[0] === '#ffd6e8') leaf = ['#8fd45a', '#5aa83c', '#2f6e2c']; // Hang bleibt grün
     function ridgeAt(xx) { return 8 + 30 * Math.min(1, Math.pow(Math.abs(xx - CX) / 80, 1.1)) - 3 * Math.sin(xx * 0.45); }
@@ -384,6 +385,29 @@
       var rr = 6 + Math.round(hash(cx0) * 2);
       crowns.push([cx0, Math.round(ridgeAt(cx0)) + rr, rr]);
       crowns.push([cx0 + 4, Math.round(ridgeAt(cx0)) + rr + 12, rr + 1]);
+    }
+    if (st.kind === 'bare') {
+      // kahle Jahreszeiten: Hang verschneit (bzw. dunkel an Halloween), darauf kahle Bäume statt Kronen
+      var g1 = st.snow ? '#dfe8f2' : '#3e3448', g2 = st.snow ? '#c4d0de' : '#2e2838';
+      for (var yb = 0; yb < H; yb++) for (var xb = 0; xb < W; xb++) {
+        if (yb < ridgeAt(xb) + 4) continue;
+        x.fillStyle = ((xb * 7 + yb * 3) % 23 === 0) ? g2 : g1; x.fillRect(xb, yb, 1, 1);
+      }
+      for (var xo = 0; xo < W; xo++) { x.fillStyle = '#141018'; x.fillRect(xo, Math.round(ridgeAt(xo)) + 3, 1, 1); }
+      var big = makeTree(st, true), small = makeTree(st, false);
+      var lc = st.lights ? document.createElement('canvas') : null, lx2 = null;
+      if (lc) { lc.width = W; lc.height = H; lx2 = lc.getContext('2d'); }
+      // drei Reihen über den ganzen Hang verteilt, hinten groß, vorn klein (tiefer am Hang)
+      [[6, 0, 0], [20, 1, 0], [34, 0, 0], [50, 1, 0], [64, 0, 0], [78, 1, 0], [124, 1, 0], [138, 0, 0], [152, 1, 0], [166, 0, 0], [180, 1, 0], [194, 0, 0],
+       [13, 0, 1], [42, 0, 1], [71, 0, 1], [131, 0, 1], [159, 0, 1], [188, 0, 1],
+       [26, 1, 2], [57, 1, 2], [146, 1, 2], [174, 1, 2]].forEach(function (t, i) {
+        if (Math.abs(t[0] - CX) < 16) return;
+        var tr = t[1] ? small : big, tx2 = t[0] - Math.floor(tr.width / 2), ty = Math.round(ridgeAt(t[0])) + 4 - tr.height + 6 + (i % 3) * 4 + t[2] * 16;
+        x.drawImage(tr, tx2, ty);
+        if (lx2) lx2.drawImage(makeTreeLights(st, !t[1]), tx2, ty);
+      });
+      c.lights = lc;
+      crowns = [];
     }
     crowns.forEach(function (q) {
       if (Math.abs(q[0] - CX) < 10) return; // Platz für die Treppe
@@ -414,10 +438,10 @@
       });
     }
     // Laterne und Schild
-    x.fillStyle = '#3e4048'; x.fillRect(CX - 16, 14, 2, H - 14); x.fillStyle = '#141018'; x.fillRect(CX - 18, 11, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(CX - 17, 12, 4, 2);
-    x.fillStyle = '#5a5c64'; x.fillRect(CX - 24, 36, 1, H - 36);
-    x.fillStyle = '#141018'; x.fillRect(CX - 28, 30, 9, 8); x.fillStyle = '#f2f0ea'; x.fillRect(CX - 27, 31, 7, 6);
-    x.fillStyle = '#8a8a92'; x.fillRect(CX - 26, 32, 5, 1); x.fillRect(CX - 26, 34, 4, 1);
+    x.fillStyle = '#3e4048'; x.fillRect(CX - 16, 34, 2, H - 34); x.fillStyle = '#141018'; x.fillRect(CX - 18, 31, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(CX - 17, 32, 4, 2);
+    x.fillStyle = '#5a5c64'; x.fillRect(CX - 24, 56, 1, H - 56);
+    x.fillStyle = '#141018'; x.fillRect(CX - 28, 50, 9, 8); x.fillStyle = '#f2f0ea'; x.fillRect(CX - 27, 51, 7, 6);
+    x.fillStyle = '#8a8a92'; x.fillRect(CX - 26, 52, 5, 1); x.fillRect(CX - 26, 54, 4, 1);
     return c;
   }
 
@@ -878,7 +902,7 @@
   function propSprites(w) {
     if (!propCache[w]) {
       var L = WORLD_LOOK[w], hz = hazeFor(w);
-      var paleW = function (c) { return pale(c, hz); };
+      var paleW = function (c) { return pale(c, hz); }, hillSrc;
       propCache[w] = { Bl: L.tree.lights ? makeTreeLights(L.tree, true) : null, bl: L.tree.lights ? makeTreeLights(L.tree, false) : null,
         B: paleW(makeTree(L.tree, true)), b: paleW(makeTree(L.tree, false)), h: paleW(makeBush(L.tree)), L: paleW(makeLamp(L.night >= 0.4)), S: makeSign(),
         M: paleW(makeBins([LID.black], L.tree.snow)), T: paleW(makeBins([LID.black, LID.blue], L.tree.snow)),
@@ -886,7 +910,7 @@
         E: paleW(makeGarage(L.tree.snow)),
         Z: w === 'weihnachten' ? paleW(rowsCanvas(S.SANTA, { K: '#141018', R: '#d8282c', W: '#f4f4f4', S: '#ffbe86', Y: '#ffd23c' }))
           : w === 'halloween' ? paleW(rowsCanvas(S.VAMPIRE, { K: '#141018', R: '#b8182c', W: '#f4f4f4', S: '#e8e4f0' })) : paleW(makeGnome()), K: paleW(makeCatBins(L.tree.snow)), F: paleW(makeBike()),
-        P: w === 'weihnachten' ? makeMarket() : w === 'halloween' ? paleW(makeGraveyard()) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(makeStairs(L.tree)), Q: paleW(makeGarden(L.tree)),
+        P: w === 'weihnachten' ? makeMarket() : w === 'halloween' ? paleW(makeGraveyard()) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree)), Xl: hillSrc.lights, Q: paleW(makeGarden(L.tree)),
         G: makeYellowBin(L.tree.snow), fences: {} };
     }
     return propCache[w];
@@ -1218,6 +1242,7 @@
           var imgB = psBack[props[nb].kind], pxB = props[nb].cx - off + rep2 * streetW - Math.floor(imgB.width / 2);
           if (pxB > C.WORLD_W || pxB + imgB.width < 0) continue;
           bctx.drawImage(imgB, pxB, top - imgB.height);
+          if (props[nb].kind === 'X' && psBack.Xl) glowAt.push([psBack.Xl, pxB, top - imgB.height]); // Lichterketten am Hang leuchten nachts
           if (props[nb].kind === 'X') plazasAt.push(pxB + Math.floor(imgB.width / 2));   // halbrunder Platz vor der Treppe
           else { var gcx = pxB + Math.floor(imgB.width / 2); drivesAt.push(gcx - 12); binsAt.push(gcx - 6); carsAt.push([gcx - 13, 'C']); } // Einfahrt mit SUV und gelber Tonne vor dem Garten
         }
