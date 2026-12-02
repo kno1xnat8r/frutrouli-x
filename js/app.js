@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.14';
+  var VERSION = '2.15';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -91,7 +91,7 @@
   // W = drei Garagen nebeneinander mit Fahrspuren im Rasen und rotem Lieferwagen davor,
   // X = Treppe, die zwischen Bäumen einen Hang hinaufführt
   var GAPS = [
-    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [96, 'XY'], [76, 'Q'], [78, 'BKL'],
+    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [98, 'XYh'], [76, 'Q'], [78, 'BKL'],
     [60, 'bFh'], [92, 'bPL'], [50, 'hZ'], [66, 'LbB'],
     [170, 'bhSZB']  // nach Haus 11: größte Lücke, Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
   ];
@@ -396,7 +396,7 @@
     if (st.snow) for (var sx = 0; sx < W; sx++) {
       x.fillStyle = st.snow; x.fillRect(sx, Math.ceil(ridgeAt(sx)) + 1, 1, 2);
     }
-    x.clearRect(0, H - 16, CX - 48, 16); x.clearRect(CX + 48, H - 16, W - CX - 48, 16); // unten nur in der Lücke
+    x.clearRect(0, H - 9, CX - 48, 9); x.clearRect(CX + 48, H - 9, W - CX - 48, 9); // unten nur in der Lücke
     // Treppe: unten breit, oben schmal, mit zwei Absätzen
     for (var y = H - 1; y >= 8; y--) {
       var t = (H - 1 - y) / (H - 9), half = Math.round(12 - 8 * t), landing = (t > 0.3 && t < 0.4) || (t > 0.64 && t < 0.72);
