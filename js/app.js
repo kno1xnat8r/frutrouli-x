@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.20';
+  var VERSION = '2.21';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1455,7 +1455,8 @@
     var light = '#ffd23c', ink = '#141018';
     var small = dark ? '#ffffff' : '#141018';
     if (state.mode === 'ready') {
-      drawTextC(bctx, 'ULLI', mid - 10, 5, light, ink);
+      drawTextC(bctx, 'LAUF', mid - 22, 3, light, ink);
+      drawTextC(bctx, 'ULLI', mid - 4, 5, light, ink);
       drawTextC(bctx, 'TIPPEN ZUM STARTEN', mid + 28, 1, small);
       drawTextC(bctx, 'KURZ TIPPEN: KLEINER SPRUNG', mid + 42, 1, small);
       drawTextC(bctx, 'HALTEN: HOHER SPRUNG', mid + 50, 1, small);

@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.20 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.21 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -8,6 +8,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.20 · kein Zeitdruck, Übergabe zurück
 |---|---|---|
 | Häuser je Jahreszeit | Frühling (auch Ostern), Herbst, Halloween (Nacht) von ChatGPT eingebaut | 2.16 |
 | Weihnachten/Halloween-Ausstattung | Weihnachtsmarkt A und B, großer Baum, Schlitten mit Rentier, Weihnachtsmänner; Geist, Friedhof A und B, Vampire | 2.16 |
+| Name und Icon | App heißt „Lauf Ulli“, neues Icon (Ulli läuft am Buschmühlenweg) | 2.21 |
 | Häuser tagsüber gedämpft | Einstellung „schwächer“, damit Ulli besser sichtbar ist | 2.19 |
 | Halloween-Nebel | Drei Nebelschwaden in Pixel-Optik vor den Häusern, hinter Ulli; ziehen, heben und senken sich, Dichte pulsiert | 2.18 |
 | Hintergründe | Ferne Landschaft mit Turm und Stadt für alle Jahreszeiten (Ostern nutzt Frühling) | 2.17 |
@@ -25,9 +26,8 @@ Stand: 02.12.2026 · aktuelle Version: 2.20 · kein Zeitdruck, Übergabe zurück
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | **Name und Icon** | Name der App und Icon festlegen | klein | du entscheidest, ich setze um |
-| 2 | **iPad-Variante** | Spiel auf dem iPad mit Rändern links und rechts, Spielfeld bleibt gleich | mittel | ich |
-| 3 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
+| 1 | **iPad-Variante** | Spiel auf dem iPad mit Rändern links und rechts, Spielfeld bleibt gleich | mittel | ich |
+| 2 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
 
 Verworfen: Querformat auf dem Handy.
 

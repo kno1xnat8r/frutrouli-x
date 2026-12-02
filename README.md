@@ -1,4 +1,4 @@
-# Ulli
+# Lauf Ulli
 
 8-bit Endless Runner im Hochformat als Progressive Web App. Ulli rennt, man tippt zum Springen.
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
@@ -126,7 +126,7 @@ Zusätzlich im Browser:
 | `img/haeuser/sommer/`, `img/haeuser/winter/` | Häuser im Spiel (freigestellt, Spielgröße) |
 | `haeuser/`, `haeuser-fruehling/`, `haeuser-herbst/`, `haeuser-halloween/`, `haeuser-winter/`, `haeuser-weihnachten/`, `hintergrund/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
 | `tools/haeuser.py` | Aufbereitung der Häuser |
-| `icons/` | App-Icons |
+| `icons/` | App-Icons (`icon-source.png` = Original, daraus 192/512 und maskable) |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |
 
 ## Auf dem Handy testen (GitHub Pages)

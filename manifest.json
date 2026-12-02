@@ -1,7 +1,7 @@
 {
-  "name": "Ulli",
-  "short_name": "Ulli",
-  "description": "8-bit Endless Runner mit Ulli, komplett offline spielbar.",
+  "name": "Lauf Ulli",
+  "short_name": "Lauf Ulli",
+  "description": "Lauf Ulli – 8-bit Endless Runner durch den Buschmühlenweg, komplett offline spielbar.",
   "lang": "de",
   "id": "./",
   "start_url": "./",
