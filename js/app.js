@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.7';
+  var VERSION = '2.8';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -503,6 +503,17 @@
     return c;
   }
   var GROUND_TUCK = 6;
+  var shadeCache = {};
+  function shaded(src, key, amount) {
+    if (!amount) return src;
+    if (!shadeCache[key]) {
+      var c = document.createElement('canvas'); c.width = src.width; c.height = src.height; var x = c.getContext('2d');
+      x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-atop';
+      x.fillStyle = 'rgba(16, 18, 48, ' + amount + ')'; x.fillRect(0, 0, c.width, c.height);
+      shadeCache[key] = c;
+    }
+    return shadeCache[key];
+  }
   function housePale(hs, set, w) {
     hs.paleW = hs.paleW || {};
     var key = set + '/' + w;
@@ -522,7 +533,9 @@
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern und leicht in die Himmelsfarbe
   // mischen (Dunst), damit Ulli und die Hindernisse sich abheben. Die Grafiken bleiben dabei deckend –
   // echte Durchsichtigkeit ließ Rasen und Himmel durch Büsche, Zwerge und Autos scheinen.
-  var BG_HAZE = 0.28, BG_SAT = 0.6, BG_CONTRAST = 0.85;
+  // Zurzeit Originalfarben (keine Dämpfung). Falls Ulli und die Bienen zu schlecht zu sehen sind:
+  // Einstellung „schwächer“ = BG_HAZE 0.12, BG_SAT 0.8, BG_CONTRAST 0.92 (frühere Stärke: 0.28 / 0.6 / 0.85)
+  var BG_HAZE = 0, BG_SAT = 1, BG_CONTRAST = 1;
   function hexRgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
   function hazeFor(w) { var L = WORLD_LOOK[w]; return L.night >= 0.4 ? null : hexRgb(L.sky[2]); } // nachts dämpft schon die Dunkelheit
   function pale(src, haze) {
@@ -675,6 +688,86 @@
     milestone: function () { tone('square', 660, 660, 0.07, 0.06); tone('square', 990, 990, 0.1, 0.06, 0.08); },
     click: function () { tone('square', 500, 500, 0.04, 0.05); }
   };
+
+  // ---------- Musik (8-bit, nur in einzelnen Welten, läuft nur während einer Runde) ----------
+  // Noten als [MIDI-Nummer oder null für Pause, Länge in Schlägen]; Bass läuft taktweise mit.
+  function bars(list) { return list; }
+  var SONGS = {
+    // Jingle Bells (James Lord Pierpont, 1857, gemeinfrei) – eigene einfache 8-bit-Fassung, C-Dur
+    weihnachten: {
+      beat: 0.34,
+      melody: bars([
+        [76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, 0.5], [76, 4],
+        [77, 1], [77, 1], [77, 1.5], [77, 0.5], [77, 1], [76, 1], [76, 1], [76, 0.5], [76, 0.5],
+        [76, 1], [74, 1], [74, 1], [76, 1], [74, 2], [79, 2],
+        [76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, 0.5], [76, 4],
+        [77, 1], [77, 1], [77, 1], [77, 1], [77, 1], [76, 1], [76, 1], [76, 0.5], [76, 0.5],
+        [79, 1], [79, 1], [77, 1], [74, 1], [72, 4]
+      ]),
+      bass: ['C', 'C', 'C', 'C', 'F', 'C', 'G', 'G', 'C', 'C', 'C', 'C', 'F', 'C', 'G', 'C'],
+      chords: { C: [48, 55], F: [53, 60], G: [55, 62] }
+    },
+    // „Der Frühling“ aus den Vier Jahreszeiten (Antonio Vivaldi, 1725, gemeinfrei) – eigene 8-bit-Fassung, E-Dur
+    ostern: {
+      beat: 0.42,
+      melody: bars([
+        [80, 0.5], [80, 0.5], [80, 0.5], [78, 0.25], [76, 0.25], [83, 2],
+        [83, 0.5], [81, 0.5], [80, 0.5], [80, 0.5], [80, 0.5], [78, 0.25], [76, 0.25], [83, 1],
+        [83, 0.5], [81, 0.5], [80, 0.5], [81, 0.5], [83, 0.5], [81, 0.5], [80, 1],
+        [78, 0.5], [75, 0.5], [71, 1], [76, 1.5], [76, 0.5],
+        [88, 0.25], [87, 0.25], [88, 0.25], [87, 0.25], [88, 0.25], [87, 0.25], [88, 0.25], [87, 0.25], [83, 1], [80, 1],
+        [81, 0.5], [80, 0.5], [78, 0.5], [76, 0.5], [75, 1], [76, 1]
+      ]),
+      bass: ['E', 'E', 'E', 'B', 'E', 'B'],
+      chords: { E: [52, 59], B: [47, 54] }
+    }
+  };
+  function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  var music = null; // { song, gain, mi, bi, mt, bt }
+  function musicNote(type, m, t, dur, vol, gain) {
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.type = type; o.frequency.setValueAtTime(midiHz(m), t);
+    g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + dur * 0.75); g.gain.linearRampToValueAtTime(0.0001, t + dur * 0.95);
+    o.connect(g); g.connect(gain); o.start(t); o.stop(t + dur);
+  }
+  function musicStart(song, fromStart) {
+    if (!audio) return;
+    if (music && music.song === song) return;
+    musicStop();
+    var gain = audio.createGain(); gain.gain.value = 1; gain.connect(audio.destination);
+    var keep = !fromStart && lastMusic && lastMusic.song === song ? lastMusic : null;
+    music = { song: song, gain: gain, mi: keep ? keep.mi : 0, bi: keep ? keep.bi : 0, mt: audio.currentTime + 0.08, bt: audio.currentTime + 0.08 };
+  }
+  var lastMusic = null;
+  function musicStop() {
+    if (!music) return;
+    var g = music.gain;
+    try { g.gain.setValueAtTime(g.gain.value, audio.currentTime); g.gain.linearRampToValueAtTime(0.0001, audio.currentTime + 0.12); } catch (e) { /* egal */ }
+    setTimeout(function () { try { g.disconnect(); } catch (e) { /* egal */ } }, 300);
+    lastMusic = music; music = null;
+  }
+  function musicTick() {
+    if (!music || !audio) return;
+    var S2 = music.song, ahead = audio.currentTime + 0.6;
+    while (music.mt < ahead) {
+      var n = S2.melody[music.mi % S2.melody.length], d = n[1] * S2.beat;
+      if (n[0] !== null) musicNote('square', n[0], music.mt, d, 0.035, music.gain);
+      music.mt += d; music.mi = (music.mi + 1) % S2.melody.length;
+    }
+    while (music.bt < ahead) {
+      var ch = S2.chords[S2.bass[Math.floor(music.bi / 4) % S2.bass.length]];
+      musicNote('triangle', ch[music.bi % 2], music.bt, S2.beat, 0.06, music.gain);
+      music.bt += S2.beat; music.bi = (music.bi + 1) % (S2.bass.length * 4);
+    }
+  }
+  var musicRound = -1;
+  function updateMusic() {
+    var song = SONGS[currentWorld()];
+    var want = song && !muted && state.mode === 'running';
+    if (want) { musicStart(song, musicRound !== roundNo); musicRound = roundNo; musicTick(); }
+    else musicStop();
+  }
+  var roundNo = 0;
 
   // ---------- Canvas und Skalierung ----------
   var canvas = document.getElementById('screen');
@@ -914,11 +1007,6 @@
           bctx.fillStyle = gy % 6 === 5 ? L.joint : L.walk; bctx.fillRect(dx0, top + gy, dw, 1);
         }
       }
-      // Auto steht in der Einfahrt (von vorn)
-      for (var ci = 0; ci < carsAt.length; ci++) {
-        var car = propSprites(currentWorld())[carsAt[ci][1]];
-        bctx.drawImage(car, carsAt[ci][0], top + 8 - car.height); // deckend, sonst wirken Autos durchsichtig
-      }
       // Gelbe Tonne, die die Einfahrt blockiert
       for (var bi = 0; bi < binsAt.length; bi++) {
         var yb = propSprites(currentWorld()).G; // bewusst kräftiger als der übrige Hintergrund, damit man sie bemerkt
@@ -931,6 +1019,12 @@
       for (var nh = 0; nh < nightHouses.length; nh++) bctx.drawImage(nightHouses[nh][0], nightHouses[nh][1], nightHouses[nh][2]);
       bctx.globalAlpha = 1;
       for (var fi = 0; fi < frontAt.length; fi++) bctx.drawImage(frontAt[fi][0], frontAt[fi][1], frontAt[fi][2]);
+    }
+    // Autos stehen in der Einfahrt (von vorn). Sie ragen unter die Grenze der Nacht-Abdunkelung,
+    // deshalb werden sie danach als Ganzes gleichmäßig abgedunkelt gezeichnet
+    for (var ci = 0; ci < carsAt.length; ci++) {
+      var car = shaded(propSprites(w)[carsAt[ci][1]], w + carsAt[ci][1], L.night);
+      bctx.drawImage(car, carsAt[ci][0], top + 8 - car.height);
     }
     // Winkende Frau steht im Vorgarten vor Haus 3 (vor dem Haus, hinter Ullis Gehweg)
     var wf = Math.floor(performance.now() / 380) % 2, wx = w === 'weihnachten';
@@ -1085,6 +1179,7 @@
       acc -= STEP;
     }
     updateParticles(dt, currentWorld());
+    updateMusic();
     render();
     updateButtons();
     requestAnimationFrame(frame);
@@ -1096,7 +1191,7 @@
     ensureAudio();
     var before = state.mode;
     G.press(state);
-    if (before !== 'running' && state.mode === 'running') { dumbbell = null; fall = null; drops = []; newRecord = false; if (before === 'over') scrollX = 0; }
+    if (before !== 'running' && state.mode === 'running') { roundNo++; dumbbell = null; fall = null; drops = []; newRecord = false; if (before === 'over') scrollX = 0; }
     onEvents();
   }
   function up(e) { if (e) e.preventDefault(); G.release(state); }

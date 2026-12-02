@@ -128,7 +128,9 @@
   }
   function obstacleBox(o, level) {
     var k = lv(level).inset;
-    return { x: o.x + k, y: o.y, w: o.w - 2 * k, h: o.h - k };
+    // Die Trefferzone wird oben gnädig gekürzt, aber nie flacher als 4 px – sonst läuft Ulli
+    // über flache Hindernisse wie Eisplatte oder Pfütze einfach hinweg (Ulli schwebt 2 px über dem Boden)
+    return { x: o.x + k, y: o.y, w: o.w - 2 * k, h: Math.max(o.h - k, Math.min(o.h, 4)) };
   }
 
   // sizes: { low: [w,h], high: [w,h], fly: [w,h] } kommt aus den Grafiken

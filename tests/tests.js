@@ -102,6 +102,18 @@
     });
   });
 
+  test('Jedes niedrige Hindernis jeder Welt trifft den laufenden Ulli auf jeder Stufe', function () {
+    var lows = { grund: S.OBSTACLES.low[0] };
+    Object.keys(S.WORLD_OBSTACLES).forEach(function (w) { if (S.WORLD_OBSTACLES[w].low) lows[w] = S.WORLD_OBSTACLES[w].low[0]; });
+    G.LEVEL_ORDER.forEach(function (lvName) {
+      var s = G.newState({ level: lvName }), me = G.ulliBox(s);
+      Object.keys(lows).forEach(function (w) {
+        var r = lows[w], o = { kind: 'low', x: me.x, y: 0, w: r[0].length, h: r.length };
+        ok(G.overlap(me, G.obstacleBox(o, lvName)), w + ' auf ' + lvName + ' wird nicht getroffen');
+      });
+    });
+  });
+
   // ---------- Tempo und Stufen (für jede Stufe) ----------
   G.LEVEL_ORDER.forEach(function (name) {
     var L = G.LEVELS[name];
