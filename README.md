@@ -37,6 +37,12 @@ Das Handy merkt sich die Stufe, jede Stufe hat ihren eigenen Highscore.
 Spaziergang ist bewusst sehr gemütlich, Joggen entspricht Version 0.3. Beim ersten Start ist Joggen eingestellt.
 Die Werte stehen in `js/game.js` unter `LEVELS`.
 
+## iPad
+
+Auf breiten Bildschirmen (iPad im Hoch- und Querformat) ist das Spielfeld höchstens so breit wie bei einem
+Handy im Hochformat (Seitenverhältnis 0,6); links und rechts bleiben dunkle Ränder. Spielablauf, Sichtweite
+und Highscores sind dadurch auf allen Geräten gleich.
+
 ## Welten
 
 Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):

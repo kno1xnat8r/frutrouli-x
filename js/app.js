@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.22';
+  var VERSION = '2.23';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1074,11 +1074,18 @@
   var up = document.createElement('canvas');
   var uctx = up.getContext('2d');
   var K = 1;
-  var VIEW_H = 400, GROUND = 300, safeTop = 0;
+  var VIEW_H = 400, GROUND = 300, safeTop = 0, gameW = window.innerWidth;
 
   function resize() {
     var dpr = window.devicePixelRatio || 1;
-    var cw = window.innerWidth, ch = window.innerHeight;
+    // Spielfeld höchstens so breit wie bei einem Handy im Hochformat (Seitenverhältnis 0,6);
+    // auf dem iPad (und im Querformat) entstehen Ränder links und rechts, das Spiel selbst bleibt gleich
+    var ch = window.innerHeight, cw = Math.min(window.innerWidth, Math.round(ch * 0.6));
+    var side = Math.floor((window.innerWidth - cw) / 2);
+    canvas.style.left = side + 'px'; canvas.style.top = '0px';
+    document.documentElement.style.setProperty('--side', side + 'px');
+    document.documentElement.classList.toggle('wide', side > 0);
+    gameW = cw;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
     var scale = cw / C.WORLD_W;
@@ -1525,7 +1532,7 @@
     updateButtons(true);
   }
   function stopExplore() { exploring = false; drag = null; exploreV = 0; scrollX = 0; updateButtons(true); }
-  function toWorld(px) { return px * C.WORLD_W / window.innerWidth; }   // CSS-Pixel → Spielpixel
+  function toWorld(px) { return px * C.WORLD_W / gameW; }   // CSS-Pixel → Spielpixel
   function exploreDown(e) { drag = { x: e.clientX, t: performance.now() }; exploreV = 0; }
   function exploreMove(e) {
     if (!drag) return;

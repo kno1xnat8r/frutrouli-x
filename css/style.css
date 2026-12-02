@@ -9,12 +9,12 @@ html, body {
   overscroll-behavior: none;
 }
 #safe { position: fixed; top: 0; left: 0; width: 1px; height: env(safe-area-inset-top, 0px); visibility: hidden; pointer-events: none; }
-#screen { position: fixed; inset: 0; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+#screen { position: fixed; top: 0; left: 0; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
 
 .buttons {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 10px);
-  right: calc(env(safe-area-inset-right, 0px) + 10px);
+  right: calc(var(--side, 0px) + env(safe-area-inset-right, 0px) + 10px);
   display: flex; gap: 10px;
 }
 .btn {
@@ -35,7 +35,7 @@ html, body {
 .is-paused .ico.play { display: block; }
 
 .menu {
-  position: fixed; left: 0; right: 0;
+  position: fixed; left: var(--side, 0px); right: var(--side, 0px);
   bottom: calc(env(safe-area-inset-bottom, 0px) + 40px);
   display: flex; flex-direction: column; align-items: center; gap: 14px;
   pointer-events: none;
@@ -51,3 +51,11 @@ html, body {
 .btn-menu:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141018; }
 .btn-menu[hidden] { display: none; }
 .btn-dev { background: #ffffff; font-size: 13px; padding: 10px 12px; }
+
+/* Breite Bildschirme (iPad, Querformat): Ränder links und rechts neben dem Spielfeld */
+html { --side: 0px; }
+html.wide body {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 8px, transparent 8px 16px),
+    #141018;
+}
