@@ -1,9 +1,8 @@
 # Schneidet die ChatGPT-Häuser aus und rechnet sie auf Spielgröße herunter.
 # Sommer- und Winterbild eines Hauses werden mit demselben Ausschnitt und Maßstab verarbeitet,
 # damit beide Versionen exakt gleich groß sind und an derselben Stelle stehen.
-# Aufruf: python3 tools/haeuser.py <Sommer-Ordner> <Winter-Ordner> img/haeuser [<Weihnachts-Ordner>]
-#   (Dateien jeweils 01.png .. 11.png; Weihnachten ist optional und wird auf die Größe der
-#    Winterversion gebracht, fehlende Häuser werden übersprungen)
+# Aufruf: python3 tools/haeuser.py <Sommer-Ordner> <Winter-Ordner> img/haeuser [name=<Ordner> ...]
+#   z. B. weihnachten=… fruehling=… herbst=… halloween=…  (Dateien jeweils 01.png .. 11.png)
 import sys, os, numpy as np
 from PIL import Image
 from collections import deque
@@ -60,19 +59,21 @@ for i in range(1, 12):
     s2 = shrink(a_w, m_w, box, scale, f'{dst}/winter/{i:02d}.png')
     print(i, s1, s2)
 
-# Weihnachten (Nachtversion von ChatGPT): eigener Ausschnitt, danach exakt auf die Größe der Winterversion
-if len(sys.argv) > 4:
-    src_x = sys.argv[4]
-    os.makedirs(dst + '/weihnachten', exist_ok=True)
+# Weitere Versionen (z. B. weihnachten=Ordner fruehling=Ordner herbst=Ordner halloween=Ordner):
+# eigener Ausschnitt, danach exakt auf die Größe der Winterversion, damit alle Versionen gleich groß sind.
+# Fehlende Häuser werden übersprungen (im Spiel gilt dann Sommer bzw. Winter).
+for arg in sys.argv[4:]:
+    name, src_x = arg.split('=', 1) if '=' in arg else ('weihnachten', arg)
+    os.makedirs(dst + '/' + name, exist_ok=True)
     for i in range(1, 12):
         f = f'{src_x}/{i:02d}.png'
         if not os.path.exists(f):
-            print(i, 'Weihnachten fehlt'); continue
+            print(i, name, 'fehlt'); continue
         a_x = np.array(Image.open(f).convert('RGB'))
         m_x = bgmask(a_x); bx = bbox(m_x)
         ref = Image.open(f'{dst}/winter/{i:02d}.png')
-        out = f'{dst}/weihnachten/{i:02d}.png'
+        out = f'{dst}/{name}/{i:02d}.png'
         shrink(a_x, m_x, bx, ref.height / (bx[1] - bx[0]), out)
         im = Image.open(out)
         if im.size != ref.size: im.resize(ref.size, Image.NEAREST).save(out)
-        print(i, 'Weihnachten', ref.size)
+        print(i, name, ref.size)

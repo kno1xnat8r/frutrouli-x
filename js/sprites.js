@@ -681,12 +681,68 @@
     'KK..............KK'
   ];
 
+  var GHOST = [
+    '.....KKKKKK.....',
+    '...KKWWWWWWKK...',
+    '..KWWWWWWWWWWK..',
+    '.KWWWWWWWWWWWWK.',
+    '.KWWKKWWWWKKWWK.',
+    'KWWWKKWWWWKKWWWK',
+    'KWWWKKWWWWKKWWWK',
+    'KWWWWWWWWWWWWWWK',
+    'KWWWWWKKKKWWWWWK',
+    'KWWWWKKKKKKWWWWK',
+    'KWWWWWKKKKWWWWWK',
+    'KWWWWWWWWWWWWWLK',
+    'KWWWWWWWWWWWWWLK',
+    'KWWWWWWWWWWWWLLK',
+    'KWWWWWWWWWWWWLLK',
+    'KWWWWWWWWWWWWLLK',
+    'KWWWWWWWWWWWLLLK',
+    'KWWWWWWWWWWWLLLK',
+    'KWWLWWWWLWWWLLLK',
+    'KWLKLWWLKLWWLKLK',
+    'KLK.KLLK.KLLK.KK',
+    '.K...KK...KK....'
+  ];
+  var SANTA = [
+    '....KK...',
+    '...KRRK..',
+    '..KRRRRKW',
+    '.KWWWWWKW',
+    '.KSSSSSK.',
+    '.KSKSKSK.',
+    'KWWWWWWWK',
+    'KRWWWWWRK',
+    'KRRWWWRRK',
+    'KRRKYKRRK',
+    '.KRRRRRK.',
+    '.KKKKKKK.',
+    '.KKK.KKK.'
+  ];
+  var VAMPIRE = [
+    '..KKKKK..',
+    '.KKKKKKK.',
+    '.KKSSSKK.',
+    '.KSKSKSK.',
+    '.KSSSSSK.',
+    'KRKSWSKRK',
+    'KRRKKKRRK',
+    'KRKKWKKRK',
+    'KRKKKKKRK',
+    'KRKKKKKRK',
+    'KKKKKKKKK',
+    '.KKK.KKK.',
+    '.KK...KK.'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
     ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,
     WAVER: WAVER,
+    SANTA: SANTA, VAMPIRE: VAMPIRE,
     WAVER_XMAS: WAVER_XMAS,
     // Grundsatz für alle Welten; einzelne Welten ersetzen einzelne Hindernisse
     OBSTACLES: {
@@ -699,7 +755,7 @@
       herbst: { low: [PUDDLE], high: [LEAFPILE], fly: [CROW1, CROW2] },
       ostern: { low: [EGG], high: [BASKET], fly: [BFLY1, BFLY2] },
       sommer: { low: [BALL], high: [UMBRELLA] },
-      halloween: { low: [PUMPKIN], high: [GRAVE], fly: [BAT1, BAT2] },
+      halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
       weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] }
     }

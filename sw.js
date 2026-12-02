@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '2.15';
+var VERSION = '2.16';
 var CACHE = 'ulli-' + VERSION;
 var ASSETS = [
   './',
@@ -20,8 +20,10 @@ var ASSETS = [
   './icons/icon-maskable-512.png'
 ].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].reduce(function (list, i) {
   var n = (i < 10 ? '0' : '') + i + '.png';
-  return list.concat(['./img/haeuser/sommer/' + n, './img/haeuser/winter/' + n, './img/haeuser/weihnachten/' + n]);
-}, []));
+  return list.concat(['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'].map(function (set) {
+    return './img/haeuser/' + set + '/' + n;
+  }));
+}, [])).concat(['./img/hintergrund/sommer.png']);
 
 self.addEventListener('install', function (event) {
   event.waitUntil(

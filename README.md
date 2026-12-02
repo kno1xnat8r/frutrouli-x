@@ -59,7 +59,7 @@ Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
 | Ostern | Osterei | Osterkorb | Schmetterling |
 | Sommer | Wasserball | Sonnenschirm | Biene |
 | Herbst | Pfütze (Ulli spritzt und fällt) | Laubhaufen | Krähe |
-| Halloween | Kürbis | Grabstein | Fledermaus |
+| Halloween | Kürbis | Geist | Fledermaus |
 | Winter | Eisplatte (Ulli rutscht und fällt) | Schneemann | Schneeball |
 | Weihnachten | Geschenk | Tannenbaum | rote Christbaumkugel |
 
@@ -71,7 +71,11 @@ Ulli läuft auf einem Gehweg vor einer Häuserzeile. Die 11 Häuser wurden einze
 je einmal im Sommer und einmal verschneit (Originale in `haeuser/` und `haeuser-winter/`), und mit
 `tools/haeuser.py` freigestellt und auf Spielgröße gebracht (`img/haeuser/sommer/`, `img/haeuser/winter/`).
 Beide Versionen werden mit demselben Ausschnitt verarbeitet und sind deshalb gleich groß.
-Frühling bis Halloween nutzen die Sommerhäuser, Winter und Weihnachten die verschneiten.
+Häuserversionen: Sommer, Frühling (auch Ostern), Herbst, Halloween (Nacht), Winter, Weihnachten (Nacht);
+alle mit `tools/haeuser.py` auf dieselbe Größe gebracht. Hinter den Häusern läuft eine ferne Landschaft
+(`hintergrund/` → `img/hintergrund/`, aufbereitet mit `tools/hintergrund.py`), vorerst nur in der Sommerversion.
+An Weihnachten: zwei Weihnachtsmärkte, großer Baum am Straßenschild, Schlitten mit Rentier, Weihnachtsmänner.
+An Halloween: zwei Friedhöfe (mit Gruft bzw. Kirche), Vampire.
 Für Weihnachten gibt es eine eigene Nachtversion je Haus von ChatGPT (`haeuser-weihnachten/` →
 `img/haeuser/weihnachten/`, mit `tools/haeuser.py` als viertem Ordner). Fehlt sie für ein Haus, nimmt das
 Spiel die Winterversion, dunkelt sie ab und lässt etwa drei Viertel der Fenster leuchten (an Halloween orange).
