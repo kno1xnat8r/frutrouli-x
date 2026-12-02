@@ -26,6 +26,15 @@
     };
   }
 
+  // ---------- Code ----------
+  test('app.js und sw.js sind gültiges JavaScript', function () {
+    if (!isNode) return;
+    var fs = require('fs');
+    ['../js/app.js', '../sw.js'].forEach(function (f) {
+      new Function(fs.readFileSync(require('path').join(__dirname, f), 'utf8'));
+    });
+  });
+
   // ---------- Grafiken ----------
   test('Alle Grafiken sind rechteckig und nutzen nur bekannte Farben', function () {
     function check(name, rows) {

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.24';
+  var VERSION = '2.25';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1418,6 +1418,17 @@
       var OB = obstaclesFor(currentWorld());
       if (o.kind === 'fly') img = OB.fly[Math.floor(o.age * 10) % OB.fly.length];
       else img = OB[o.kind][0];
+      // Grill im Sommer: grauer Rauch steigt in Pixelwölkchen auf (nur Optik, keine Trefferzone)
+      if (o.kind === 'high' && currentWorld() === 'sommer') {
+        for (var sm = 0; sm < 7; sm++) {
+          var ph = (o.age * 0.8 + sm / 7) % 1, sx = Math.round(o.x + o.w / 2 - 2 + Math.sin(ph * 5 + sm) * 3 + ph * 5);
+          var sy = Math.round(GROUND - o.h - 3 - ph * 26), sz = 2 + Math.round(ph * 3);
+          bctx.fillStyle = 'rgba(70, 70, 80, ' + (0.9 * (1 - ph)).toFixed(2) + ')';
+          bctx.fillRect(sx - 1, sy - 1, sz + 2, sz + 2);
+          bctx.fillStyle = 'rgba(235, 235, 240, ' + (0.95 * (1 - ph)).toFixed(2) + ')';
+          bctx.fillRect(sx, sy, sz, sz);
+        }
+      }
       var bobY = o.kind === 'fly' ? Math.round(Math.sin(o.age * 8)) : 0;
       bctx.drawImage(img, Math.round(o.x), GROUND - o.y - o.h + bobY);
     }

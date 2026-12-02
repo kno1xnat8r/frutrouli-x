@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.24 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.25 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -42,7 +42,7 @@ Verworfen: Querformat auf dem Handy.
 |---|---|---|---|
 | Frühling | Blumenkübel | Säcke Pflanzenerde | Storch |
 | Ostern | Osterei | Osterkorb | Schmetterling |
-| Sommer | Wasserball | Sonnenschirm | Biene |
+| Sommer | Wasserball | Grill mit Rauch | Biene |
 | Herbst | Pfütze | Laubhaufen | Krähe |
 | Halloween | Kürbis | Geist | Fledermaus |
 | Winter | Eisplatte | Schneemann | Schneeball |

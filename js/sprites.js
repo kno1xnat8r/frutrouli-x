@@ -736,6 +736,32 @@
     '.KK...KK.'
   ];
 
+  // Grill (Sommer, hoch): Kugelgrill auf Beinen, Würstchen auf dem Rost; der Rauch wird im Spiel darüber gezeichnet
+  var GRILL = [
+    '......KKKK......',
+    '.....KGGGGK.....',
+    '...KKKKKKKKKK...',
+    '..KDDDDDDDDDDK..',
+    '.KDDLDDDDDDDDDK.',
+    'KDDLDDDDDDDDDDDK',
+    'KKKKKKKKKKKKKKKK',
+    'KcBcBcBcBcBcBcBK',
+    'KRRRRRRRRRRRRRRK',
+    '.KDDDDDDDDDDDDK.',
+    '..KDDDDDDDDDDK..',
+    '...KKKKKKKKKK...',
+    '.....KK..KK.....',
+    '....KGK..KGK....',
+    '....KGK..KGK....',
+    '...KGK....KGK...',
+    '...KGK....KGK...',
+    '..KGKKKKKKKKGK..',
+    '..KGK......KGK..',
+    '.KGK........KGK.',
+    'KKKK........KKKK',
+    'KK............KK'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -754,7 +780,7 @@
       fruehling: { low: [FLOWERPOT], high: [SOILSACKS], fly: [STORK1, STORK2] },
       herbst: { low: [PUDDLE], high: [LEAFPILE], fly: [CROW1, CROW2] },
       ostern: { low: [EGG], high: [BASKET], fly: [BFLY1, BFLY2] },
-      sommer: { low: [BALL], high: [UMBRELLA] },
+      sommer: { low: [BALL], high: [GRILL] },
       halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
       weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] }
