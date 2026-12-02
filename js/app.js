@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.18';
+  var VERSION = '2.19';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -817,9 +817,9 @@
   // „Blass“: Farben und Kontrast des Hintergrunds einmalig verringern und leicht in die Himmelsfarbe
   // mischen (Dunst), damit Ulli und die Hindernisse sich abheben. Die Grafiken bleiben dabei deckend –
   // echte Durchsichtigkeit ließ Rasen und Himmel durch Büsche, Zwerge und Autos scheinen.
-  // Zurzeit Originalfarben (keine Dämpfung). Falls Ulli und die Bienen zu schlecht zu sehen sind:
-  // Einstellung „schwächer“ = BG_HAZE 0.12, BG_SAT 0.8, BG_CONTRAST 0.92 (frühere Stärke: 0.28 / 0.6 / 0.85)
-  var BG_HAZE = 0, BG_SAT = 1, BG_CONTRAST = 1;
+  // Einstellung „schwächer“: Häuser tagsüber etwas weniger Farbe, damit Ulli und Hindernisse sich abheben
+  // (Originalfarben wären 0 / 1 / 1; nachts dämpft schon die Dunkelheit, dort wird nichts verändert)
+  var BG_HAZE = 0.12, BG_SAT = 0.75, BG_CONTRAST = 0.9;
   function hexRgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
   function hazeFor(w) { var L = WORLD_LOOK[w]; return L.night >= 0.4 ? null : hexRgb(L.sky[2]); } // nachts dämpft schon die Dunkelheit
   function pale(src, haze) {

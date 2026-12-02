@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '2.18';
+var VERSION = '2.19';
 var CACHE = 'ulli-' + VERSION;
 var ASSETS = [
   './',

@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.18 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.19 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -8,6 +8,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.18 · kein Zeitdruck, Übergabe zurück
 |---|---|---|
 | Häuser je Jahreszeit | Frühling (auch Ostern), Herbst, Halloween (Nacht) von ChatGPT eingebaut | 2.16 |
 | Weihnachten/Halloween-Ausstattung | Weihnachtsmarkt A und B, großer Baum, Schlitten mit Rentier, Weihnachtsmänner; Geist, Friedhof A und B, Vampire | 2.16 |
+| Häuser tagsüber gedämpft | Einstellung „schwächer“, damit Ulli besser sichtbar ist | 2.19 |
 | Halloween-Nebel | Drei Nebelschwaden in Pixel-Optik vor den Häusern, hinter Ulli; ziehen, heben und senken sich, Dichte pulsiert | 2.18 |
 | Hintergründe | Ferne Landschaft mit Turm und Stadt für alle Jahreszeiten (Ostern nutzt Frühling) | 2.17 |
 | Fehler und Feinschliff | Eis-Bug auf „Spaziergang“, Autos nachts gleichmäßig abgedunkelt, Hintergrund in Originalfarben | 2.8 |
@@ -32,7 +33,7 @@ Verworfen: Querformat auf dem Handy.
 
 ## Offene Prüfungen durch dich
 
-- Originalfarben tagsüber: gut genug, oder Ulli und Bienen schlecht zu sehen? Dann Einstellung „schwächer“.
+- keine
 
 ## Hindernisse (alle fertig)
 
