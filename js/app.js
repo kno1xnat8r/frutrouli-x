@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.37';
+  var VERSION = '2.38';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -980,13 +980,29 @@
   }
 
   // ---------- Ton (8-bit, erzeugt mit Web Audio) ----------
-  var audio = null;
+  // iPhone/iPad: Ton gibt es erst, wenn er innerhalb einer „echten“ Nutzeraktion freigeschaltet wurde.
+  // Safari zählt dafür touchend/click, nicht das Aufsetzen des Fingers (pointerdown) – deshalb wird bei
+  // beidem freigeschaltet und zusätzlich ein stummer Ton abgespielt. Mit audioSession „playback“ spielt der
+  // Ton auch, wenn der Stummschalter am iPhone aktiv ist (Lautstärke über die Tasten regelbar, Ton-Knopf im Spiel).
+  var audio = null, audioUnlocked = false;
   function ensureAudio() {
-    if (audio) { if (audio.state === 'suspended') audio.resume(); return; }
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    audio = new AC();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ältere iOS-Versionen */ }
+    if (!audio) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audio = new AC();
+    }
+    if (audio.state !== 'running') { try { audio.resume(); } catch (e) { /* egal */ } }
+    if (!audioUnlocked) {
+      try {
+        var b = audio.createBuffer(1, 1, 22050), src = audio.createBufferSource();
+        src.buffer = b; src.connect(audio.destination); src.start(0);
+        audioUnlocked = audio.state === 'running';
+      } catch (e) { /* egal */ }
+    }
   }
+  ['touchend', 'click', 'pointerup', 'keydown'].forEach(function (ev) { document.addEventListener(ev, ensureAudio, true); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && audio && audio.state !== 'running') audio.resume().catch(function () {}); });
   function tone(type, f0, f1, dur, vol, delay) {
     if (!audio || muted) return;
     var t = audio.currentTime + (delay || 0);
