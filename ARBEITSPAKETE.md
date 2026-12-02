@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.16 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.17 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -8,7 +8,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.16 · kein Zeitdruck, Übergabe zurück
 |---|---|---|
 | Häuser je Jahreszeit | Frühling (auch Ostern), Herbst, Halloween (Nacht) von ChatGPT eingebaut | 2.16 |
 | Weihnachten/Halloween-Ausstattung | Weihnachtsmarkt A und B, großer Baum, Schlitten mit Rentier, Weihnachtsmänner; Geist, Friedhof A und B, Vampire | 2.16 |
-| Hintergrund Sommer | Ferne Landschaft mit Turm und Stadt, vorerst auch für Frühling, Ostern, Herbst | 2.16 |
+| Hintergründe | Ferne Landschaft mit Turm und Stadt für alle Jahreszeiten (Ostern nutzt Frühling) | 2.17 |
 | Fehler und Feinschliff | Eis-Bug auf „Spaziergang“, Autos nachts gleichmäßig abgedunkelt, Hintergrund in Originalfarben | 2.8 |
 | Musik | Jingle Bells (Weihnachten), Vivaldi „Frühling“ (Ostern), nur während der Runde, über Ton-Knopf abschaltbar | 2.8 |
 | Hindernisse Frühling | Blumenkübel, gestapelte Säcke Pflanzenerde, Storch (ab 2.10 mit langem Hals) | 2.9 |
@@ -25,9 +25,8 @@ Stand: 02.12.2026 · aktuelle Version: 2.16 · kein Zeitdruck, Übergabe zurück
 |---|---|---|---|---|
 | 1 | **Halloween-Nebel** | Nebel über Häusern und Rasen, aber hinter Ulli und den Hindernissen | klein | ich |
 | 2 | **Name und Icon** | Name der App und Icon festlegen | klein | du entscheidest, ich setze um |
-| 3 | **Hintergründe der übrigen Jahreszeiten** | Frühling, Herbst, Halloween, Winter, Weihnachten aus dem Sommerbild (Prompts liegen vor), Ordner `hintergrund` | mittel | du (Bilder), ich (Einbau) |
-| 4 | **iPad-Variante** | Spiel auf dem iPad mit Rändern links und rechts, Spielfeld bleibt gleich | mittel | ich |
-| 5 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
+| 3 | **iPad-Variante** | Spiel auf dem iPad mit Rändern links und rechts, Spielfeld bleibt gleich | mittel | ich |
+| 4 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
 
 Verworfen: Querformat auf dem Handy.
 

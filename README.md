@@ -73,7 +73,7 @@ je einmal im Sommer und einmal verschneit (Originale in `haeuser/` und `haeuser-
 Beide Versionen werden mit demselben Ausschnitt verarbeitet und sind deshalb gleich groß.
 Häuserversionen: Sommer, Frühling (auch Ostern), Herbst, Halloween (Nacht), Winter, Weihnachten (Nacht);
 alle mit `tools/haeuser.py` auf dieselbe Größe gebracht. Hinter den Häusern läuft eine ferne Landschaft
-(`hintergrund/` → `img/hintergrund/`, aufbereitet mit `tools/hintergrund.py`), vorerst nur in der Sommerversion.
+(`hintergrund/` → `img/hintergrund/`, aufbereitet mit `tools/hintergrund.py`), je Jahreszeit eine Version (Ostern nutzt Frühling).
 An Weihnachten: zwei Weihnachtsmärkte, großer Baum am Straßenschild, Schlitten mit Rentier, Weihnachtsmänner.
 An Halloween: zwei Friedhöfe (mit Gruft bzw. Kirche), Vampire.
 Für Weihnachten gibt es eine eigene Nachtversion je Haus von ChatGPT (`haeuser-weihnachten/` →
@@ -124,7 +124,7 @@ Zusätzlich im Browser:
 | `sw.js` | Service Worker (Cache-First, Versionsnummer im Cache-Namen) |
 | `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
 | `img/haeuser/sommer/`, `img/haeuser/winter/` | Häuser im Spiel (freigestellt, Spielgröße) |
-| `haeuser/`, `haeuser-winter/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
+| `haeuser/`, `haeuser-fruehling/`, `haeuser-herbst/`, `haeuser-halloween/`, `haeuser-winter/`, `haeuser-weihnachten/`, `hintergrund/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
 | `tools/haeuser.py` | Aufbereitung der Häuser |
 | `icons/` | App-Icons |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |

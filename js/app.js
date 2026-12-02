@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.16';
+  var VERSION = '2.17';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -743,8 +743,8 @@
   }
   var GROUND_TUCK = 6;
   // ---------- Ferne Landschaft hinter den Häusern (Hintergrund von ChatGPT) ----------
-  // Datei je Welt; null = (noch) kein Hintergrund. Läuft mit 30 % der Geschwindigkeit, steht auf der Hauskante.
-  var FAR_FOR = { fruehling: 'sommer', ostern: 'sommer', sommer: 'sommer', herbst: 'sommer', halloween: null, winter: null, weihnachten: null };
+  // Datei je Welt (Ostern nutzt Frühling); null = kein Hintergrund. Läuft mit 30 % der Geschwindigkeit, steht auf der Hauskante.
+  var FAR_FOR = { fruehling: 'fruehling', ostern: 'fruehling', sommer: 'sommer', herbst: 'herbst', halloween: 'halloween', winter: 'winter', weihnachten: 'weihnachten' };
   var FAR_PARALLAX = 0.3, farImgs = {};
   function farImage(w) {
     var f = FAR_FOR[w];

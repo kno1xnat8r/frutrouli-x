@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '2.16';
+var VERSION = '2.17';
 var CACHE = 'ulli-' + VERSION;
 var ASSETS = [
   './',
@@ -23,7 +23,9 @@ var ASSETS = [
   return list.concat(['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'].map(function (set) {
     return './img/haeuser/' + set + '/' + n;
   }));
-}, [])).concat(['./img/hintergrund/sommer.png']);
+}, [])).concat(['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'].map(function (w) {
+  return './img/hintergrund/' + w + '.png';
+}));
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
