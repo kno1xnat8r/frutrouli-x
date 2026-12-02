@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.13 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.14 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -12,6 +12,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.13 · kein Zeitdruck, Übergabe zurück
 | Vivaldi nach Noten | Ostermusik nach den bereitgestellten Noten (Takte 2–6, Viertel = 100) | 2.10 |
 | Erkundungsmodus | Knopf „Erkunden“, ohne Ulli mit dem Finger durch die Straße wischen (mit Nachgleiten), nur aktuelle Welt, „Zurück“ | 2.12 |
 | Tage-Anzeige | „Nächste Welt in X Tagen“ auf dem Startbildschirm, ohne Weltnamen | 2.12 |
+| Garten zwischen Haus 5 und 6 | Garten mit halb verdeckter Hütte, Natursteinmauer und Hecke hinter der Einfahrt mit SUV und gelber Tonne; Bäume laufen hinter die Nachbarhäuser | 2.14 |
 | Halloween lesbarer | Fledermaus größer, kahle Bäume hell und dunkel umrandet statt fast unsichtbar | 2.13 |
 | Hindernisse alle Welten | Ostern, Sommer, Herbst (Krähe), Halloween; Storch mit breiterem schwarzem Flügelansatz | 2.11 |
 

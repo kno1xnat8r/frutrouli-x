@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.13';
+  var VERSION = '2.14';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -85,17 +85,18 @@
   // Lücken zwischen den Häusern (nach Haus 1, 2, …) und was darin steht:
   // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne,
   // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen,
-  // E = Einfahrt mit Garage, C = Einfahrt mit Auto (und gelber Tonne davor), Z = Gartenzwerg,
+  // E = Einfahrt mit Garage, C = Einfahrt mit Auto (und gelber Tonne davor), Q = Garten mit Hütte hinter einer
+  // Einfahrt mit SUV und gelber Tonne, Z = Gartenzwerg,
   // K = Katze auf den Mülltonnen, F = Fahrrad, P = Bushaltestelle,
   // W = drei Garagen nebeneinander mit Fahrspuren im Rasen und rotem Lieferwagen davor,
   // X = Treppe, die zwischen Bäumen einen Hang hinaufführt
   var GAPS = [
-    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [96, 'XY'], [66, 'bC'], [78, 'BKL'],
+    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [96, 'XY'], [76, 'Q'], [78, 'BKL'],
     [60, 'bFh'], [92, 'bPL'], [50, 'hZ'], [66, 'LbB'],
     [170, 'bhSZB']  // nach Haus 11: größte Lücke, Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
   ];
   // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)
-  var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74, X: 64 };
+  var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74, X: 64, Q: 76 };
   // Besonderheiten einzelner Häuser: Zaun im Vorgarten mit Tor und Weg zur Haustür (Tor bei Anteil der Hausbreite)
   // waver: Anteil der Hausbreite, an dem die winkende Frau im Vorgarten steht
   var HOUSE_EXTRA = { 3: { waver: 0.3 }, 6: { fence: true, gate: 0.5 } };
@@ -395,6 +396,7 @@
     if (st.snow) for (var sx = 0; sx < W; sx++) {
       x.fillStyle = st.snow; x.fillRect(sx, Math.ceil(ridgeAt(sx)) + 1, 1, 2);
     }
+    x.clearRect(0, H - 16, CX - 48, 16); x.clearRect(CX + 48, H - 16, W - CX - 48, 16); // unten nur in der Lücke
     // Treppe: unten breit, oben schmal, mit zwei Absätzen
     for (var y = H - 1; y >= 8; y--) {
       var t = (H - 1 - y) / (H - 9), half = Math.round(12 - 8 * t), landing = (t > 0.3 && t < 0.4) || (t > 0.64 && t < 0.72);
@@ -409,6 +411,60 @@
     x.fillStyle = '#5a5c64'; x.fillRect(CX - 24, 36, 1, H - 36);
     x.fillStyle = '#141018'; x.fillRect(CX - 28, 30, 9, 8); x.fillStyle = '#f2f0ea'; x.fillRect(CX - 27, 31, 7, 6);
     x.fillStyle = '#8a8a92'; x.fillRect(CX - 26, 32, 5, 1); x.fillRect(CX - 26, 34, 4, 1);
+    return c;
+  }
+
+  function makeGarden(st) {
+    var W = 120, H = 58, CX = 60, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    var leaf = st.kind === 'bare' ? ['#6a6a62', '#58584e', '#46463e'] : st.c;
+    if (st.kind === 'leaf' && st.c[0] === '#ffd6e8') leaf = ['#8fd45a', '#5aa83c', '#2f6e2c'];
+    function crown(cx, cy, r, cols) {
+      for (var yy = cy - r; yy <= cy + r; yy++) for (var xx = cx - r; xx <= cx + r; xx++) {
+        if (xx < 0 || xx >= W || yy < 0 || yy >= H) continue;
+        var d = Math.hypot(xx - cx, yy - cy); if (d > r) continue;
+        var l = (xx - cx) + (yy - cy);
+        x.fillStyle = d > r - 1 ? '#141018' : l < -r * 0.4 ? cols[0] : l > r * 0.4 ? cols[2] : cols[1];
+        if (hash(xx * 31 + yy * 17) > 0.94) x.fillStyle = cols[0];
+        x.fillRect(xx, yy, 1, 1);
+      }
+    }
+    function darker(cols, f) { return cols.map(function (h) { var r = hexRgb(h); return 'rgb(' + r.map(function (v) { return Math.round(v * f); }).join(',') + ')'; }); }
+    var back = darker(leaf, 0.72), mid = darker(leaf, 0.86);
+    if (st.kind === 'bare') {
+      // Winter, Halloween: kahle Bäume statt Kronen, dahinter dunkles Gehölz
+      for (var gx = 0; gx < W; gx++) { var gh = 30 + Math.round(4 * Math.sin(gx * 0.3) + 3 * hash(gx)); x.fillStyle = back[2]; x.fillRect(gx, gh, 1, H - gh); }
+      [[8, 0], [30, 4], [52, -2], [78, 3], [100, 0]].forEach(function (t) { x.drawImage(makeTree(st, true), t[0] - 15, t[1]); });
+    } else {
+      // hinten: unregelmäßige Baumkronen in dunklerem Grün (laufen hinter die Nachbarhäuser)
+      for (var i = 0; i < 16; i++) crown(Math.round(hash(i * 7.1) * W), 10 + Math.round(hash(i * 3.3) * 10), 7 + Math.round(hash(i * 5.7) * 6), back);
+      // davor: Büsche und kleinere Bäume in mittlerem Grün
+      for (var j = 0; j < 14; j++) crown(Math.round(hash(j * 9.3 + 1) * W), 28 + Math.round(hash(j * 2.9) * 8), 5 + Math.round(hash(j * 4.1) * 4), mid);
+    }
+    // Gartenhütte (Holz, Satteldach), steht leicht rechts der Mitte
+    var hx = CX + 2, hy = 22;
+    for (var r = 0; r < 6; r++) { x.fillStyle = '#141018'; x.fillRect(hx + 6 - r - 1, hy + r, 2 * r + 4, 1); x.fillStyle = '#7a4a2a'; x.fillRect(hx + 6 - r, hy + r, 2 * r + 2, 1); }
+    x.fillStyle = '#141018'; x.fillRect(hx - 1, hy + 6, 16, 16);
+    x.fillStyle = '#a06a3c'; x.fillRect(hx, hy + 6, 14, 15);
+    x.fillStyle = '#86542c'; for (var px2 = hx + 2; px2 < hx + 14; px2 += 3) x.fillRect(px2, hy + 6, 1, 15);
+    x.fillStyle = '#5a3418'; x.fillRect(hx + 4, hy + 11, 6, 10);           // Tür
+    if (st.snow) { x.fillStyle = st.snow; for (var r2 = 0; r2 < 6; r2++) x.fillRect(hx + 6 - r2, hy + r2 - 1, 2 * r2 + 2, 1); }
+    // Bäume davor, verdecken die Hütte teilweise
+    if (st.kind === 'bare') { x.drawImage(makeTree(st, false), hx - 16, hy - 6); x.drawImage(makeTree(st, false), hx + 8, hy - 2); }
+    else { crown(hx - 5, hy + 6, 10, leaf); crown(hx + 19, hy + 13, 7, leaf); crown(hx + 3, hy + 19, 4, mid); }
+    // Natursteinmauer
+    for (var mx = 0; mx < W; mx++) {
+      x.fillStyle = '#141018'; x.fillRect(mx, 44, 1, 1);
+      x.fillStyle = (mx % 7 === 0) ? '#7a7468' : '#b0a898'; x.fillRect(mx, 45, 1, 4);
+      x.fillStyle = '#8a8478'; if (mx % 7 === 3) x.fillRect(mx, 47, 1, 1);
+      if (st.snow) { x.fillStyle = st.snow; x.fillRect(mx, 44, 1, 1); }
+    }
+    // Hecke vorn
+    var hedge = st.kind === 'bare' ? ['#5a6a56', '#46563f', '#34402e'] : ['#7cc04a', '#4f9a3a', '#2f6e2c'];
+    for (var hx2 = 3; hx2 < W; hx2 += 6) crown(hx2, 53, 5, hedge);
+    if (st.snow) { x.fillStyle = st.snow; for (var sx = 0; sx < W; sx += 1) if (hash(sx) > 0.3) x.fillRect(sx, 48, 1, 1); }
+    // Alles unterhalb der Baumkronen nur in der Lücke selbst (76 px), sonst schaut es unter den Nachbarhäusern
+    // durch und die Häuser wirken, als würden sie schweben
+    x.clearRect(0, 38, CX - 38, H - 38); x.clearRect(CX + 38, 38, W - CX - 38, H - 38);
     return c;
   }
 
@@ -597,7 +653,7 @@
         M: paleW(makeBins([LID.black], L.tree.snow)), T: paleW(makeBins([LID.black, LID.blue], L.tree.snow)),
         Y: paleW(makeBins([LID.yellow], L.tree.snow)), R: paleW(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)),
         E: paleW(makeGarage(L.tree.snow)), Z: paleW(makeGnome()), K: paleW(makeCatBins(L.tree.snow)), F: paleW(makeBike()),
-        P: paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(makeStairs(L.tree)),
+        P: paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(makeStairs(L.tree)), Q: paleW(makeGarden(L.tree)),
         G: makeYellowBin(L.tree.snow), fences: {} };
     }
     return propCache[w];
@@ -917,11 +973,12 @@
       for (var rep2 = 0; rep2 < 2; rep2++) {
         var psBack = propSprites(w);
         for (var nb = 0; nb < props.length; nb++) {
-          if (props[nb].kind !== 'X') continue;
-          var imgB = psBack.X, pxB = props[nb].cx - off + rep2 * streetW - Math.floor(imgB.width / 2);
+          if (props[nb].kind !== 'X' && props[nb].kind !== 'Q') continue;
+          var imgB = psBack[props[nb].kind], pxB = props[nb].cx - off + rep2 * streetW - Math.floor(imgB.width / 2);
           if (pxB > C.WORLD_W || pxB + imgB.width < 0) continue;
           bctx.drawImage(imgB, pxB, top - imgB.height);
-          plazasAt.push(pxB + Math.floor(imgB.width / 2));   // halbrunder Platz vor der Treppe
+          if (props[nb].kind === 'X') plazasAt.push(pxB + Math.floor(imgB.width / 2));   // halbrunder Platz vor der Treppe
+          else { var gcx = pxB + Math.floor(imgB.width / 2); drivesAt.push(gcx - 12); binsAt.push(gcx - 6); carsAt.push([gcx - 13, 'C']); } // Einfahrt mit SUV und gelber Tonne vor dem Garten
         }
         for (var h = 0; h < houses.length; h++) {
           var hs = houses[h], hx = hs.x - off + rep2 * streetW;
@@ -951,7 +1008,7 @@
           var pr = props[n], img = ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
           if (px > C.WORLD_W || px + img.width < 0) continue;
           if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
-          if (pr.kind === 'X') continue; // schon hinter den Häusern gezeichnet
+          if (pr.kind === 'X' || pr.kind === 'Q') continue; // schon hinter den Häusern gezeichnet
           if (pr.kind !== 'C') bctx.drawImage(img, px, top - img.height);
           if (pr.kind === 'L') lampsLit.push(px);
           if ((pr.kind === 'B' || pr.kind === 'b') && ps[pr.kind + 'l']) glowAt.push([ps[pr.kind + 'l'], px, top - img.height]);
