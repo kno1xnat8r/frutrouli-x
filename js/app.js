@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.27';
+  var VERSION = '2.28';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -366,7 +366,7 @@
   }
 
   // Treppe den Berg hinauf (wie auf dem Foto): bewaldeter Hang, Treppe mit Absätzen, die nach hinten
-  // schmaler wird, Geländer rechts, niedrige Steinmauern unten, Laterne und Schild
+  // schmaler wird, Geländer links und rechts, niedrige Steinmauern unten, Laterne und Schild
   // Der Wald ist viel breiter als die Lücke: er läuft zu beiden Seiten abfallend weiter und verschwindet
   // hinter den Nachbarhäusern (wird deshalb vor den Häusern gezeichnet). Die Treppe liegt in der Mitte.
   function makeStairs(st) {
@@ -406,8 +406,12 @@
       x.fillStyle = '#141018'; x.fillRect(CX - half - 1, y, 2 * half + 2, 1);
       x.fillStyle = (!landing && (H - y) % 3 === 0) ? '#8e8980' : (st.snow ? '#e6eef6' : '#c4bfb4');
       x.fillRect(CX - half, y, 2 * half, 1);
-      // Geländer rechts
-      if (y % 1 === 0) { x.fillStyle = '#e0dcd2'; x.fillRect(CX + half + 2, y - 4, 1, 1); if (y % 6 === 0) x.fillRect(CX + half + 2, y - 4, 1, 4); }
+      // Geländer links und rechts: Handlauf mit Pfosten, dunkler Rand damit es vor Schnee und Wald sichtbar bleibt
+      [CX + half + 2, CX - half - 3].forEach(function (gx) {
+        x.fillStyle = '#141018'; x.fillRect(gx - 1, y - 5, 3, 1);
+        x.fillStyle = '#e0dcd2'; x.fillRect(gx, y - 4, 1, 1);
+        if (y % 6 === 0) { x.fillStyle = '#141018'; x.fillRect(gx + 1, y - 4, 1, 4); x.fillStyle = '#e0dcd2'; x.fillRect(gx, y - 4, 1, 4); }
+      });
     }
     // Laterne und Schild
     x.fillStyle = '#3e4048'; x.fillRect(CX - 16, 14, 2, H - 14); x.fillStyle = '#141018'; x.fillRect(CX - 18, 11, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(CX - 17, 12, 4, 2);
