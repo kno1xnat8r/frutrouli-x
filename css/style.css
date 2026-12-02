@@ -37,20 +37,20 @@ html, body {
 .menu {
   position: fixed; left: var(--side, 0px); right: var(--side, 0px);
   bottom: calc(env(safe-area-inset-bottom, 0px) + 40px);
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
   pointer-events: none;
 }
 .btn-menu {
   pointer-events: auto;
-  min-width: 240px;
-  font: bold 18px/1 ui-monospace, Menlo, Consolas, monospace;
-  padding: 14px 16px; border: 3px solid #141018; border-radius: 0;
+  min-width: 220px;
+  font: bold 16px/1 ui-monospace, Menlo, Consolas, monospace;
+  padding: 12px 15px; border: 3px solid #141018; border-radius: 0;
   background: #ffd23c; color: #141018; box-shadow: 3px 3px 0 #141018;
   touch-action: none; white-space: nowrap; cursor: pointer;
 }
 .btn-menu:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141018; }
 .btn-menu[hidden] { display: none; }
-.btn-dev { background: #ffffff; font-size: 16px; padding: 12px 14px; }
+.btn-dev { background: #ffffff; font-size: 14px; padding: 10px 12px; }
 
 /* Breite Bildschirme (iPad, Querformat): Ränder links und rechts neben dem Spielfeld */
 html { --side: 0px; }
