@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.17 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.18 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -8,6 +8,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.17 · kein Zeitdruck, Übergabe zurück
 |---|---|---|
 | Häuser je Jahreszeit | Frühling (auch Ostern), Herbst, Halloween (Nacht) von ChatGPT eingebaut | 2.16 |
 | Weihnachten/Halloween-Ausstattung | Weihnachtsmarkt A und B, großer Baum, Schlitten mit Rentier, Weihnachtsmänner; Geist, Friedhof A und B, Vampire | 2.16 |
+| Halloween-Nebel | Drei Nebelschwaden in Pixel-Optik vor den Häusern, hinter Ulli; ziehen, heben und senken sich, Dichte pulsiert | 2.18 |
 | Hintergründe | Ferne Landschaft mit Turm und Stadt für alle Jahreszeiten (Ostern nutzt Frühling) | 2.17 |
 | Fehler und Feinschliff | Eis-Bug auf „Spaziergang“, Autos nachts gleichmäßig abgedunkelt, Hintergrund in Originalfarben | 2.8 |
 | Musik | Jingle Bells (Weihnachten), Vivaldi „Frühling“ (Ostern), nur während der Runde, über Ton-Knopf abschaltbar | 2.8 |
@@ -23,10 +24,9 @@ Stand: 02.12.2026 · aktuelle Version: 2.17 · kein Zeitdruck, Übergabe zurück
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | **Halloween-Nebel** | Nebel über Häusern und Rasen, aber hinter Ulli und den Hindernissen | klein | ich |
-| 2 | **Name und Icon** | Name der App und Icon festlegen | klein | du entscheidest, ich setze um |
-| 3 | **iPad-Variante** | Spiel auf dem iPad mit Rändern links und rechts, Spielfeld bleibt gleich | mittel | ich |
-| 4 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
+| 1 | **Name und Icon** | Name der App und Icon festlegen | klein | du entscheidest, ich setze um |
+| 2 | **iPad-Variante** | Spiel auf dem iPad mit Rändern links und rechts, Spielfeld bleibt gleich | mittel | ich |
+| 3 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
 
 Verworfen: Querformat auf dem Handy.
 

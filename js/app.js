@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.17';
+  var VERSION = '2.18';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -742,7 +742,35 @@
     return c;
   }
   var GROUND_TUCK = 6;
-  // ---------- Ferne Landschaft hinter den Häusern (Hintergrund von ChatGPT) ----------
+  // ---------- Halloween-Nebel: Schwaden in Pixel-Optik, ziehen langsam, liegen vor den Häusern, hinter Ulli ----------
+  var FOG_STRENGTH = 1; // mittel (1.6 = dicht)
+  var fogTiles = null;
+  function makeFogTile(seed, h, dens) {
+    var W = 432, c = document.createElement('canvas'); c.width = W; c.height = h; var x = c.getContext('2d');
+    for (var yy = 0; yy < h; yy += 2) for (var xx = 0; xx < W; xx += 2) {
+      var a = 2 * Math.PI * xx / W;
+      var n = 0.5 + 0.28 * Math.sin(3 * a + seed) + 0.17 * Math.sin(7 * a + seed * 2.3) + 0.1 * Math.sin(13 * a + seed * 4.1);
+      var v = 1 - Math.abs(yy - h * 0.55) / (h * 0.55);           // in der Mitte am dichtesten
+      var d = Math.max(0, n * v - 0.25) * dens + (hash(xx * 0.37 + yy * 1.7 + seed) - 0.5) * 0.06;
+      if (d <= 0.02) continue;
+      x.fillStyle = 'rgba(200, 190, 225, ' + Math.min(0.75, d).toFixed(3) + ')';
+      x.fillRect(xx, yy, 2, 2);
+    }
+    return c;
+  }
+  function drawFog() {
+    if (!fogTiles) fogTiles = [makeFogTile(1.3, 40, 0.8 * FOG_STRENGTH), makeFogTile(4.7, 32, 0.9 * FOG_STRENGTH), makeFogTile(2.2, 26, 0.8 * FOG_STRENGTH)];
+    var t = performance.now() / 1000, base = GROUND - 28 - 28;       // Unterkante der Häuser
+    var layers = [[fogTiles[0], base - 46, 0.45, 6], [fogTiles[1], base - 24, 0.6, -4], [fogTiles[2], base - 4, 0.8, 9]];
+    for (var i = 0; i < layers.length; i++) {
+      var L2 = layers[i], img = L2[0];
+      var o = ((Math.floor(scrollX * L2[2] + t * L2[3])) % img.width + img.width) % img.width;
+      var bob = Math.round(Math.sin(t * 0.6 + i * 2) * 2);
+      bctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 0.8 + i);
+      for (var xx = -o; xx < C.WORLD_W; xx += img.width) bctx.drawImage(img, xx, L2[1] + bob);
+    }
+    bctx.globalAlpha = 1;
+  }  // ---------- Ferne Landschaft hinter den Häusern (Hintergrund von ChatGPT) ----------
   // Datei je Welt (Ostern nutzt Frühling); null = kein Hintergrund. Läuft mit 30 % der Geschwindigkeit, steht auf der Hauskante.
   var FAR_FOR = { fruehling: 'fruehling', ostern: 'fruehling', sommer: 'sommer', herbst: 'herbst', halloween: 'halloween', winter: 'winter', weihnachten: 'weihnachten' };
   var FAR_PARALLAX = 0.3, farImgs = {};
@@ -1451,6 +1479,7 @@
   function render() {
     var w = currentWorld();
     drawBackground(w);
+    if (w === 'halloween') drawFog();
     if (!exploring) {
       drawObstacles();
       drawDumbbell();

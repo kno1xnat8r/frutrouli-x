@@ -75,7 +75,7 @@ Häuserversionen: Sommer, Frühling (auch Ostern), Herbst, Halloween (Nacht), Wi
 alle mit `tools/haeuser.py` auf dieselbe Größe gebracht. Hinter den Häusern läuft eine ferne Landschaft
 (`hintergrund/` → `img/hintergrund/`, aufbereitet mit `tools/hintergrund.py`), je Jahreszeit eine Version (Ostern nutzt Frühling).
 An Weihnachten: zwei Weihnachtsmärkte, großer Baum am Straßenschild, Schlitten mit Rentier, Weihnachtsmänner.
-An Halloween: zwei Friedhöfe (mit Gruft bzw. Kirche), Vampire.
+An Halloween: zwei Friedhöfe (mit Gruft bzw. Kirche), Vampire und ziehender Nebel vor den Häusern.
 Für Weihnachten gibt es eine eigene Nachtversion je Haus von ChatGPT (`haeuser-weihnachten/` →
 `img/haeuser/weihnachten/`, mit `tools/haeuser.py` als viertem Ordner). Fehlt sie für ein Haus, nimmt das
 Spiel die Winterversion, dunkelt sie ab und lässt etwa drei Viertel der Fenster leuchten (an Halloween orange).
