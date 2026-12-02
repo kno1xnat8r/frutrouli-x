@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.19';
+  var VERSION = '2.20';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -825,6 +825,7 @@
   function pale(src, haze) {
     var c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
     var x = c.getContext('2d'); x.drawImage(src, 0, 0);
+    if (!haze) return c; // Nachtwelten: unverändert, dort dämpft schon die Dunkelheit
     try {
       var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
       for (var i = 0; i < p.length; i += 4) {
