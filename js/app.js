@@ -1002,7 +1002,7 @@
     }
   }
   ['touchend', 'click', 'pointerup', 'keydown'].forEach(function (ev) { document.addEventListener(ev, ensureAudio, true); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && audio && audio.state !== 'running') audio.resume().catch(function () {}); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && audio && audio.state !== 'running') { try { audio.resume(); } catch (e) { /* egal */ } } });
   function tone(type, f0, f1, dur, vol, delay) {
     if (!audio || muted) return;
     var t = audio.currentTime + (delay || 0);
