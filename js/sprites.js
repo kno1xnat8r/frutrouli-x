@@ -436,6 +436,74 @@
   }
   var WAVER_XMAS = [waverXmas(WAVER[0], 0), waverXmas(WAVER[1], 1)];
 
+  // ---------- Hindernisse Frühling: Blumenkübel, gestapelte Säcke Pflanzenerde, Storch ----------
+  var FLOWERPOT = [
+    '...R....Y.....',
+    '..RYR..YRY.R..',
+    '...R.q..Y.RYR.',
+    '..q.qq.qq..R..',
+    '.qqqqqqqqqqqq.',
+    'KKKKKKKKKKKKKK',
+    'KBOBBBBBBBBBBK',
+    '.KBOBBBBBBBBK.',
+    '.KBOBBBBBBBBK.',
+    '..KBOBBBBBBK..',
+    '..KBBBBBBBBK..',
+    '...KKKKKKKK...'
+  ];
+  var SOILSACKS = [
+    '....KKKKKKKKKKKKKK....',
+    '..KKqqqqqqqqqqqqqqKK..',
+    '.KqqqWWWWWqqqqqqqqqqK.',
+    '.KqqqWNNNWqqqqqqqqqqK.',
+    '.KqqqWNNNWqqqNNNNNqqK.',
+    '.KqqqWWWWWqqqqqqqqqqK.',
+    '..KKqqqqqqqqqqqqqqKK..',
+    '.....KKKKKKKKKKKKKK...',
+    '...KKqqqqqqqqqqqqqqKK.',
+    '..KqqqWWWWWqqqqqqqqqqK',
+    '..KqqqWNNNWqqqqqqqqqqK',
+    '..KqqqWNNNWqqqNNNNNqqK',
+    '..KqqqWWWWWqqqqqqqqqqK',
+    '...KKqqqqqqqqqqqqqqKK.',
+    '...KKKKKKKKKKKKKK.....',
+    '.KKqqqqqqqqqqqqqqKK...',
+    'KqqqWWWWWqqqqqqqqqqK..',
+    'KqqqWNNNWqqqqqqqqqqK..',
+    'KqqqWNNNWqqqNNNNNqqK..',
+    'KqqqWWWWWqqqqqqqqqqK..',
+    '.KKqqqqqqqqqqqqqqKK...',
+    '...KKKKKKKKKKKKKK.....'
+  ];
+  var STORK1 = [
+    '...........KKK..........',
+    '..........KDDDK.........',
+    '.........KDDWWK.........',
+    '........KDWWWWK.........',
+    '.......KWWWWWWK.........',
+    'cc.KKKKWWWWWWWWKKKK.....',
+    '.ccKWKWWWWWWWWWWWWWKcccc',
+    '...KKKKKWWWWWWWWWWK.....',
+    '........KKKKKKKKKK......',
+    '........................',
+    '........................',
+    '........................'
+  ];
+  var STORK2 = [
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    'cc.KKKKKKKKKKKKKKKK.....',
+    '.ccKWKWWWWWWWWWWWWWKcccc',
+    '...KKKKKWWWWWWWWWWK.....',
+    '.......KWWWWWWK.........',
+    '........KDWWWWK.........',
+    '.........KDDWWK.........',
+    '..........KDDDK.........'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -450,6 +518,7 @@
       fly: [BEE1, BEE2]
     },
     WORLD_OBSTACLES: {
+      fruehling: { low: [FLOWERPOT], high: [SOILSACKS], fly: [STORK1, STORK2] },
       herbst: { low: [PUDDLE], high: [LEAFPILE] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
       weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] }

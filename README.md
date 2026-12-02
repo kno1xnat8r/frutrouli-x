@@ -53,6 +53,7 @@ Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
 Grundsatz (alle Welten): Maulwurfshügel (niedrig), Baumstumpf (hoch), Biene (fliegt).
 Einzelne Welten ersetzen einzelne Hindernisse (`WORLD_OBSTACLES` in `js/sprites.js`):
 
+- Frühling: Blumenkübel (niedrig), gestapelte Säcke Pflanzenerde (hoch), Storch (fliegt).
 - Herbst: Pfütze statt Maulwurfshügel, Laubhaufen statt Baumstumpf. Läuft Ulli in die Pfütze, spritzt es und er fällt.
 - Winter: Eisplatte statt Maulwurfshügel (Ulli rutscht und fällt), Schneemann (hoch), Schneeball (fliegt).
 - Weihnachten: Ulli trägt eine Weihnachtsmütze. Geschenk (niedrig), Tannenbaum (hoch), rote Christbaumkugel (fliegt; rot, damit sie sich von den gelben Fenstern abhebt).
