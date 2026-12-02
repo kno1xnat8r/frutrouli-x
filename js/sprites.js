@@ -766,34 +766,34 @@
     'KK............KK'
   ];
 
-  // Osterhase (Ostern, hoch): nach der Vorlage des Nutzers, sitzend, lange Ohren mit rosa Innenseite
+  // Osterhase (Ostern, hoch): nach der Vorlage des Nutzers, sitzend, lange Ohren mit rosa Innenseite, gespiegelt (schaut Ulli entgegen), ohne Mund-Strich
   var BUNNY = [
-    '.......KKK..KKK......',
-    '......KLWWK.KWWK.....',
-    '......KWeeWKLWWWK....',
-    '......KWeeWWKLWWK....',
-    '......KWEeeWKLWWK....',
-    '.......KWEeWWKLWK....',
-    '.......KWEeeWKLLK....',
-    '.......KLWEeWKLKK....',
-    '........KLWEWKKKKK...',
-    '.........KLLWWWWWKK..',
-    '..........KLWKWWWKWK.',
-    '.........KLWWKWWWKWK.',
-    '.........KWWWWWWWWWWK',
-    '.........KWLWWWKKWeeK',
-    '......KKKKKLLWWWWWWK.',
-    '.....KLLWWWKLLLWWLK..',
-    '....KLLWWWWWWWLLKK...',
-    '...KLLWWWLWWWWWWK....',
-    '..KKLWWWWWLWWWWWK....',
-    '.KWKWWWWWWLWWWWLK....',
-    '.KWKWWWWWWKLWWWLK....',
-    'KWWLLLWWWLKLWWKLK....',
-    'KWLKLWWWLKKLWWKLWK...',
-    '.KLKLWWLWWWKLWWKLK...',
-    '..KKKLLLLLWKKLWKK....',
-    '.....KKKKKK..KK......'
+    '......KKK..KKK.......',
+    '.....KWWK.KWWLK......',
+    '....KWWWLKWeeWK......',
+    '....KWWLKWWeeWK......',
+    '....KWWLKWeeEWK......',
+    '....KWLKWWeEWK.......',
+    '....KLLKWeeEWK.......',
+    '....KKLKWeEWLK.......',
+    '...KKKKKWEWLK........',
+    '..KWWWWWWLLK.........',
+    '.KWKWWWKWLK..........',
+    '.KWKWWWKWWLK.........',
+    'KWWWWWWWWWWK.........',
+    'KeeWWWWWWLWK.........',
+    '.KWWWWWWLLKKKKK......',
+    '..KLWWLLLKWWWLLK.....',
+    '...KKLLWWWWWWWLLK....',
+    '....KWWWWWWLWWWLLK...',
+    '....KWWWWWLWWWWWLKK..',
+    '....KLWWWWLWWWWWWKWK.',
+    '....KLWWWLKWWWWWWKWK.',
+    '....KLKWWLKLWWWLLLWWK',
+    '...KWLKWWLKKLWWWLKLWK',
+    '...KLKWWLKWWWLWWLKLK.',
+    '....KKWLKKWLLLLLKKK..',
+    '......KK..KKKKKK.....'
   ];
 
   var api = {
