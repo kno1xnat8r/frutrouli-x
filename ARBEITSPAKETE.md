@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.12 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 02.12.2026 · aktuelle Version: 2.13 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -12,6 +12,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.12 · kein Zeitdruck, Übergabe zurück
 | Vivaldi nach Noten | Ostermusik nach den bereitgestellten Noten (Takte 2–6, Viertel = 100) | 2.10 |
 | Erkundungsmodus | Knopf „Erkunden“, ohne Ulli mit dem Finger durch die Straße wischen (mit Nachgleiten), nur aktuelle Welt, „Zurück“ | 2.12 |
 | Tage-Anzeige | „Nächste Welt in X Tagen“ auf dem Startbildschirm, ohne Weltnamen | 2.12 |
+| Halloween lesbarer | Fledermaus größer, kahle Bäume hell und dunkel umrandet statt fast unsichtbar | 2.13 |
 | Hindernisse alle Welten | Ostern, Sommer, Herbst (Krähe), Halloween; Storch mit breiterem schwarzem Flügelansatz | 2.11 |
 
 ## Offen (in dieser Reihenfolge)
@@ -20,7 +21,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.12 · kein Zeitdruck, Übergabe zurück
 |---|---|---|---|---|
 | 1 | **Halloween-Nebel** | Nebel über Häusern und Rasen, aber hinter Ulli und den Hindernissen | klein | ich |
 | 2 | **Name und Icon** | Name der App und Icon festlegen | klein | du entscheidest, ich setze um |
-| 3 | **Häuser je Jahreszeit und Hintergrund** | Weitere Häuserversionen mit ChatGPT (z. B. Herbst, Halloween, Frühling/Ostern); ruhiger Hintergrund hinter den Häusern | groß | du (Bilder), ich (Einbau) |
+| 3 | **Häuser je Jahreszeit und Hintergrund** | Häuserversionen mit ChatGPT: Herbst, Halloween (Nacht), Frühling (auch für Ostern) – Prompts liegen vor; ruhiger Hintergrund hinter den Häusern | groß | du (Bilder), ich (Einbau) |
 | 4 | **iPad-Variante** | Spiel auf dem iPad mit Rändern links und rechts, Spielfeld bleibt gleich | mittel | ich |
 | 5 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
 

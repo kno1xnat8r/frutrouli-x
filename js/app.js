@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.12';
+  var VERSION = '2.13';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -76,7 +76,7 @@
     ostern:      { name: 'OSTERN',      sky: ['#f4f8ff', '#dcefff', '#c9e6ff'], far: '#c4e6ae', near: '#a6d890', grass: '#72c25c', dirt: '#9a6a3a', dirt2: '#84592e', fx: 'petals', fxCol: ['#fff2a0', '#ffd0f0'] , walk: '#c4bfb6', joint: '#a8a39a', road: '#62606a', mark: '#ece8e0', night: 0 , tree: { kind: 'leaf', c: ['#fff0f6', '#f8c8dc', '#6aa84f'] } , lawn: ['#90cc66', '#6ea84e'] },
     sommer:      { name: 'SOMMER',      sky: ['#a4daf8', '#7fc8f4', '#5fb8f0'], far: '#3a8fd0', near: '#ecd590', grass: '#f0d890', dirt: '#d8b868', dirt2: '#c8a656', fx: 'sun', fxCol: ['#fff4b0'] , walk: '#cfc9bd', joint: '#b3ada1', road: '#5e5c64', mark: '#f0ece2', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#7cb85a', '#5f9c44'] },
     herbst:      { name: 'HERBST',      sky: ['#f9e2c0', '#f6d4a4', '#f2c48a'], far: '#d08848', near: '#b06a34', grass: '#9a6a2a', dirt: '#6e4420', dirt2: '#5a3618', fx: 'leaves', fxCol: ['#d8642a', '#e8a030', '#b84020'] , walk: '#b5aea2', joint: '#978f83', road: '#57545c', mark: '#e0dacf', night: 0, litter: ['#d8642a', '#e8a030', '#b84020'] , tree: { kind: 'leaf', c: ['#f4b040', '#e0702a', '#a8401c'] } , lawn: ['#a8a858', '#86803e'] },
-    halloween:   { name: 'HALLOWEEN',   sky: ['#4a2e5a', '#3a2450', '#2a1a40'], far: '#2c1e44', near: '#1e1430', grass: '#4a3a5e', dirt: '#2a1e38', dirt2: '#22182e', fx: 'moon', fxCol: ['#fff0b8'] , walk: '#6a6478', joint: '#544e62', road: '#2e2a38', mark: '#8a8498', night: 0.5 , tree: { kind: 'bare', c: ['#2a2030'] }, lit: ['#ffb040', '#e07818'] , lawn: ['#3e4a3a', '#2e382c'] },
+    halloween:   { name: 'HALLOWEEN',   sky: ['#4a2e5a', '#3a2450', '#2a1a40'], far: '#2c1e44', near: '#1e1430', grass: '#4a3a5e', dirt: '#2a1e38', dirt2: '#22182e', fx: 'moon', fxCol: ['#fff0b8'] , walk: '#6a6478', joint: '#544e62', road: '#2e2a38', mark: '#8a8498', night: 0.5 , tree: { kind: 'bare', c: ['#9a8aac'], thick: true }, lit: ['#ffb040', '#e07818'] , lawn: ['#3e4a3a', '#2e382c'] },
     winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' }, set: 'winter' , lawn: ['#e6eef6', '#c8d4e2'] },
     weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] }
   };
@@ -218,14 +218,18 @@
     x.fillStyle = st.kind === 'bare' ? st.c[0] : '#7a4e2a'; x.fillRect(mid - 2, trunkTop, 4, H - trunkTop);
     if (st.kind !== 'bare') { x.fillStyle = '#5a3818'; x.fillRect(mid + 1, trunkTop, 1, H - trunkTop); }
     if (st.kind === 'bare') {
-      // kahle Äste, darauf ggf. Schnee
+      // kahle Äste, darauf ggf. Schnee; an Halloween (thick) breiter und dunkel umrandet
       var r = W / 30, branches = [[mid, trunkTop, mid, 3], [mid, trunkTop - 6 * r, 4 * r, 10 * r], [mid, trunkTop - 4 * r, W - 4 * r, 9 * r],
         [mid, trunkTop - 12 * r, 7 * r, 4 * r], [mid, trunkTop - 14 * r, W - 7 * r, 3 * r], [mid, trunkTop + 2, 3 * r, trunkTop - 8 * r], [mid, trunkTop, W - 3 * r, trunkTop - 6 * r]];
+      if (st.thick) branches.forEach(function (b) {
+        var n = Math.max(Math.abs(b[2] - b[0]), Math.abs(b[3] - b[1]));
+        for (var j = 0; j <= n; j++) { x.fillStyle = '#141018'; x.fillRect(Math.round(b[0] + (b[2] - b[0]) * j / n) - 1, Math.round(b[1] + (b[3] - b[1]) * j / n) - 1, 4, 3); }
+      });
       branches.forEach(function (b) {
         var steps = Math.max(Math.abs(b[2] - b[0]), Math.abs(b[3] - b[1]));
         for (var i = 0; i <= steps; i++) {
           var px = Math.round(b[0] + (b[2] - b[0]) * i / steps), py = Math.round(b[1] + (b[3] - b[1]) * i / steps);
-          x.fillStyle = st.c[0]; x.fillRect(px, py, i < steps * 0.4 ? 2 : 1, 1);
+          x.fillStyle = st.c[0]; x.fillRect(px, py, st.thick || i < steps * 0.4 ? 2 : 1, 1);
           if (st.snow && i % 2 === 0) { x.fillStyle = st.snow; x.fillRect(px, py - 1, 1, 1); }
         }
       });

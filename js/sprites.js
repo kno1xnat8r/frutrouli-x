@@ -657,24 +657,28 @@
   ];
   // Fledermaus: Flügelhaut hellgrau, sonst verschwindet sie vor dem dunklen Halloween-Rasen
   var BAT1 = [
-    'K.....KK.....K',
-    'KK...KKKK...KK',
-    'KGK..KRKRK.KGK',
-    'KGGKKKKKKKKGGK',
-    '.KGGKKKKKKGGK.',
-    '..KGGKKKKGGK..',
-    '...KK.KK.KK...',
-    '..............'
+    'KK..............KK',
+    'KGK.....KK.....KGK',
+    'KGGK...KKKK...KGGK',
+    'KGGGK.KKRKRK.KGGGK',
+    'KGGGGKKKKKKKKGGGGK',
+    '.KGGGGKKKKKKGGGGK.',
+    '..KGGGKKKKKKGGGK..',
+    '...KKGGKKKKGGKK...',
+    '.....KK.KK.KK.....',
+    '..................'
   ];
   var BAT2 = [
-    '..............',
-    '......KK......',
-    '.....KKKK.....',
-    '..KKKKRKRKKK..',
-    '.KGGGKKKKGGGK.',
-    'KGGK.KKKK.KGGK',
-    'KGK...KK...KGK',
-    'KK..........KK'
+    '..................',
+    '........KK........',
+    '.......KKKK.......',
+    '...KKKKKRKRKKKK...',
+    '..KGGGGKKKKGGGGK..',
+    '.KGGGGKKKKKKGGGGK.',
+    'KGGGK..KKKK..KGGGK',
+    'KGGK....KK....KGGK',
+    'KGK............KGK',
+    'KK..............KK'
   ];
 
   var api = {
