@@ -478,9 +478,9 @@
   var STORK1 = [
     '...............KKK..........',
     '..............KDDDK.........',
-    '.............KDDWWK.........',
-    '............KDWWWWK.........',
-    '...........KWWWWWWK.........',
+    '.............KDDDWK.........',
+    '............KDDWWWK.........',
+    '...........KDWWWWWK.........',
     '..KKKKKKKKKWWWWWWWWKKKK.....',
     'ccKWKWWWWWWWWWWWWWWWWWWKcccc',
     '..KKKKKKKKKKWWWWWWWWWWK.....',
@@ -498,10 +498,183 @@
     '..KKKKKKKKKKKKKKKKKKKKK.....',
     'ccKWKWWWWWWWWWWWWWWWWWWKcccc',
     '..KKKKKKKKKKWWWWWWWWWWK.....',
-    '...........KWWWWWWK.........',
-    '............KDWWWWK.........',
-    '.............KDDWWK.........',
+    '...........KDWWWWWK.........',
+    '............KDDWWWK.........',
+    '.............KDDDWK.........',
     '..............KDDDK.........'
+  ];
+
+  // ---------- Hindernisse Ostern, Sommer, Herbst (Krähe), Halloween ----------
+  var EGG = [
+    '...KKKK...',
+    '..KppppK..',
+    '.KpWppWpK.',
+    '.KRRRRRRK.',
+    'KYYYYYYYYK',
+    'KYqYYqYYqK',
+    'KYYYYYYYYK',
+    'KRRRRRRRRK',
+    'KppWpppWpK',
+    '.KppppppK.',
+    '..KKKKKK..'
+  ];
+  var BASKET = [
+    '......KKKKKK......',
+    '....KKAAAAAAKK....',
+    '...KAAKKKKKKAAK...',
+    '..KAK......KAK....',
+    '..KAK......KAK....',
+    '..KAK.KKKK.KAK....',
+    '..KAKKppppK.KAK...',
+    '...KKpppppKYYKK...',
+    '.KKKKKpppKYYYYKK..',
+    '.KqqqqKKKRRYYYKqK.',
+    'KqqqqqqqKRRRRKqqqK',
+    'KKKKKKKKKKKKKKKKKK',
+    'KANANANANANANANANK',
+    'KNANANANANANANANAK',
+    'KMMMMMMMMMMMMMMMMK',
+    'KANANANANANANANANK',
+    'KNANANANANANANANAK',
+    'KMMMMMMMMMMMMMMMMK',
+    'KANANANANANANANANK',
+    'KNANANANANANANANAK',
+    '.KMMMMMMMMMMMMMMK.',
+    '..KKKKKKKKKKKKKK..'
+  ];
+  var BFLY1 = [
+    '.KK.......KK.',
+    'KYYK.K.K.KYYK',
+    'KYRYKK.KKYRYK',
+    'KYYYYKKKYYYYK',
+    '.KYYYKKKYYYK.',
+    '..KYRKKKRYK..',
+    '...KKKKKKK...',
+    '.....K.K.....'
+  ];
+  var BFLY2 = [
+    '.............',
+    '.....K.K.....',
+    '......K......',
+    '...KKKKKKK...',
+    '..KYYYKYYYK..',
+    '..KYRYKYRYK..',
+    '...KKKKKKK...',
+    '.....K.K.....'
+  ];
+  var BALL = [
+    '...KKKKKK...',
+    '..KRRWWPPK..',
+    '.KRRRWWPPPK.',
+    'KRRRRWWPPPPK',
+    'KRRRRWWPPPPK',
+    'KYYYYWWWWWWK',
+    'KYYYYYWWWWWK',
+    'KYYYYYWWWWWK',
+    '.KYYYYWWWWK.',
+    '..KYYYWWWK..',
+    '...KKKKKK...'
+  ];
+  var UMBRELLA = [
+    '........KK........',
+    '......KKRRKK......',
+    '....KKRRWWRRKK....',
+    '..KKRRWWRRWWRRKK..',
+    '.KRRWWRRWWRRWWRRK.',
+    'KRRWWRRWWRRWWRRWWK',
+    'KKKKKKKKKKKKKKKKKK',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '........KK........',
+    '....KKKKKKKKKK....',
+    '...KAAAAAAAAAAK...',
+    '..KAAAAAAAAAAAAK..',
+    '..KAANAANAANAAAK..',
+    '..KKKKKKKKKKKKKK..'
+  ];
+  var CROW1 = [
+    '.......KKK....',
+    '......KDDK....',
+    '.....KDDK.....',
+    '.KKKKDDKKK....',
+    'cKWKKKKKKKKKKK',
+    '.KKKKKKKKKKKK.',
+    '...KKKKKKK....',
+    '..............'
+  ];
+  var CROW2 = [
+    '..............',
+    '..............',
+    '..............',
+    '.KKKKKKKKK....',
+    'cKWKKKKKKKKKKK',
+    '.KKKKKKKKKKKK.',
+    '....KDDK......',
+    '.....KDDK.....'
+  ];
+  var PUMPKIN = [
+    '......KK......',
+    '......Kq......',
+    '..KKKKKqKKKK..',
+    '.KccBcccBccBK.',
+    'KcYYcBcBcYYcK.',
+    'KcYYccBccYYcK.',
+    'KccBcccBcccBK.',
+    'KcYcYcYcYcYcK.',
+    'KccYYYYYYYccK.',
+    '.KccBcccBccK..',
+    '..KKKKKKKKK...'
+  ];
+  var GRAVE = [
+    '....KKKKKK....',
+    '..KKLLLLLLKK..',
+    '.KLLLLLLLLLGK.',
+    'KLLLLLLLLLLLGK',
+    'KLDDLLDLDDLLGK',
+    'KLDLDLDLDLDLGK',
+    'KLDDLLDLDDLLGK',
+    'KLDLDLDLDLLLGK',
+    'KLDLDLDLDLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KLLLLLLLLLLLGK',
+    'KGGGGGGGGGGGGK',
+    'KKKKKKKKKKKKKK'
+  ];
+  // Fledermaus: Flügelhaut hellgrau, sonst verschwindet sie vor dem dunklen Halloween-Rasen
+  var BAT1 = [
+    'K.....KK.....K',
+    'KK...KKKK...KK',
+    'KGK..KRKRK.KGK',
+    'KGGKKKKKKKKGGK',
+    '.KGGKKKKKKGGK.',
+    '..KGGKKKKGGK..',
+    '...KK.KK.KK...',
+    '..............'
+  ];
+  var BAT2 = [
+    '..............',
+    '......KK......',
+    '.....KKKK.....',
+    '..KKKKRKRKKK..',
+    '.KGGGKKKKGGGK.',
+    'KGGK.KKKK.KGGK',
+    'KGK...KK...KGK',
+    'KK..........KK'
   ];
 
   var api = {
@@ -519,7 +692,10 @@
     },
     WORLD_OBSTACLES: {
       fruehling: { low: [FLOWERPOT], high: [SOILSACKS], fly: [STORK1, STORK2] },
-      herbst: { low: [PUDDLE], high: [LEAFPILE] },
+      herbst: { low: [PUDDLE], high: [LEAFPILE], fly: [CROW1, CROW2] },
+      ostern: { low: [EGG], high: [BASKET], fly: [BFLY1, BFLY2] },
+      sommer: { low: [BALL], high: [UMBRELLA] },
+      halloween: { low: [PUMPKIN], high: [GRAVE], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
       weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] }
     }
