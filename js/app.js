@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.36';
+  var VERSION = '2.37';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1631,11 +1631,13 @@
   }
   function up(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } G.release(state); }
 
-  canvas.addEventListener('pointerdown', down);
-  canvas.addEventListener('pointerup', up);
-  canvas.addEventListener('pointermove', function (e) { if (exploring) { e.preventDefault(); exploreMove(e); } });
-  canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // Eingabe auf dem ganzen Bildschirm, nicht nur auf dem Spielfeld: auf dem iPad zählen auch die Ränder
+  // links und rechts. Die Knöpfe fangen ihre Berührungen selbst ab (stopPropagation) und lösen keinen Sprung aus.
+  document.addEventListener('pointerdown', down);
+  document.addEventListener('pointerup', up);
+  document.addEventListener('pointermove', function (e) { if (exploring) { e.preventDefault(); exploreMove(e); } });
+  document.addEventListener('pointercancel', up);
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   window.addEventListener('keydown', function (e) {
     if (e.repeat) return;
     if (exploring) return;

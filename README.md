@@ -40,7 +40,7 @@ Die Werte stehen in `js/game.js` unter `LEVELS`.
 ## iPad
 
 Auf breiten Bildschirmen (iPad im Hoch- und Querformat) ist das Spielfeld höchstens so breit wie bei einem
-Handy im Hochformat (Seitenverhältnis 0,6); links und rechts bleiben dunkle Ränder. Spielablauf, Sichtweite
+Handy im Hochformat (Seitenverhältnis 0,6); links und rechts bleiben dunkle Ränder. Getippt werden kann überall, auch auf den Rändern. Spielablauf, Sichtweite
 und Highscores sind dadurch auf allen Geräten gleich.
 
 ## Welten
