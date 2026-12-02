@@ -33,7 +33,9 @@
     H: '#a8481e', // Haare der winkenden Frau
     h: '#7a3010', // Haare dunkel
     J: '#3e62a8', // Jeans
-    j: '#2c4a88'  // Jeans dunkel
+    j: '#2c4a88', // Jeans dunkel
+    e: '#f48c8c', // Hase rosa
+    E: '#dc6473'  // Hase rosa dunkel
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -764,32 +766,34 @@
     'KK............KK'
   ];
 
-  // Osterhase (Ostern, hoch): sitzend, mit langen Ohren, schaut Ulli entgegen
+  // Osterhase (Ostern, hoch): nach der Vorlage des Nutzers, sitzend, lange Ohren mit rosa Innenseite
   var BUNNY = [
-    '.......KK...KK..',
-    '......KWWK.KWWK.',
-    '......KpWK.KpWK.',
-    '......KpWK.KpWK.',
-    '......KpWK.KpWK.',
-    '......KpWK.KpWK.',
-    '......KpWK.KpWK.',
-    '......KWWKKKWWK.',
-    '.....KWWWWWWWK..',
-    '....KWWWWWWKWWK.',
-    '....KWWWWWWWWWK.',
-    '....KWWWWWWWWKpK',
-    '.....KWWWWWWWKK.',
-    '...KKWWWWWWWK...',
-    '..KWWWWWWWWWWK..',
-    '.KWWWWWWWWWWWWK.',
-    '.KLWWWWWWWWWWWK.',
-    'KWLWWWWWWWWWWWWK',
-    'KWLLWWWWWWWWWWWK',
-    'KWLLWWWWWWWWWWWK',
-    '.KLLLWWWWWWWLWWK',
-    '..KLLWWWWLWWWWK.',
-    '..KKWWKKKKWWKK..',
-    '...KKKK..KKKK...'
+    '.......KKK..KKK......',
+    '......KLWWK.KWWK.....',
+    '......KWeeWKLWWWK....',
+    '......KWeeWWKLWWK....',
+    '......KWEeeWKLWWK....',
+    '.......KWEeWWKLWK....',
+    '.......KWEeeWKLLK....',
+    '.......KLWEeWKLKK....',
+    '........KLWEWKKKKK...',
+    '.........KLLWWWWWKK..',
+    '..........KLWKWWWKWK.',
+    '.........KLWWKWWWKWK.',
+    '.........KWWWWWWWWWWK',
+    '.........KWLWWWKKWeeK',
+    '......KKKKKLLWWWWWWK.',
+    '.....KLLWWWKLLLWWLK..',
+    '....KLLWWWWWWWLLKK...',
+    '...KLLWWWLWWWWWWK....',
+    '..KKLWWWWWLWWWWWK....',
+    '.KWKWWWWWWLWWWWLK....',
+    '.KWKWWWWWWKLWWWLK....',
+    'KWWLLLWWWLKLWWKLK....',
+    'KWLKLWWWLKKLWWKLWK...',
+    '.KLKLWWLWWWKLWWKLK...',
+    '..KKKLLLLLWKKLWKK....',
+    '.....KKKKKK..KK......'
   ];
 
   var api = {
