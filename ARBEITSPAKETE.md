@@ -9,6 +9,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.24 · kein Zeitdruck, Übergabe zurück
 | Häuser je Jahreszeit | Frühling (auch Ostern), Herbst, Halloween (Nacht) von ChatGPT eingebaut | 2.16 |
 | Weihnachten/Halloween-Ausstattung | Weihnachtsmarkt A und B, großer Baum, Schlitten mit Rentier, Weihnachtsmänner; Geist, Friedhof A und B, Vampire | 2.16 |
 | iPad-Variante | Spielfeld höchstens im Handy-Format, auf dem iPad (hoch und quer) Ränder links und rechts; Spiel und Highscores unverändert | 2.23 |
+| Tage-Anzeige hervorgehoben | „Nächste Welt in X Tagen“ als gelbes Schild | 2.24 |
 | Name und Icon | App heißt „Lauf Ulli“, neues Icon (Ulli groß im Vordergrund am Buschmühlenweg) | 2.22 |
 | Häuser tagsüber gedämpft | Einstellung „schwächer“, damit Ulli besser sichtbar ist | 2.19 |
 | Halloween-Nebel | Drei Nebelschwaden in Pixel-Optik vor den Häusern, hinter Ulli; ziehen, heben und senken sich, Dichte pulsiert | 2.18 |
@@ -27,7 +28,7 @@ Stand: 02.12.2026 · aktuelle Version: 2.24 · kein Zeitdruck, Übergabe zurück
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | **Übergabe** (zurückgestellt) | Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
+| 1 | **Übergabe** (ganz zum Schluss) | Version 3.0: Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
 
 Verworfen: Querformat auf dem Handy.
 
