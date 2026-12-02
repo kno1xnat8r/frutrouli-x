@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.35';
+  var VERSION = '2.36';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -464,9 +464,7 @@
     var back = darker(leaf, 0.95), mid = st.kind === 'leaf' ? st.c : leaf;
     if (st.kind === 'bare') {
       // Winter, Halloween: kahle Bäume statt Kronen, dahinter dunkles Gehölz
-      for (var gx = 0; gx < W; gx++) { var gh = 30 + Math.round(4 * Math.sin(gx * 0.3) + 3 * hash(gx));   // Boden unter den Bäumen: verschneit bzw. dunkel wie am Treppenhang
-        for (var gy = gh; gy < H; gy++) { x.fillStyle = st.snow ? (((gx * 7 + gy * 3) % 23 === 0) ? '#c4d0de' : '#dfe8f2') : '#3e3448'; x.fillRect(gx, gy, 1, 1); }
-        x.fillStyle = '#141018'; x.fillRect(gx, gh - 1, 1, 1); }
+      // kein Boden hinter den kahlen Bäumen: die ferne Landschaft scheint durch die Äste
       if (st.lights) { gLights = document.createElement('canvas'); gLights.width = W; gLights.height = H; }
       [[8, 0], [30, 4], [52, -2], [78, 3], [100, 0]].forEach(function (t) {
         x.drawImage(makeTree(st, true), t[0] - 15, t[1]);
@@ -492,14 +490,6 @@
       if (gLights) { var gl = gLights.getContext('2d'); gl.drawImage(makeTreeLights(st, false), hx - 16, hy - 6); gl.drawImage(makeTreeLights(st, false), hx + 8, hy - 2); }
     }
     else { crown(hx - 5, hy + 6, 10, leaf); crown(hx + 19, hy + 13, 7, leaf); crown(hx + 3, hy + 19, 4, mid); }
-    // kahle Jahreszeiten: Lücke unter den Bäumen mit dichten (verschneiten) Büschen füllen, die Hütte bleibt frei
-    if (st.kind === 'bare') {
-      var bush = makeBush(st), bw = bush.width * 2, bh = bush.height * 2;   // doppelt so groß: dichte Hecke
-      [[-10, 22], [14, 20], [38, 23], [82, 21], [104, 22], [2, 30], [26, 31], [90, 30]].forEach(function (b) {
-        if (b[0] + bw > hx - 1 && b[0] < hx + 15) return;
-        x.drawImage(bush, b[0], b[1], bw, bh);
-      });
-    }
     // Natursteinmauer
     for (var mx = 0; mx < W; mx++) {
       x.fillStyle = '#141018'; x.fillRect(mx, 44, 1, 1);
