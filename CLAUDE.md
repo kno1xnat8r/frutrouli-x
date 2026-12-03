@@ -38,3 +38,21 @@ Stand: 03.12.2026 · Version 2.40 · Projektbeschreibung in `README.md`, Aufgabe
 - Format (20 × 60 oder 30 × 90) und Anzahl der Streifen (1 bis 3) wählen.
 - Danach die Druckdatei erzeugen: Blatt im gewählten Format mit Sicherheitsrand, Streifen mittig untereinander, feine Schnittmarken, als JPG (über 300 dpi möglich).
 - **Die Druckdatei wird im alten Chat erzeugt**, sobald die Entscheidung steht.
+
+## Idee: Automatischer Bildtest (Merkliste, noch nicht umgesetzt, nur auf Auftrag)
+
+**Sinn:** Die 33 Tests prüfen nur die Spiellogik (Sprünge, Hindernisse, Kalender, Fairness), nicht das Aussehen. Das Zeichnen in `js/app.js` hat viele Sonderfälle an festen Lückennummern (Garten, Treppe, Märkte, Friedhöfe, Zaun). Änderungen, z. B. ein weiteres Haus, können eine Welt unbemerkt kaputt machen (schwebendes Haus, Markt an falscher Stelle). Alle 7 Welten von Hand durchzusehen ist mühsam und fehleranfällig.
+
+**Funktion:**
+
+1. Ein Skript öffnet das Spiel unsichtbar im Browser (Playwright, Chromium).
+2. Es fotografiert in jeder der 7 Welten feste Stellen der Straße (z. B. Schild, Garten, Treppe, Märkte, Haus 3 mit der winkenden Frau), ohne Zufall und mit angehaltenen Animationen, damit jedes Bild immer gleich aussieht.
+3. Beim ersten Lauf entstehen Referenzbilder. Der Auftraggeber schaut sie einmal an und gibt sie frei.
+4. Bei jeder späteren Änderung vergleicht der Test Pixel für Pixel. Ohne Abweichung ist er grün. Bei Abweichung meldet er Welt und Stelle und erzeugt ein Bild mit markiertem Unterschied.
+5. Bei gewollter Änderung werden die Referenzbilder nach Freigabe ersetzt.
+
+**Grenzen:** Der Test erkennt Veränderungen, nicht ob etwas schön ist. iPhone-Eigenheiten (z. B. Ton auf dem iPhone 13 mini) findet er nicht, weil er in Chromium läuft. Spielgefühl und Schwierigkeit prüfen weiter die Fairness-Tests.
+
+**Aufwand:** klein. **Risiko:** keins (am Spiel ändert sich nichts).
+
+**Empfehlung:** vor allen weiteren größeren Ideen umsetzen, besonders vor „weitere Häuser“ und „Geburtstagswelt“.
