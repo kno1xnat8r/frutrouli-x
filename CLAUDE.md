@@ -1,0 +1,40 @@
+# Arbeitsdatei für Claude (Lauf Ulli)
+
+Stand: 03.12.2026 · Version 2.40 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+
+## Arbeitsregeln (immer einhalten)
+
+1. **Nichts auf `troxix` laden.** Dieses Spiel gehört ausschließlich in das Repo `frutrouli-x`.
+2. **Auf `main` nur auf ausdrückliche Ansage.** Gearbeitet wird auf dem Arbeits-Branch. Jede Übertragung nach `main` braucht eine eigene, ausdrückliche Freigabe („verschiebe auf main“). Eine frühere Freigabe gilt nicht für spätere Änderungen.
+3. **Version 3.0 erst auf „go“.** Auf `3.0` umbenennen, `DEV = false` setzen (entfernt „TEST“ und den Knopf WELT) und nach `main` übertragen: Das ist der letzte Schritt, und er passiert erst nach ausdrücklicher Freigabe. Vorher soll die App noch mit allen Welten gezeigt werden.
+4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
+5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
+6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an.
+7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 33/33). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
+8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
+
+## Vorhaben: Panorama-Druck (Weihnachten)
+
+**Ziel:** Die ganze Straße Buschmühlenweg an Weihnachten als ein durchgehender Fotostreifen, etwa 5 bis 8 cm hoch. Keine Einzelteile.
+
+**Letzter Stand:**
+
+- Panorama-Datei erstellt: alle 11 Häuser in der Weihnachts-Nachtversion (Original-ChatGPT-Bilder, unskaliert), mit Lücken, Märkten, Bäumen und Schild wie im Spiel, aber ohne Ulli und ohne Hindernisse. Die Straße ist unten abgeschnitten.
+- Größe: 16.056 × 1.296 Pixel, Seitenverhältnis etwa 12,4 : 1 (gerendert im Spiel mit Faktor 6).
+- Druckmaße bei voller Breite: 5 cm hoch ≈ 62 cm breit, 8 cm ≈ 99 cm, 11 cm ≈ 136 cm.
+- Die Datei liegt nur im temporären Arbeitsordner des alten Chats (`Weihnachten_Buschmuehlenweg.png`, `Weihnachten_Druck.zip`), **nicht im Repo**. Ein neuer Chat müsste sie aus `haeuser-weihnachten/` und dem Spiel neu erzeugen.
+- Recherche: Ein Standardformat 8 × 99 cm gibt es bei den großen Anbietern nicht. Möglichkeiten: Wunschmaß bei myposter (Mindesthöhe unbestätigt), Fotolabor mit Rollenpapier (z. B. fotografenlabor.de, Anfrage nötig) oder **Weg 3**.
+- **Entscheidung: Weg 3.** Ein Standard-Panoramaformat bestellen, die Streifen darauf platzieren und selbst zuschneiden.
+
+| Bestellformat | Streifen (Breite × Höhe) | empfohlen |
+|---|---|---|
+| 20 × 60 cm | 58 × 4,7 cm | bis 3 Streifen |
+| 30 × 90 cm | 88 × 7,1 cm | bis 3 Streifen |
+
+  4 Streifen passen nur rechnerisch. Weil Labore am Rand oft 2 bis 3 mm abschneiden, sind 3 empfohlen.
+
+**Offen:**
+
+- Format (20 × 60 oder 30 × 90) und Anzahl der Streifen (1 bis 3) wählen.
+- Danach die Druckdatei erzeugen: Blatt im gewählten Format mit Sicherheitsrand, Streifen mittig untereinander, feine Schnittmarken, als JPG (über 300 dpi möglich).
+- **Die Druckdatei wird im alten Chat erzeugt**, sobald die Entscheidung steht.
