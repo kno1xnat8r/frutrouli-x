@@ -164,6 +164,28 @@
     eq(G.newState({ level: 'quatsch' }).level, G.DEFAULT_LEVEL);
   });
 
+  test('Joggen/Sprint: nie mehr als zwei lange Abstände hintereinander', function () {
+    ['joggen', 'sprint'].forEach(function (lvName) {
+      // Zufall liefert immer „lang“ (0,99): spätestens der dritte Abstand muss kurz sein
+      var s = G.newState({ sizes: sizes(), level: lvName, rand: function () { return 0.99; } });
+      G.press(s); G.release(s);
+      var gaps = [], seen = 0;
+      for (var i = 0; i < 120 * 30 && gaps.length < 9; i++) {
+        s.y = 40; s.grounded = false; s.vy = 0;           // Ulli schwebt: kein Treffer, nur Abstände zählen
+        G.step(s, STEP);
+        if (s.sinceSpawn === 0 && s.obstacles.length !== seen) {
+          var lastO = s.obstacles[s.obstacles.length - 1], used = lastO.x + lastO.w - (C.WORLD_W + 4);   // Breite der Gruppe abziehen
+          gaps.push((s.nextGap - used) / s.speed - G.gapMin(s.t, lvName));
+        }
+        seen = s.obstacles.length;
+      }
+      var run = 0, maxRun = 0, span = G.LEVELS[lvName].gapRand[0][1];
+      gaps.forEach(function (g) { run = g > span * 0.5 ? run + 1 : 0; maxRun = Math.max(maxRun, run); });
+      ok(gaps.length >= 6, lvName + ': zu wenige Abstände gemessen');
+      ok(maxRun <= 2, lvName + ': ' + maxRun + ' lange Abstände hintereinander');
+    });
+  });
+
   // ---------- Ablauf ----------
   test('Ohne Springen endet die Runde, mit Treffer und Punkten', function () {
     var s = G.newState({ sizes: sizes(), rand: function () { return 0.1; } });

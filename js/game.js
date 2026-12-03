@@ -43,10 +43,11 @@
       name: 'JOGGEN',
       speed: { start: 95, accel: 2.4, cruise: 300, late: 0.4, max: 330 },
       gapMin: [[0, 0.75], [45, 0.7], [90, 0.6], [130, 0.52]],
-      gapRand: [[0, 0.9], [45, 0.7], [105, 0.25]],
+      gapRand: [[0, 0.5], [45, 0.4], [105, 0.2]],          // kleinere Spanne: gleichmäßiger, keine Leerlaufphasen
       pattern: [[15, 0.15], [45, 0.3], [100, 0.65]],
       onlyLowUntil: 6, flyFrom: 12, flyShare: 0.2,
       combos: { doppel: 15, 'biene-stumpf': 30, dreier: 45 },
+      capLong: true,                                        // nach zwei langen Abständen kommt ein kurzer
       inset: 2
     },
     sprint: {
@@ -54,9 +55,10 @@
       speed: { start: 120, accel: 3.0, cruise: 310, late: 0.5, max: 340 },
       gapMin: [[0, 0.7], [30, 0.63], [70, 0.58], [110, 0.56]],
       gapRand: [[0, 0.7], [60, 0.2]],
-      pattern: [[5, 0.25], [40, 0.5], [80, 0.7]],
+      pattern: [[3, 0.35], [25, 0.55], [60, 0.75]],          // Kombinationen früher und häufiger
       onlyLowUntil: 3, flyFrom: 5, flyShare: 0.22,
-      combos: { doppel: 5, 'biene-stumpf': 12, dreier: 25 },
+      combos: { doppel: 3, 'biene-stumpf': 8, dreier: 25 },
+      capLong: true,
       inset: 2
     }
   };
@@ -156,7 +158,7 @@
       speed: 0,
       y: 0, vy: 0, grounded: true, holding: false,
       obstacles: [],
-      sinceSpawn: 0, nextGap: 0,
+      sinceSpawn: 0, nextGap: 0, longRun: 0,
       overT: 0, countdown: 0,
       score: 0,
       events: []               // für Ton und Grafik: 'jump', 'hit', 'milestone'
@@ -236,7 +238,13 @@
       x += size[0];
     }
     s.sinceSpawn = 0;
-    s.nextGap = s.speed * (gapMin(s.t, s.level) + s.rand() * gapRand(s.t, s.level)) + (x - C.WORLD_W - 4);
+    var rr = s.rand();
+    if (lv(s.level).capLong) {
+      // Lange Lücken begrenzen: Zufall bleibt, aber nach zwei langen Abständen (obere Hälfte) folgt ein kurzer
+      if (s.longRun >= 2) { rr = rr * 0.3; s.longRun = 0; }
+      else if (rr > 0.5) s.longRun++; else s.longRun = 0;
+    }
+    s.nextGap = s.speed * (gapMin(s.t, s.level) + rr * gapRand(s.t, s.level)) + (x - C.WORLD_W - 4);
   }
 
   function step(s, dt) {
