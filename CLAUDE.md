@@ -47,7 +47,7 @@ Stand: 03.12.2026 · Version 2.40 · Projektbeschreibung in `README.md`, Aufgabe
 
 1. Ein Skript öffnet das Spiel unsichtbar im Browser (Playwright, Chromium).
 2. Es fotografiert in jeder der 7 Welten feste Stellen der Straße (z. B. Schild, Garten, Treppe, Märkte, Haus 3 mit der winkenden Frau), ohne Zufall und mit angehaltenen Animationen, damit jedes Bild immer gleich aussieht.
-3. Beim ersten Lauf entstehen Referenzbilder. Der Auftraggeber schaut sie einmal an und gibt sie frei.
+3. Beim ersten Lauf entstehen Referenzbilder. Sie werden einmal angeschaut und freigegeben.
 4. Bei jeder späteren Änderung vergleicht der Test Pixel für Pixel. Ohne Abweichung ist er grün. Bei Abweichung meldet er Welt und Stelle und erzeugt ein Bild mit markiertem Unterschied.
 5. Bei gewollter Änderung werden die Referenzbilder nach Freigabe ersetzt.
 
