@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 02.12.2026 · aktuelle Version: 2.40 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 03.12.2026 · aktuelle Version: 2.41 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Hintergrundreste entfernt | Alter ChatGPT-Hintergrund zwischen den Ästen von Haus 1 (Herbst, Halloween) und im Durchgang hinter dem Baum bei Haus 7 (alle Versionen) durchsichtig gemacht. Kleinere Reste bei Haus 4 (Weihnachten), 9 (Winter) und 10 (Herbst) bewusst gelassen | 2.41 |
 | Häuser je Jahreszeit | Frühling (auch Ostern), Herbst, Halloween (Nacht) von ChatGPT eingebaut | 2.16 |
 | Weihnachten/Halloween-Ausstattung | Weihnachtsmarkt A und B, großer Baum, Schlitten mit Rentier, Weihnachtsmänner; Geist, Friedhof A und B, Vampire | 2.16 |
 | iPad-Variante | Spielfeld höchstens im Handy-Format, auf dem iPad (hoch und quer) Ränder links und rechts; Spiel und Highscores unverändert | 2.23 |
