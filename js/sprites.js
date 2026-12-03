@@ -35,7 +35,9 @@
     J: '#3e62a8', // Jeans
     j: '#2c4a88', // Jeans dunkel
     e: '#f48c8c', // Hase rosa
-    E: '#dc6473'  // Hase rosa dunkel
+    E: '#dc6473', // Hase rosa dunkel
+    g: '#5ac05a', // Gießkanne hell
+    v: '#1e6a2e'  // Gießkanne dunkel
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -796,6 +798,23 @@
     '......KK..KKKKKK.....'
   ];
 
+  // Gießkanne (Sommer, niedrig): grün, mit Brause, schaut Ulli entgegen
+  var CAN = [
+    '.........KKKK.....',
+    '........KggggK....',
+    '..KK...KgKKKKgK...',
+    '.KiiK..KgK...KgK..',
+    'KiKiKK..KKKKKKgK..',
+    '.KiiKgK.KgggggKgK.',
+    '..KKKggKggqqqqqKgK',
+    '.....KggggqqqqqqKK',
+    '......KgggqqqqqqK.',
+    '.......KggqqqqvqK.',
+    '.......KgqqqqvvqK.',
+    '.......KqqqqvvvqK.',
+    '........KKKKKKKK..'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -814,7 +833,7 @@
       fruehling: { low: [FLOWERPOT], high: [SOILSACKS], fly: [STORK1, STORK2] },
       herbst: { low: [PUDDLE], high: [LEAFPILE], fly: [CROW1, CROW2] },
       ostern: { low: [EGG], high: [BUNNY], fly: [BFLY1, BFLY2] },
-      sommer: { low: [BALL], high: [GRILL] },
+      sommer: { low: [CAN], high: [GRILL] },
       halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
       weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] }
