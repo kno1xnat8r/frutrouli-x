@@ -33,6 +33,16 @@ Stand: 02.12.2026 · aktuelle Version: 2.40 · kein Zeitdruck, Übergabe zurück
 
 Verworfen: Querformat auf dem Handy.
 
+## Merkliste (Ideen, noch nicht beschlossen)
+
+| Idee | Aufwand | Risiko | Offene Fragen |
+|---|---|---|---|
+| **Automatischer Bildtest** aller Welten (Empfehlung vor allem weiteren) | klein | keins | – |
+| **Lied für Halloween** (Vorschlag: „In der Halle des Bergkönigs“, Grieg; Alternativen: „Danse macabre“, Bach Toccata d-Moll) | klein | sehr gering | Welches Lied? |
+| **Geburtstagswelt**, 5 Tage im Jahr (Girlanden/Luftballons aus dem Code oder eigene ChatGPT-Häuser; Hindernisse z. B. Geschenk, Torte, Luftballon; „Happy Birthday“ als Musik) | mittel bis groß | gering | Wessen Geburtstag, Datum, Vorrang vor anderen Welten, Häuser aus Code oder ChatGPT? |
+| **Weitere Häuser** in der Straße (je Haus 6 ChatGPT-Bilder; vorher besondere Stellen von Nummern auf Namen umstellen) | Code klein, Bilder groß | mittel | Wie viele, wo einfügen? |
+| **Zweite Spielfigur** (gleiche Größe und Trefferzone wie Ulli, alle Posen inkl. Weihnachtsvariante) | mittel | gering bis mittel | Wer? Passt der Name „Lauf Ulli“ dann noch? |
+
 ## Offene Prüfungen durch dich
 
 - keine
