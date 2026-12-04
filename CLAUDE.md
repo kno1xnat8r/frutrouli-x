@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 03.12.2026 · Version 2.40 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 04.12.2026 · Version 2.40 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`, ChatGPT-Bild-Prompts in `PROMPTS.md`
 
 ## Arbeitsregeln (immer einhalten)
 
