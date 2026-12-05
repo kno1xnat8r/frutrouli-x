@@ -16,6 +16,10 @@ exec(open(os.path.join(os.path.dirname(__file__), 'haeuser.py'), encoding='utf-8
 
 # Höhe im Spiel in Pixeln (am 05.12.2026 anhand der Vorschau freigegeben)
 HOEHE = {'01-01': 84, '02-01': 70, '05-01': 96, '06-01': 100, '08-01': 90, '08-02': 100, '10-01': 90}
+# Unten abschneiden (Zeile im Originalbild, ab der weggeschnitten wird): Bürgersteig bzw. Pflaster,
+# denn den Gehweg zeichnet das Spiel selbst. Die Größe des Hauses bleibt dabei gleich.
+# Gilt je Bild: für jede weitere Version die Zeile im jeweiligen Original neu bestimmen.
+UNTEN_AB = {('05-01', 'sommer'): 978, ('08-02', 'sommer'): 790, ('10-01', 'sommer'): 904}
 
 def eingeschlossen(a, m):
     """Hintergrundflächen, die rundum eingeschlossen sind: genau die Hintergrundfarbe (Abstand < 14),
@@ -42,5 +46,8 @@ for i in ids:
     box = bbox(m)
     rest = eingeschlossen(a, m)
     m = m | rest
-    size = shrink(a, m, box, HOEHE[i] / (box[1] - box[0]), f'img/haeuser/{version}/{i}.png')
+    scale = HOEHE[i] / (box[1] - box[0])          # Maßstab vom ganzen Bild, damit das Haus gleich groß bleibt
+    if (i, version) in UNTEN_AB:
+        box = (box[0], min(box[1], UNTEN_AB[(i, version)]), box[2], box[3])
+    size = shrink(a, m, box, scale, f'img/haeuser/{version}/{i}.png')
     print(i, version, size, 'eingeschlossene Reste entfernt:', int(rest.sum()), 'Pixel im Original')

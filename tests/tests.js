@@ -45,6 +45,7 @@
     box.__a.forEach(function (u) { if (u !== './') ok(fs.existsSync(path.join(root, u)), 'fehlt: ' + u); });
     var src = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
     var street = src.slice(src.indexOf('var STREET = ['), src.indexOf('];', src.indexOf('var STREET = [')));
+    street = street.replace(/\/\/[^\n]*/g, '');   // auskommentierte Häuser zählen nicht
     var ids = (street.match(/id: '[^']+'/g) || []).map(function (t) { return t.slice(5, -1); });
     eq(ids.slice().sort().join(' '), Object.keys(box.__h).sort().join(' '), 'Häuser in app.js (STREET) und sw.js (HOUSE_FILES)');
     ids.forEach(function (id) { ok(box.__h[id].indexOf('sommer') >= 0, id + ': Sommerbild ist Pflicht'); });

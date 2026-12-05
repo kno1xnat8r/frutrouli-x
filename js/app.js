@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.44';
+  var VERSION = '2.45';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -85,7 +85,8 @@
   // Die Straße in ihrer Reihenfolge. id = Dateiname in img/haeuser/<Version>/<id>.png und fester Name des
   // Hauses (die alten heißen 01 bis 11, neue nach ihrem Vorgänger, z. B. 08-02 = zweites neues Haus nach 08).
   // Besondere Stellen hängen am Namen, nicht an der Position, damit neue Häuser nichts verschieben.
-  // gap = Lücke NACH dem Haus: [Breite, Gegenstände]. Gegenstände:
+  // gap = Lücke NACH dem Haus: [Breite, Gegenstände]; vor = Lücke direkt VOR dem Haus, die zu ihm gehört
+  // (bleibt vor dem Haus, auch wenn davor ein neues Haus eingefügt wird). Gegenstände:
   // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne,
   // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen,
   // E = Einfahrt mit Garage, C = Einfahrt mit Auto (und gelber Tonne davor), Q = Garten mit Hütte hinter einer
@@ -99,8 +100,8 @@
     { id: '01', gap: [70, 'BhT'] }, { id: '01-01', gap: [60, 'bhL'], sets: S1 },
     { id: '02', gap: [50, 'bZh'] }, { id: '02-01', gap: [56, 'hYb'], sets: S1 },
     { id: '03', gap: [104, 'Wh'] }, { id: '04', gap: [98, 'XYh'] },
-    { id: '05', gap: [76, 'Q'] }, { id: '05-01', gap: [62, 'BhL'], sets: S1 },
-    { id: '06', gap: [78, 'BKL'] }, { id: '06-01', gap: [54, 'hTb'], sets: S1 },
+    { id: '05', gap: [62, 'BhL'] }, { id: '05-01', gap: [0, ''], sets: S1 },
+    { id: '06', vor: [76, 'Q'], gap: [78, 'BKL'] }, { id: '06-01', gap: [54, 'hTb'], sets: S1 },   // Garten mit Einfahrt gehört zu 06
     { id: '07', gap: [60, 'bFh'] }, { id: '08', gap: [92, 'bPL'] },
     { id: '08-01', gap: [48, 'bh'], sets: S1 }, { id: '08-02', gap: [64, 'LhB'], sets: S1 },
     { id: '09', gap: [50, 'hZ'] }, { id: '10', gap: [66, 'LbB'] },
@@ -140,22 +141,27 @@
   function layoutHouses() {
     var x = 0;
     props = [];
-    houses.forEach(function (h, i) {
-      h.x = x;
-      var w = h.img.naturalWidth || 0;
-      x += w;
-      var gap = STREET[i].gap, items = gap[1].split('');
-      gapRange[h.id] = [x, x + gap[0]];
-      // Gegenstände mit gleichen Abständen in der Lücke verteilen
+    // Gegenstände mit gleichen Abständen in der Lücke [x, x + gap[0]] verteilen
+    function fill(gap, x, name) {
+      var items = gap[1].split('');
       var used = items.reduce(function (a, k) { return a + PROP_W[k]; }, 0);
       var space = Math.max(0, (gap[0] - used) / (items.length + 1)), px0 = x + space;
       items.forEach(function (k) {
         var cx = Math.round(px0 + PROP_W[k] / 2);
-        props.push({ kind: k, cx: cx, gap: h.id });
+        props.push({ kind: k, cx: cx, gap: name });
         if (k === 'S') startOffset = cx - SIGN_X;
         px0 += PROP_W[k] + space;
       });
-      x += gap[0];
+    }
+    houses.forEach(function (h, i) {
+      var st = STREET[i];
+      if (st.vor) { fill(st.vor, x, 'vor ' + h.id); x += st.vor[0]; }   // gehört zu diesem Haus, steht direkt davor
+      h.x = x;
+      var w = h.img.naturalWidth || 0;
+      x += w;
+      gapRange[h.id] = [x, x + st.gap[0]];
+      fill(st.gap, x, h.id);
+      x += st.gap[0];
     });
     streetW = x;
     houses.forEach(function (h) {
