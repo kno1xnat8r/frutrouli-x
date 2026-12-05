@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.43';
+  var VERSION = '2.44';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -94,11 +94,17 @@
   // W = drei Garagen nebeneinander mit Fahrspuren im Rasen und rotem Lieferwagen davor,
   // X = Treppe, die zwischen Bäumen einen Hang hinaufführt
   // sets = welche Versionen es als Bild gibt (fehlt die Angabe: alle); für fehlende nimmt das Spiel Sommer.
+  var S1 = ['sommer'];   // neue Häuser: bisher nur das Sommerbild
   var STREET = [
-    { id: '01', gap: [70, 'BhT'] }, { id: '02', gap: [50, 'bZh'] }, { id: '03', gap: [104, 'Wh'] },
-    { id: '04', gap: [98, 'XYh'] }, { id: '05', gap: [76, 'Q'] }, { id: '06', gap: [78, 'BKL'] },
-    { id: '07', gap: [60, 'bFh'] }, { id: '08', gap: [92, 'bPL'] }, { id: '09', gap: [50, 'hZ'] },
-    { id: '10', gap: [66, 'LbB'] },
+    { id: '01', gap: [70, 'BhT'] }, { id: '01-01', gap: [60, 'bhL'], sets: S1 },
+    { id: '02', gap: [50, 'bZh'] }, { id: '02-01', gap: [56, 'hYb'], sets: S1 },
+    { id: '03', gap: [104, 'Wh'] }, { id: '04', gap: [98, 'XYh'] },
+    { id: '05', gap: [76, 'Q'] }, { id: '05-01', gap: [62, 'BhL'], sets: S1 },
+    { id: '06', gap: [78, 'BKL'] }, { id: '06-01', gap: [54, 'hTb'], sets: S1 },
+    { id: '07', gap: [60, 'bFh'] }, { id: '08', gap: [92, 'bPL'] },
+    { id: '08-01', gap: [48, 'bh'], sets: S1 }, { id: '08-02', gap: [64, 'LhB'], sets: S1 },
+    { id: '09', gap: [50, 'hZ'] }, { id: '10', gap: [66, 'LbB'] },
+    { id: '10-01', gap: [58, 'bMh'], sets: S1 },
     { id: '11', gap: [170, 'bhSZB'] }  // größte Lücke: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße neu
   ];
   // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)

@@ -4,14 +4,16 @@
  */
 'use strict';
 
-var VERSION = '2.43';
+var VERSION = '2.44';
 var CACHE = 'ulli-' + VERSION;
 // Hausbilder, die es wirklich gibt (wie STREET in js/app.js). Nur vorhandene Dateien eintragen:
 // Fehlt eine, scheitert das Speichern fürs Handy komplett und es kommen keine Updates mehr an.
 var ALL_SETS = ['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'];
 var HOUSE_FILES = {
   '01': ALL_SETS, '02': ALL_SETS, '03': ALL_SETS, '04': ALL_SETS, '05': ALL_SETS, '06': ALL_SETS,
-  '07': ALL_SETS, '08': ALL_SETS, '09': ALL_SETS, '10': ALL_SETS, '11': ALL_SETS
+  '07': ALL_SETS, '08': ALL_SETS, '09': ALL_SETS, '10': ALL_SETS, '11': ALL_SETS,
+  '01-01': ['sommer'], '02-01': ['sommer'], '05-01': ['sommer'], '06-01': ['sommer'],
+  '08-01': ['sommer'], '08-02': ['sommer'], '10-01': ['sommer']
 };
 var ASSETS = [
   './',

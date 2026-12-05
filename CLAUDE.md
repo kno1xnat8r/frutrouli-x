@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 03.12.2026 · Version 2.43 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 03.12.2026 · Version 2.44 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -10,7 +10,7 @@ Stand: 03.12.2026 · Version 2.43 · Projektbeschreibung in `README.md`, Aufgabe
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
 6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an.
-7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 35/35) und `node tests/bildtest/bildtest.js` (91 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
+7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 35/35) und `node tests/bildtest/bildtest.js` (140 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
 ## Vorhaben: Panorama-Druck (Weihnachten)
@@ -41,7 +41,7 @@ Stand: 03.12.2026 · Version 2.43 · Projektbeschreibung in `README.md`, Aufgabe
 
 ## Automatischer Bildtest (eingerichtet am 05.12.2026)
 
-**Benutzung:** `node tests/bildtest/bildtest.js` vergleicht, `--neu` schreibt die Referenzbilder neu (nur nach Freigabe). Referenzen in `tests/bildtest/referenz/` (7 Welten × 13 Abschnitte), Abweichungen landen als Bild (Referenz | jetzt | Unterschied in Pink) in `tests/bildtest/ergebnis/` (nicht im Repo). Kein Webserver nötig, Zeit und Zufall eingefroren, Kamera über „Erkunden“ mit Fingerwischen. Die Zeile mit der Versionsnummer wird nicht verglichen. **Wenn die Straße länger wird (weitere Häuser), `ABSCHNITTE` im Skript erhöhen.**
+**Benutzung:** `node tests/bildtest/bildtest.js` vergleicht, `--neu` schreibt die Referenzbilder neu (nur nach Freigabe). Referenzen in `tests/bildtest/referenz/` (7 Welten × 20 Abschnitte), Abweichungen landen als Bild (Referenz | jetzt | Unterschied in Pink) in `tests/bildtest/ergebnis/` (nicht im Repo). Kein Webserver nötig, Zeit und Zufall eingefroren, Kamera über „Erkunden“ mit Fingerwischen. Die Zeile mit der Versionsnummer wird nicht verglichen. **Wenn die Straße länger wird (weitere Häuser), `ABSCHNITTE` im Skript erhöhen.**
 
 ### Ursprüngliche Beschreibung
 

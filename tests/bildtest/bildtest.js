@@ -17,7 +17,7 @@ const REF = path.join(__dirname, 'referenz');
 const OUT = path.join(__dirname, 'ergebnis');
 const HOST = 'http://ulli.test/';
 const WELTEN = ['fruehling', 'ostern', 'sommer', 'herbst', 'halloween', 'winter', 'weihnachten'];
-const ABSCHNITTE = 13;          // 13 × 216 Spielpixel decken die ganze Straße ab (Straße heute ≈ 2676 Pixel)
+const ABSCHNITTE = 20;          // 20 × 216 Spielpixel decken die ganze Straße ab (Straße mit 18 Häusern ≈ 4042 Pixel)
 const WORLD_W = 216;            // Breite der Spielwelt in Spielpixeln (js/game.js)
 const CSS_W = 432;              // Fensterbreite: genau 2 Bildschirmpixel je Spielpixel
 const neu = process.argv.includes('--neu');
@@ -136,7 +136,11 @@ async function main() {
         x.drawImage(d, A.width * 2 + 8, 0);
         return { anders, bild: c.toDataURL('image/png') };
       }, [n, bilder[n]]);
-      if (r.fehlt) { console.log('  ??  ' + n + ': kein Referenzbild (erst mit --neu erzeugen)'); rot++; continue; }
+      if (r.fehlt) {
+        console.log('  ??  ' + n + ': kein Referenzbild (erst mit --neu erzeugen)'); rot++;
+        fs.writeFileSync(path.join(OUT, n + '.png'), Buffer.from(bilder[n].split(',')[1], 'base64'));
+        continue;
+      }
       if (r.anders === 0) continue;
       rot++;
       console.log('  XX  ' + n + ': ' + (r.anders < 0 ? 'andere Bildgröße' : r.anders + ' Pixel anders'));
