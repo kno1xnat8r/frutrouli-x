@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.42';
+  var VERSION = '2.43';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -80,9 +80,12 @@
     winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' }, set: 'winter' , lawn: ['#e6eef6', '#c8d4e2'] },
     weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] }
   };
-  // ---------- Häuser (Reihenfolge wie hochgeladen) ----------
-  var HOUSE_COUNT = 11, HOUSE_PARALLAX = 0.7;
-  // Lücken zwischen den Häusern (nach Haus 1, 2, …) und was darin steht:
+  // ---------- Häuser ----------
+  var HOUSE_PARALLAX = 0.7;
+  // Die Straße in ihrer Reihenfolge. id = Dateiname in img/haeuser/<Version>/<id>.png und fester Name des
+  // Hauses (die alten heißen 01 bis 11, neue nach ihrem Vorgänger, z. B. 08-02 = zweites neues Haus nach 08).
+  // Besondere Stellen hängen am Namen, nicht an der Position, damit neue Häuser nichts verschieben.
+  // gap = Lücke NACH dem Haus: [Breite, Gegenstände]. Gegenstände:
   // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne,
   // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen,
   // E = Einfahrt mit Garage, C = Einfahrt mit Auto (und gelber Tonne davor), Q = Garten mit Hütte hinter einer
@@ -90,16 +93,19 @@
   // K = Katze auf den Mülltonnen, F = Fahrrad, P = Bushaltestelle,
   // W = drei Garagen nebeneinander mit Fahrspuren im Rasen und rotem Lieferwagen davor,
   // X = Treppe, die zwischen Bäumen einen Hang hinaufführt
-  var GAPS = [
-    [70, 'BhT'], [50, 'bZh'], [104, 'Wh'], [98, 'XYh'], [76, 'Q'], [78, 'BKL'],
-    [60, 'bFh'], [92, 'bPL'], [50, 'hZ'], [66, 'LbB'],
-    [170, 'bhSZB']  // nach Haus 11: größte Lücke, Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße mit Haus 1 neu
+  // sets = welche Versionen es als Bild gibt (fehlt die Angabe: alle); für fehlende nimmt das Spiel Sommer.
+  var STREET = [
+    { id: '01', gap: [70, 'BhT'] }, { id: '02', gap: [50, 'bZh'] }, { id: '03', gap: [104, 'Wh'] },
+    { id: '04', gap: [98, 'XYh'] }, { id: '05', gap: [76, 'Q'] }, { id: '06', gap: [78, 'BKL'] },
+    { id: '07', gap: [60, 'bFh'] }, { id: '08', gap: [92, 'bPL'] }, { id: '09', gap: [50, 'hZ'] },
+    { id: '10', gap: [66, 'LbB'] },
+    { id: '11', gap: [170, 'bhSZB'] }  // größte Lücke: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße neu
   ];
   // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)
   var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74, X: 64, Q: 76 };
   // Besonderheiten einzelner Häuser: Zaun im Vorgarten mit Tor und Weg zur Haustür (Tor bei Anteil der Hausbreite)
   // waver: Anteil der Hausbreite, an dem die winkende Frau im Vorgarten steht
-  var HOUSE_EXTRA = { 3: { waver: 0.3 }, 6: { fence: true, gate: 0.5 } };
+  var HOUSE_EXTRA = { '03': { waver: 0.3 }, '06': { fence: true, gate: 0.5 } };
   var SIGN_X = 100;             // beim Start steht das Straßenschild an dieser Bildschirmposition
   // Häuser-Versionen: Sommer (Frühling bis Halloween) und Winter (Winter, Weihnachten); gleiche Größe
   // Häuserversionen von ChatGPT, gleich groß. Halloween und Weihnachten sind Nachtbilder.
@@ -108,20 +114,23 @@
   var NIGHT_SETS = { halloween: true, weihnachten: true };
   var houses = [], streetW = 0, startOffset = 0, housesReady = false;
   (function loadHouses() {
-    var left = HOUSE_COUNT * HOUSE_SETS.length;
-    for (var i = 1; i <= HOUSE_COUNT; i++) {
-      var h = { x: 0, imgs: {}, pale: {}, lights: {} };
+    var left = 0;
+    STREET.forEach(function (st) { left += (st.sets || HOUSE_SETS).length; });
+    STREET.forEach(function (st) {
+      var h = { id: st.id, x: 0, imgs: {}, pale: {}, lights: {} };
       HOUSE_SETS.forEach(function (set) {
-        var img = new Image();
-        img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
-        img.src = 'img/haeuser/' + set + '/' + (i < 10 ? '0' : '') + i + '.png';
+        var img = new Image();   // ohne Bild bleibt naturalWidth 0: dann gilt Sommer (bzw. Winter)
+        if ((st.sets || HOUSE_SETS).indexOf(set) >= 0) {
+          img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
+          img.src = 'img/haeuser/' + set + '/' + st.id + '.png';
+        }
         h.imgs[set] = img;
       });
       h.img = h.imgs.sommer;
       houses.push(h);
-    }
+    });
   })();
-  var props = [], gapRange = [];
+  var props = [], gapRange = {};   // gapRange[id] = Anfang und Ende der Lücke nach Haus id
   function layoutHouses() {
     var x = 0;
     props = [];
@@ -129,14 +138,14 @@
       h.x = x;
       var w = h.img.naturalWidth || 0;
       x += w;
-      var gap = GAPS[i % GAPS.length], items = gap[1].split('');
-      gapRange[i] = [x, x + gap[0]];
+      var gap = STREET[i].gap, items = gap[1].split('');
+      gapRange[h.id] = [x, x + gap[0]];
       // Gegenstände mit gleichen Abständen in der Lücke verteilen
       var used = items.reduce(function (a, k) { return a + PROP_W[k]; }, 0);
       var space = Math.max(0, (gap[0] - used) / (items.length + 1)), px0 = x + space;
       items.forEach(function (k) {
         var cx = Math.round(px0 + PROP_W[k] / 2);
-        props.push({ kind: k, cx: cx, gap: i });
+        props.push({ kind: k, cx: cx, gap: h.id });
         if (k === 'S') startOffset = cx - SIGN_X;
         px0 += PROP_W[k] + space;
       });
@@ -1284,7 +1293,7 @@
           if (nativeNight) nightHouses.push([hp, hx, top - hs.img.height]); // nachher, nicht abgedunkelt
           else bctx.drawImage(hp, hx, top - hs.img.height);
           if (L.lit && !nativeNight) { var lc = lightsCanvas(hs.lights[set], L.lit); if (lc) glowAt.push([lc, hx, top - hs.img.height]); }
-          var ex = HOUSE_EXTRA[h + 1];
+          var ex = HOUSE_EXTRA[hs.id];
           if (ex && ex.waver) wavers.push(hx + Math.round(hs.img.width * ex.waver));
           if (ex && ex.fence) {
             var fw = hs.img.width + 8, gx = Math.round(hs.img.width * ex.gate) + 4, ps0 = propSprites(w);
@@ -1295,27 +1304,27 @@
           }
         }
         var ps = propSprites(w);
-        if (w === 'weihnachten' && gapRange[10]) {
+        if (w === 'weihnachten' && gapRange['11']) {
           ps.bigTree = ps.bigTree || makeBigTree(); ps.sleigh = ps.sleigh || makeSleigh();
           var signP = props.filter(function (q) { return q.kind === 'S'; })[0];
           var btx = signP.cx - 36 - ps.bigTree.width / 2 - off + rep2 * streetW;
           if (btx < C.WORLD_W && btx + ps.bigTree.width > 0) { bctx.drawImage(ps.bigTree, btx, top - ps.bigTree.height); glowAt.push([ps.bigTree, btx, top - ps.bigTree.height]); }
-          var g6 = gapRange[6], slx = (g6[0] + g6[1]) / 2 - ps.sleigh.width / 2 - off + rep2 * streetW;
+          var g6 = gapRange['07'], slx = (g6[0] + g6[1]) / 2 - ps.sleigh.width / 2 - off + rep2 * streetW;
           if (slx < C.WORLD_W && slx + ps.sleigh.width > 0) bctx.drawImage(ps.sleigh, slx, top - ps.sleigh.height);
         }
-        if ((w === 'weihnachten' || w === 'halloween') && gapRange[10]) {
+        if ((w === 'weihnachten' || w === 'halloween') && gapRange['11']) {
           var alt = w === 'weihnachten' ? (ps.alt = ps.alt || makeMarket2()) : (ps.alt = ps.alt || makeGraveyard2());
-          var ax = gapRange[10][1] - alt.width - 4 - off + rep2 * streetW;
+          var ax = gapRange['11'][1] - alt.width - 4 - off + rep2 * streetW;
           if (ax < C.WORLD_W && ax + alt.width > 0) { bctx.drawImage(alt, ax, top - alt.height); if (w === 'weihnachten') glowAt.push([alt, ax, top - alt.height]); }
         }
         for (var n = 0; n < props.length; n++) {
           var pr = props[n], img = ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
           if (px > C.WORLD_W || px + img.width < 0) continue;
           if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
-          if ((w === 'weihnachten' || w === 'halloween') && pr.gap === 7 && pr.kind !== 'P') continue;
-          if ((w === 'weihnachten' || w === 'halloween') && pr.gap === 10 && (pr.kind === 'B' || pr.kind === 'Z')) continue; // Platz für Variante B
-          if (w === 'weihnachten' && pr.gap === 10 && (pr.kind === 'b' || pr.kind === 'h')) continue;   // Platz für den großen Baum
-          if (w === 'weihnachten' && pr.gap === 6) continue;                                            // Platz für den Schlitten
+          if ((w === 'weihnachten' || w === 'halloween') && pr.gap === '08' && pr.kind !== 'P') continue;
+          if ((w === 'weihnachten' || w === 'halloween') && pr.gap === '11' && (pr.kind === 'B' || pr.kind === 'Z')) continue; // Platz für Variante B
+          if (w === 'weihnachten' && pr.gap === '11' && (pr.kind === 'b' || pr.kind === 'h')) continue;   // Platz für den großen Baum
+          if (w === 'weihnachten' && pr.gap === '07') continue;                                            // Platz für den Schlitten
           if (pr.kind === 'X' || pr.kind === 'Q') continue; // schon hinter den Häusern gezeichnet
           if (pr.kind !== 'C') bctx.drawImage(img, px, top - img.height);
           if (pr.kind === 'L') lampsLit.push(px);

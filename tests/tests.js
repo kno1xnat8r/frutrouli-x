@@ -35,6 +35,21 @@
     });
   });
 
+  // Fehlt eine Datei der Offline-Liste, scheitert das Speichern auf dem Handy und es kommen keine Updates mehr an
+  test('sw.js: jede Datei der Offline-Liste existiert, Häuser passen zur Straße in app.js', function () {
+    if (!isNode) return;
+    var fs = require('fs'), path = require('path'), vm = require('vm');
+    var root = path.join(__dirname, '..');
+    var box = { self: { addEventListener: function () {} }, caches: {}, fetch: function () {} };
+    vm.runInNewContext(fs.readFileSync(path.join(root, 'sw.js'), 'utf8') + '\nthis.__a = ASSETS; this.__h = HOUSE_FILES;', box);
+    box.__a.forEach(function (u) { if (u !== './') ok(fs.existsSync(path.join(root, u)), 'fehlt: ' + u); });
+    var src = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+    var street = src.slice(src.indexOf('var STREET = ['), src.indexOf('];', src.indexOf('var STREET = [')));
+    var ids = (street.match(/id: '[^']+'/g) || []).map(function (t) { return t.slice(5, -1); });
+    eq(ids.slice().sort().join(' '), Object.keys(box.__h).sort().join(' '), 'Häuser in app.js (STREET) und sw.js (HOUSE_FILES)');
+    ids.forEach(function (id) { ok(box.__h[id].indexOf('sommer') >= 0, id + ': Sommerbild ist Pflicht'); });
+  });
+
   // Bis Version 2.41 überdeckte die Leinwand „var up“ die Funktion „up“: Loslassen kam nie an (kein kurzer Sprung)
   test('app.js: keine Variable überdeckt eine Funktion gleichen Namens', function () {
     if (!isNode) return;

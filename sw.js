@@ -4,8 +4,15 @@
  */
 'use strict';
 
-var VERSION = '2.42';
+var VERSION = '2.43';
 var CACHE = 'ulli-' + VERSION;
+// Hausbilder, die es wirklich gibt (wie STREET in js/app.js). Nur vorhandene Dateien eintragen:
+// Fehlt eine, scheitert das Speichern fürs Handy komplett und es kommen keine Updates mehr an.
+var ALL_SETS = ['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'];
+var HOUSE_FILES = {
+  '01': ALL_SETS, '02': ALL_SETS, '03': ALL_SETS, '04': ALL_SETS, '05': ALL_SETS, '06': ALL_SETS,
+  '07': ALL_SETS, '08': ALL_SETS, '09': ALL_SETS, '10': ALL_SETS, '11': ALL_SETS
+};
 var ASSETS = [
   './',
   './index.html',
@@ -18,11 +25,8 @@ var ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png'
-].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].reduce(function (list, i) {
-  var n = (i < 10 ? '0' : '') + i + '.png';
-  return list.concat(['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'].map(function (set) {
-    return './img/haeuser/' + set + '/' + n;
-  }));
+].concat(Object.keys(HOUSE_FILES).reduce(function (list, id) {
+  return list.concat(HOUSE_FILES[id].map(function (set) { return './img/haeuser/' + set + '/' + id + '.png'; }));
 }, [])).concat(['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'].map(function (w) {
   return './img/hintergrund/' + w + '.png';
 }));

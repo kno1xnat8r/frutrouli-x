@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 05.12.2026 · aktuelle Version: 2.42 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 05.12.2026 · aktuelle Version: 2.43 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Häuser mit festen Namen | Straße als Liste `STREET` in `js/app.js` (Name, Lücke danach, vorhandene Versionen). Besondere Stellen (Betzi bei 03, Zaun bei 06, Schlitten nach 07, Bushaltestelle nach 08, Märkte/Friedhöfe nach 11) hängen am Namen statt an der Position. Offline-Liste in `sw.js` nur mit vorhandenen Bildern, neuer Test dafür. Aussehen laut Bildtest unverändert | 2.43 |
 | Fehler „Loslassen“ behoben | Seit mindestens 2.1 kam das Loslassen des Fingers nicht im Spiel an (Name „up“ doppelt vergeben). Folge: jeder Sprung war der hohe, beim Erkunden kein Nachgleiten. Jetzt: kurz tippen = kleiner Sprung (≈ 25 px), halten = hoher Sprung (≈ 52 px). Neuer Test gegen doppelte Namen | 2.42 |
 | Automatischer Bildtest | `node tests/bildtest/bildtest.js`: fotografiert die ganze Straße in allen 7 Welten (91 Bilder) und vergleicht Pixel für Pixel mit den Referenzbildern von Version 2.41; am Spiel nichts geändert | Test |
 | Hintergrundreste entfernt | Alter ChatGPT-Hintergrund zwischen den Ästen von Haus 1 (Herbst, Halloween) und im Durchgang hinter dem Baum bei Haus 7 (alle Versionen) durchsichtig gemacht. Kleinere Reste bei Haus 4 (Weihnachten), 9 (Winter) und 10 (Herbst) bewusst gelassen | 2.41 |
