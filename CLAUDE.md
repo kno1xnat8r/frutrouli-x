@@ -10,7 +10,7 @@ Stand: 03.12.2026 · Version 2.41 · Projektbeschreibung in `README.md`, Aufgabe
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
 6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an.
-7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 33/33). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
+7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 33/33) und `node tests/bildtest/bildtest.js` (91 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
 ## Vorhaben: Panorama-Druck (Weihnachten)
@@ -39,7 +39,11 @@ Stand: 03.12.2026 · Version 2.41 · Projektbeschreibung in `README.md`, Aufgabe
 - Danach die Druckdatei erzeugen: Blatt im gewählten Format mit Sicherheitsrand, Streifen mittig untereinander, feine Schnittmarken, als JPG (über 300 dpi möglich).
 - **Die Druckdatei wird im alten Chat erzeugt**, sobald die Entscheidung steht.
 
-## Idee: Automatischer Bildtest (Merkliste, noch nicht umgesetzt, nur auf Auftrag)
+## Automatischer Bildtest (eingerichtet am 05.12.2026)
+
+**Benutzung:** `node tests/bildtest/bildtest.js` vergleicht, `--neu` schreibt die Referenzbilder neu (nur nach Freigabe). Referenzen in `tests/bildtest/referenz/` (7 Welten × 13 Abschnitte), Abweichungen landen als Bild (Referenz | jetzt | Unterschied in Pink) in `tests/bildtest/ergebnis/` (nicht im Repo). Kein Webserver nötig, Zeit und Zufall eingefroren, Kamera über „Erkunden“ mit Fingerwischen. Die Zeile mit der Versionsnummer wird nicht verglichen. **Wenn die Straße länger wird (weitere Häuser), `ABSCHNITTE` im Skript erhöhen.**
+
+### Ursprüngliche Beschreibung
 
 **Sinn:** Die 33 Tests prüfen nur die Spiellogik (Sprünge, Hindernisse, Kalender, Fairness), nicht das Aussehen. Das Zeichnen in `js/app.js` hat viele Sonderfälle an festen Lückennummern (Garten, Treppe, Märkte, Friedhöfe, Zaun). Änderungen, z. B. ein weiteres Haus, können eine Welt unbemerkt kaputt machen (schwebendes Haus, Markt an falscher Stelle). Alle 7 Welten von Hand durchzusehen ist mühsam und fehleranfällig.
 
