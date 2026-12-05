@@ -35,6 +35,24 @@
     });
   });
 
+  // Bis Version 2.41 überdeckte die Leinwand „var up“ die Funktion „up“: Loslassen kam nie an (kein kurzer Sprung)
+  test('app.js: keine Variable überdeckt eine Funktion gleichen Namens', function () {
+    if (!isNode) return;
+    var src = require('fs').readFileSync(require('path').join(__dirname, '../js/app.js'), 'utf8');
+    var funcs = {}, m, re = /^  function ([A-Za-z_$][\w$]*)\s*\(/gm;
+    while ((m = re.exec(src))) funcs[m[1]] = true;
+    var vre = /^  var ([^;]*)/gm, clash = [];
+    while ((m = vre.exec(src))) {
+      m[1].split(',').forEach(function (part) {
+        var n = (part.match(/^\s*([A-Za-z_$][\w$]*)\s*(=|$)/) || [])[1];
+        if (n && funcs[n]) clash.push(n);
+      });
+    }
+    eq(clash.join(', '), '', 'doppelte Namen');
+    var lre = /addEventListener\('[a-z]+', ([A-Za-z_$][\w$]*)\)/g;
+    while ((m = lre.exec(src))) ok(funcs[m[1]], 'Ereignis-Funktion ' + m[1] + ' ist keine Funktion');
+  });
+
   // ---------- Grafiken ----------
   test('Alle Grafiken sind rechteckig und nutzen nur bekannte Farben', function () {
     function check(name, rows) {

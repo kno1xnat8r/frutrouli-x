@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.41';
+  var VERSION = '2.42';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1645,14 +1645,16 @@
     if (before !== 'running' && state.mode === 'running') { roundNo++; dumbbell = null; fall = null; drops = []; newRecord = false; if (before === 'over') scrollX = 0; }
     onEvents();
   }
-  function up(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } G.release(state); }
+  // Finger los. Hieß früher „up“ und wurde von der gleichnamigen Leinwand überdeckt: Loslassen kam nie an,
+  // deshalb gab es bis Version 2.41 keinen kurzen Sprung und kein Nachgleiten beim Erkunden.
+  function lift(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } G.release(state); }
 
   // Eingabe auf dem ganzen Bildschirm, nicht nur auf dem Spielfeld: auf dem iPad zählen auch die Ränder
   // links und rechts. Die Knöpfe fangen ihre Berührungen selbst ab (stopPropagation) und lösen keinen Sprung aus.
   document.addEventListener('pointerdown', down);
-  document.addEventListener('pointerup', up);
+  document.addEventListener('pointerup', lift);
   document.addEventListener('pointermove', function (e) { if (exploring) { e.preventDefault(); exploreMove(e); } });
-  document.addEventListener('pointercancel', up);
+  document.addEventListener('pointercancel', lift);
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   window.addEventListener('keydown', function (e) {
     if (e.repeat) return;
@@ -1660,7 +1662,7 @@
     if (e.code === 'Space' || e.code === 'ArrowUp') down(e);
     if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
   });
-  window.addEventListener('keyup', function (e) { if (e.code === 'Space' || e.code === 'ArrowUp') up(e); });
+  window.addEventListener('keyup', function (e) { if (e.code === 'Space' || e.code === 'ArrowUp') lift(e); });
 
   document.addEventListener('visibilitychange', function () { if (document.hidden) G.pause(state); });
   window.addEventListener('pagehide', function () { G.pause(state); });
