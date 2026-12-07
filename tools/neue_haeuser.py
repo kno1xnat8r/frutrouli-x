@@ -15,11 +15,19 @@ sys.argv, ARGS = sys.argv[:1] + ['-', '-', '-'], sys.argv[1:]
 exec(open(os.path.join(os.path.dirname(__file__), 'haeuser.py'), encoding='utf-8').read().split('src_s, src_w, dst')[0])
 
 # Höhe im Spiel in Pixeln (am 05.12.2026 anhand der Vorschau freigegeben)
-HOEHE = {'01-01': 84, '02-01': 70, '05-01': 96, '06-01': 100, '08-01': 90, '08-02': 100, '10-01': 90}
+HOEHE = {'01-01': 84, '02-01': 70, '05-01': 96, '06-01': 100, '08-01': 106, '08-02': 100, '10-01': 90}
+# Haus im Spiel <- Dateiname des Originals, falls abweichend.
+# 08-01 steht auf einer Anhöhe: Original 08-01-A_Haus.png (seit 2.47). Höhe 106 gilt für das ganze Bild MIT Mauer,
+# damit das Haus so groß bleibt wie das frühere 08-01 (90 ohne Anhöhe).
+QUELLE = {'08-01': '08-01-A'}
 # Unten abschneiden (Zeile im Originalbild, ab der weggeschnitten wird): Bürgersteig bzw. Pflaster,
 # denn den Gehweg zeichnet das Spiel selbst. Die Größe des Hauses bleibt dabei gleich.
 # Gilt je Bild: für jede weitere Version die Zeile im jeweiligen Original neu bestimmen.
-UNTEN_AB = {('05-01', 'sommer'): 978, ('08-02', 'sommer'): 790, ('10-01', 'sommer'): 904}
+# 08-01-A: die Bruchsteinmauer unten immer abschneiden (Zeile = Oberkante der Mauer), sie kommt in jeder
+# Jahreszeit mit. Die flachen Hangspitzen fallen dabei mit weg. Die grünen Klötze unter den Hangspitzen
+# verhindert das Spiel selbst (HOUSE_EXTRA '08-01' noTuck in js/app.js).
+UNTEN_AB = {('05-01', 'sommer'): 978, ('08-02', 'sommer'): 790, ('10-01', 'sommer'): 904,
+            ('08-01', 'sommer'): 912}
 
 def eingeschlossen(a, m):
     """Hintergrundflächen, die rundum eingeschlossen sind: genau die Hintergrundfarbe (Abstand < 14),
@@ -41,7 +49,7 @@ src, version = ARGS[0], ARGS[1]
 ids = ARGS[2:] or list(HOEHE)
 os.makedirs(f'img/haeuser/{version}', exist_ok=True)
 for i in ids:
-    a = np.array(Image.open(f'{src}/{i}_Haus.png').convert('RGB'))
+    a = np.array(Image.open(f'{src}/{QUELLE.get(i, i)}_Haus.png').convert('RGB'))
     m = bgmask(a)
     box = bbox(m)
     rest = eingeschlossen(a, m)
@@ -49,5 +57,8 @@ for i in ids:
     scale = HOEHE[i] / (box[1] - box[0])          # Maßstab vom ganzen Bild, damit das Haus gleich groß bleibt
     if (i, version) in UNTEN_AB:
         box = (box[0], min(box[1], UNTEN_AB[(i, version)]), box[2], box[3])
-    size = shrink(a, m, box, scale, f'img/haeuser/{version}/{i}.png')
+    out = f'img/haeuser/{version}/{i}.png'
+    size = shrink(a, m, box, scale, out)
+    im = Image.open(out); bb = im.getbbox()         # leere Spalten/Zeilen am Rand entfernen (z. B. nach dem Abschneiden)
+    if bb and bb != (0, 0) + im.size: im = im.crop(bb); im.save(out); size = im.size
     print(i, version, size, 'eingeschlossene Reste entfernt:', int(rest.sum()), 'Pixel im Original')

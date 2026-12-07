@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.46';
+  var VERSION = '2.47';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -113,7 +113,8 @@
   var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74, X: 64, Q: 76 };
   // Besonderheiten einzelner Häuser: Zaun im Vorgarten mit Tor und Weg zur Haustür (Tor bei Anteil der Hausbreite)
   // waver: Anteil der Hausbreite, an dem die winkende Frau im Vorgarten steht
-  var HOUSE_EXTRA = { '03': { waver: 0.3 }, '06': { fence: true, gate: 0.5 } };
+  // noTuck: kein Rasenstreifen unter dem Haus (08-01 steht auf einem Hang, der flach ausläuft; der Streifen stünde dort als Klotz über)
+  var HOUSE_EXTRA = { '03': { waver: 0.3 }, '06': { fence: true, gate: 0.5 }, '08-01': { noTuck: true } };
   var SIGN_X = 100;             // beim Start steht das Straßenschild an dieser Bildschirmposition
   // Häuser-Versionen: Sommer (Frühling bis Halloween) und Winter (Winter, Weihnachten); gleiche Größe
   // Häuserversionen von ChatGPT, gleich groß. Halloween und Weihnachten sind Nachtbilder.
@@ -1300,9 +1301,11 @@
           var hp = housePale(hs, set, w);
           // Rasen reicht ein paar Pixel unter das Haus: zwischen runden Büschen am Hausfuß scheint sonst Himmel
           // durch, und das Haus wirkt, als würde es schweben (nur hinter dem Haus, nicht in den Lücken)
-          bctx.globalCompositeOperation = 'destination-over';
-          bctx.fillStyle = L.lawn[0]; bctx.fillRect(hx, top - GROUND_TUCK, hs.img.width, GROUND_TUCK);
-          bctx.globalCompositeOperation = 'source-over';
+          if (!(HOUSE_EXTRA[hs.id] && HOUSE_EXTRA[hs.id].noTuck)) {
+            bctx.globalCompositeOperation = 'destination-over';
+            bctx.fillStyle = L.lawn[0]; bctx.fillRect(hx, top - GROUND_TUCK, hs.img.width, GROUND_TUCK);
+            bctx.globalCompositeOperation = 'source-over';
+          }
           if (nativeNight) nightHouses.push([hp, hx, top - hs.img.height]); // nachher, nicht abgedunkelt
           else bctx.drawImage(hp, hx, top - hs.img.height);
           if (L.lit && !nativeNight) { var lc = lightsCanvas(hs.lights[set], L.lit); if (lc) glowAt.push([lc, hx, top - hs.img.height]); }
