@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.45';
+  var VERSION = '2.46';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -85,7 +85,7 @@
   // Die Straße in ihrer Reihenfolge. id = Dateiname in img/haeuser/<Version>/<id>.png und fester Name des
   // Hauses (die alten heißen 01 bis 11, neue nach ihrem Vorgänger, z. B. 08-02 = zweites neues Haus nach 08).
   // Besondere Stellen hängen am Namen, nicht an der Position, damit neue Häuser nichts verschieben.
-  // gap = Lücke NACH dem Haus: [Breite, Gegenstände]; vor = Lücke direkt VOR dem Haus, die zu ihm gehört
+  // gap = Lücke NACH dem Haus: [Breite, Gegenstände], Breite kleiner 0 = Häuser überlappen; vor = Lücke direkt VOR dem Haus, die zu ihm gehört
   // (bleibt vor dem Haus, auch wenn davor ein neues Haus eingefügt wird). Gegenstände:
   // B = großer Baum, b = kleiner Baum, h = Busch, L = Laterne,
   // M = Mülltonne, T = zwei Mülltonnen, Y = gelbe Tonne, R = drei Tonnen,
@@ -104,8 +104,9 @@
     { id: '06', vor: [76, 'Q'], gap: [78, 'BKL'] }, { id: '06-01', gap: [54, 'hTb'], sets: S1 },   // Garten mit Einfahrt gehört zu 06
     { id: '07', gap: [60, 'bFh'] }, { id: '08', gap: [92, 'bPL'] },
     { id: '08-01', gap: [48, 'bh'], sets: S1 }, { id: '08-02', gap: [64, 'LhB'], sets: S1 },
-    { id: '09', gap: [50, 'hZ'] }, { id: '10', gap: [66, 'LbB'] },
-    { id: '10-01', gap: [58, 'bMh'], sets: S1 },
+    { id: '09', gap: [50, 'hZ'] },
+    { id: '10', gap: [-5, ''] },   // 10 und 10-01 teilen sich eine Wand: 5 Pixel übereinander, 10-01 liegt vorn
+    { id: '10-01', gap: [66, 'LbB'], sets: S1 },
     { id: '11', gap: [170, 'bhSZB'] }  // größte Lücke: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße neu
   ];
   // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)

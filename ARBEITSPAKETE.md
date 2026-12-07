@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 05.12.2026 · aktuelle Version: 2.45 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 05.12.2026 · aktuelle Version: 2.46 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| 10 und 10-01 teilen sich eine Wand | Lücke nach 10 auf −5 Pixel (überlappen, 10-01 vorn); Laterne und zwei Bäume stehen jetzt nach 10-01 | 2.46 |
 | Garten an Haus 06, ohne Bürgersteig | Garten mit Einfahrt, SUV und gelber Tonne hängt jetzt an Haus 06 (steht immer direkt davor, neue Angabe `vor` in `STREET`). Bürgersteig-Streifen bei 05-01, 08-02, 10-01 abgeschnitten (`UNTEN_AB` in `tools/neue_haeuser.py`, je Bild), Größe der Häuser unverändert. Test zählt auskommentierte Häuser nicht mehr mit | 2.45 |
 | 7 neue Häuser (nur Sommerbild) | 01-01, 02-01, 05-01, 06-01, 08-01, 08-02, 10-01 eingefügt (Straße 18 Häuser, ≈ 4042 statt 2676 Pixel). Andere Jahreszeiten zeigen vorerst das Sommerbild (nachts abgedunkelt). Werkzeug `tools/neue_haeuser.py` (entfernt auch eingeschlossene Hintergrundreste). Bildtest-Referenzen noch auf 11 Häusern: nach Freigabe neu erzeugen | 2.44 |
 | Häuser mit festen Namen | Straße als Liste `STREET` in `js/app.js` (Name, Lücke danach, vorhandene Versionen). Besondere Stellen (Betzi bei 03, Zaun bei 06, Schlitten nach 07, Bushaltestelle nach 08, Märkte/Friedhöfe nach 11) hängen am Namen statt an der Position. Offline-Liste in `sw.js` nur mit vorhandenen Bildern, neuer Test dafür. Aussehen laut Bildtest unverändert | 2.43 |
