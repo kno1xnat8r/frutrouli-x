@@ -15,7 +15,8 @@ sys.argv, ARGS = sys.argv[:1] + ['-', '-', '-'], sys.argv[1:]
 exec(open(os.path.join(os.path.dirname(__file__), 'haeuser.py'), encoding='utf-8').read().split('src_s, src_w, dst')[0])
 
 # Höhe im Spiel in Pixeln (am 05.12.2026 anhand der Vorschau freigegeben)
-HOEHE = {'01-01': 84, '02-01': 60, '05-01': 96, '06-01': 100, '08-01': 106, '08-02': 100, '10-01': 90, '10-E': 92}
+HOEHE = {'01-01': 84, '02-01': 60, '05-01': 96, '06-01': 100, '08-01': 106, '08-02': 100, '10-E': 92}
+# 10-01 (Höhe 90, unten ab 904) seit 2.49 durch das Ensemble 10-E ersetzt, Original bleibt in haeuser/
 # Haus im Spiel <- Dateiname des Originals, falls abweichend.
 # 08-01 steht auf einer Anhöhe: Original 08-01-A_Haus.png (seit 2.47). Höhe 106 gilt für das ganze Bild MIT Mauer,
 # damit das Haus so groß bleibt wie das frühere 08-01 (90 ohne Anhöhe).
@@ -28,7 +29,7 @@ QUELLE = {'08-01': '08-01-A'}
 # verhindert das Spiel selbst (HOUSE_EXTRA '08-01' noTuck in js/app.js).
 # Gemessen am 08.12.2026: 05-01 Unterkante der Ziegelmauer, 08-02 Oberkante des grauen Sockels (Schnee
 # und Blumen darauf bleiben), 08-01 Oberkante der höchsten Mauerstufe.
-UNTEN_AB = {('05-01', 'sommer'): 978, ('08-02', 'sommer'): 790, ('10-01', 'sommer'): 904,
+UNTEN_AB = {('05-01', 'sommer'): 978, ('08-02', 'sommer'): 790,
             ('08-01', 'sommer'): 912,
             ('05-01', 'fruehling'): 967, ('05-01', 'herbst'): 968, ('05-01', 'halloween'): 968,
             ('05-01', 'winter'): 964, ('05-01', 'weihnachten'): 966,
