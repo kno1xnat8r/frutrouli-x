@@ -6,7 +6,8 @@ Stand: 08.12.2026 · aktuelle Version: 2.49 · kein Zeitdruck, Übergabe zurück
 
 | Paket | Inhalt | Version |
 |---|---|---|
-| Jahreszeiten der neuen Häuser, Ensemble 10-E | Alle 7 neuen Häuser in allen 6 Versionen (Ostern nutzt Frühling). Ensemble 10-E ersetzt 10 und 10-01 (247 × 92). Jahreszeiten so breit wie das Sommerbild, Höhe im gleichen Maßstab; das Spiel stellt jedes Bild mit eigener Höhe unten bündig auf. Schnittkanten je Bild in `UNTEN_AB`. Noch offen: Freigabe der Straße, Größe 10-E, ggf. neues Halloween-Bild 10-E mit leuchtenden Fenstern | 2.49 |
+| Bildtest auf neuem Stand | Straße 2.49 freigegeben, Referenzbilder neu (7 Welten × 20 Abschnitte = 140 Bilder); Sicherung von 2.41 in `tests/bildtest/referenz-2.41/` | Test |
+| Jahreszeiten der neuen Häuser, Ensemble 10-E | Alle 7 neuen Häuser in allen 6 Versionen (Ostern nutzt Frühling). Ensemble 10-E ersetzt 10 und 10-01 (247 × 92). Jahreszeiten so breit wie das Sommerbild, Höhe im gleichen Maßstab; das Spiel stellt jedes Bild mit eigener Höhe unten bündig auf. Schnittkanten je Bild in `UNTEN_AB`. 10-E an Halloween bewusst dunkel (verlassenes Haus) | 2.49 |
 | Haus 02-01 kleiner | Höhe 70 → 60 Pixel (`HOEHE` in `tools/neue_haeuser.py`), Bild 108 × 60 statt 126 × 70 | 2.48 |
 | Haus 08-01 auf einer Anhöhe | Neues Original `haeuser/08-01-A_Haus.png` ersetzt 08-01 (nur Sommer). Mauer unten abgeschnitten, Haus so groß wie vorher, Bild 125 × 99 statt 73 × 90. Unter 08-01 kein Rasenstreifen mehr (`noTuck`), sonst standen an den Hangspitzen grüne Klötze. Werkzeug schneidet leere Ränder jetzt selbst ab | 2.47 |
 | 10 und 10-01 teilen sich eine Wand | Lücke nach 10 auf −5 Pixel (überlappen, 10-01 vorn); Laterne und zwei Bäume stehen jetzt nach 10-01 | 2.46 |
