@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Prototyp 2.4 (Testversion)**
+**Stand: Version 2.50 (Testversion)**
 
 ## Spielregeln
 
@@ -15,8 +15,8 @@ Nach der Installation läuft das Spiel komplett offline.
 - Kombinationen: zwei oder drei niedrige Hindernisse dicht hintereinander (nur ein hoher Sprung kommt drüber)
   und Biene mit Baumstumpf direkt dahinter. Die Abstände werden mit der Zeit immer kürzer.
 - Punkte = zurückgelegte Strecke. Der Highscore wird pro Gerät gespeichert.
-- Musik: an Weihnachten Jingle Bells, an Ostern Vivaldis „Frühling“ (eigene 8-bit-Fassungen der gemeinfreien
-  Melodien). Sie startet mit der Runde und schweigt auf Start- und Game-Over-Bildschirm.
+- Musik: an Weihnachten Jingle Bells, an Ostern Vivaldis „Frühling“, an Halloween der Anfang von Bachs
+  Toccata d-Moll (eigene 8-bit-Fassungen der gemeinfreien Stücke). Sie startet mit der Runde und schweigt auf Start- und Game-Over-Bildschirm.
 - Pause-Knopf und Ton-aus-Knopf oben rechts (schaltet Effekte und Musik).
 - **Erkunden** (Knopf auf dem Startbildschirm): ohne Ulli mit dem Finger durch die Straße wischen, nur die
   aktuelle Welt. „Zurück“ führt zum Startbildschirm.
@@ -73,39 +73,49 @@ An Weihnachten trägt Ulli eine Weihnachtsmütze. Die Grafiken stehen in `js/spr
 
 ## Straße und Häuser
 
-Ulli läuft auf einem Gehweg vor einer Häuserzeile. Die 11 Häuser wurden einzeln mit ChatGPT erzeugt,
-je einmal im Sommer und einmal verschneit (Originale in `haeuser/` und `haeuser-winter/`), und mit
-`tools/haeuser.py` freigestellt und auf Spielgröße gebracht (`img/haeuser/sommer/`, `img/haeuser/winter/`).
-Beide Versionen werden mit demselben Ausschnitt verarbeitet und sind deshalb gleich groß.
-Häuserversionen: Sommer, Frühling (auch Ostern), Herbst, Halloween (Nacht), Winter, Weihnachten (Nacht);
-alle mit `tools/haeuser.py` auf dieselbe Größe gebracht. Hinter den Häusern läuft eine ferne Landschaft
-(`hintergrund/` → `img/hintergrund/`, aufbereitet mit `tools/hintergrund.py`), je Jahreszeit eine Version (Ostern nutzt Frühling).
-An Weihnachten: zwei Weihnachtsmärkte, großer Baum am Straßenschild, Schlitten mit Rentier, Weihnachtsmänner.
-An Halloween: zwei Friedhöfe (mit Gruft bzw. Kirche), Vampire und ziehender Nebel vor den Häusern.
-Für Weihnachten gibt es eine eigene Nachtversion je Haus von ChatGPT (`haeuser-weihnachten/` →
-`img/haeuser/weihnachten/`, mit `tools/haeuser.py` als viertem Ordner). Fehlt sie für ein Haus, nimmt das
-Spiel die Winterversion, dunkelt sie ab und lässt etwa drei Viertel der Fenster leuchten (an Halloween orange).
-An Weihnachten tragen die kahlen Bäume Lichterketten. Die Reihenfolge entspricht den Dateinamen, nach dem letzten Haus beginnt die
-Straße wieder von vorn. Zwischen Haus 11 und Haus 1 ist das Straßenende mit dem Schild „Buschmühlenweg“;
-jede Runde beginnt dort.
+Ulli läuft auf einem Gehweg vor einer Häuserzeile mit **18 Häusern** (Buschmühlenweg). Reihenfolge, Lücken
+und Gegenstände in den Lücken stehen in `js/app.js` in der Liste `STREET`:
+
+01 · 01-01 · 02 · 02-01 · 03 · 04 · 05 · 05-01 · 06 · 06-01 · 07 · 08 · 08-01 · 08-02 · 09 · 10-E · 11
+
+`10-E` ist ein Ensemble aus zwei Häusern, die sich eine Wand teilen (zählt als zwei Häuser). `08-01` steht
+auf einer Anhöhe (Original `08-01-A_Haus.png`). Nach Haus 11 beginnt die Straße wieder von vorn; dazwischen
+ist das Straßenende mit dem Schild „Buschmühlenweg“, jede Runde beginnt dort.
+
+Alle Häuser wurden einzeln mit ChatGPT erzeugt, je Haus in sechs Versionen: Sommer, Frühling (auch Ostern),
+Herbst, Halloween (Nacht), Winter, Weihnachten (Nacht). Originale in `haeuser/`, `haeuser-fruehling/`,
+`haeuser-herbst/`, `haeuser-halloween/`, `haeuser-winter/`, `haeuser-weihnachten/` (werden nicht geladen).
+Freigestellt und auf Spielgröße gebracht nach `img/haeuser/<Version>/`:
+
+- die 11 ursprünglichen Häuser mit `tools/haeuser.py` (Höhe je Haus in der Tabelle `H`),
+- die neuen Häuser mit `tools/neue_haeuser.py` (Höhe in `HOEHE`, abgeschnittener Bürgersteig bzw. Mauer je
+  Bild in `UNTEN_AB`). Jede Version ist so breit wie das Sommerbild, das Spiel stellt sie unten bündig auf.
+
+Fehlt für ein Haus eine Version, nimmt das Spiel das Sommerbild (an Weihnachten das Winterbild), dunkelt es
+nachts ab und lässt etwa drei Viertel der Fenster leuchten (an Halloween orange).
+Hinter den Häusern läuft eine ferne Landschaft (`hintergrund/` → `img/hintergrund/`, aufbereitet mit
+`tools/hintergrund.py`), je Jahreszeit eine Version (Ostern nutzt Frühling).
+An Weihnachten: zwei Weihnachtsmärkte, großer Baum am Straßenschild, Schlitten mit Rentier, Weihnachtsmänner,
+Lichterketten an den kahlen Bäumen. An Halloween: zwei Friedhöfe (mit Gruft bzw. Kirche), Vampire und
+ziehender Nebel vor den Häusern.
 
 Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter liegt ein Rasenstreifen, dahinter die Häuser.
 Der Rasen ist so breit, dass die Bienen davor fliegen und nicht vor den Häusern.
 Die Laufebene liegt bei ca. 60 % der Bildschirmhöhe, damit der Daumen unten nicht das Spielfeld verdeckt
 (auf kurzen Bildschirmen so hoch, wie es der Platz für Titel und Häuser erlaubt).
-Häuser und Bäume werden blass und leicht durchsichtig gezeichnet, damit Ulli und die Hindernisse sich
-abheben (Stärke: `BG_ALPHA`, `BG_SAT`, `BG_CONTRAST` in `js/app.js`).
-
-Die Höhe jedes Hauses im Spiel steht in `tools/haeuser.py` (Tabelle `H`).
+Häuser und Bäume werden tagsüber etwas blasser gezeichnet, damit Ulli und die Hindernisse sich
+abheben (Stärke: `BG_HAZE`, `BG_SAT`, `BG_CONTRAST` in `js/app.js`).
 
 Zwischen den Häusern stehen Bäume, Büsche, Laternen, Mülltonnen, Einfahrten mit Garage, Gartenzwerge,
-ein Fahrrad und eine Katze auf den Mülltonnen. Zwischen Haus 3 und 4 drei Garagen mit Fahrspuren im Rasen und rotem Lieferwagen, zwischen 4 und 5 eine
-Treppe, die zwischen Bäumen einen Hang hinaufführt, davor ein halbrunder Platz mit Steinmauer, zwischen 5 und 6 ein Garten mit halb verdeckter Hütte hinter einer Einfahrt mit dunklem SUV (von vorn),
-die von einer gelben Tonne blockiert wird,
-eine Bushaltestelle zwischen Haus 8 und 9, vor Haus 6 ein Metallzaun in Anthrazit mit Tor und Weg zur Tür, vor Haus 3 eine winkende Frau (an Weihnachten mit Rentiergeweih-Haarreif und dampfendem Glühwein).
-Zwischen Haus 11 und Haus 1 ist die größte Lücke. Sie sind im Code gezeichnet und ändern sich mit der
+ein Fahrrad und eine Katze auf den Mülltonnen. Nach Haus 03 drei Garagen mit Fahrspuren im Rasen und rotem
+Lieferwagen, nach Haus 04 eine Treppe, die zwischen Bäumen einen Hang hinaufführt, davor ein halbrunder Platz
+mit Steinmauer, direkt vor Haus 06 ein Garten mit halb verdeckter Hütte hinter einer Einfahrt mit dunklem SUV
+(von vorn), die von einer gelben Tonne blockiert wird, nach Haus 08 eine Bushaltestelle (an Weihnachten ein
+Weihnachtsmarkt, an Halloween ein Friedhof), vor Haus 06 ein Metallzaun in Anthrazit mit Tor und Weg zur Tür, vor Haus 3 eine winkende Frau (an Weihnachten mit Rentiergeweih-Haarreif und dampfendem Glühwein).
+Nach Haus 11 ist die größte Lücke. Die Gegenstände sind im Code gezeichnet und ändern sich mit der
 Welt (Blüten im Frühling, grün im Sommer, bunt im Herbst, kahl und verschneit im Winter, leuchtende Laternen
-nachts). Breite und Inhalt jeder Lücke stehen in `js/app.js` in der Tabelle `GAPS`.
+nachts). Breite und Inhalt jeder Lücke stehen in `js/app.js` in der Liste `STREET`, besondere Ausstattung
+je Haus (winkende Frau, Zaun) in `HOUSE_EXTRA`.
 
 ## Testversion
 
@@ -129,11 +139,12 @@ Zusätzlich im Browser:
 | `js/app.js` | Zeichnen, Eingabe, 8-bit-Töne (Web Audio), Speichern in `localStorage` |
 | `sw.js` | Service Worker (Cache-First, Versionsnummer im Cache-Namen) |
 | `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
-| `img/haeuser/sommer/`, `img/haeuser/winter/` | Häuser im Spiel (freigestellt, Spielgröße) |
+| `img/haeuser/<Version>/`, `img/hintergrund/` | Häuser und Hintergrund im Spiel (freigestellt, Spielgröße) |
 | `haeuser/`, `haeuser-fruehling/`, `haeuser-herbst/`, `haeuser-halloween/`, `haeuser-winter/`, `haeuser-weihnachten/`, `hintergrund/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
-| `tools/haeuser.py` | Aufbereitung der Häuser |
+| `tools/haeuser.py`, `tools/neue_haeuser.py`, `tools/hintergrund.py` | Aufbereitung der Häuser und des Hintergrunds |
 | `icons/` | App-Icons (`icon-source.png` = Original, daraus 192/512 und maskable) |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |
+| `tests/bildtest/` | Bildtest aller Welten: `node tests/bildtest/bildtest.js` (Referenzbilder in `referenz/`) |
 
 ## Auf dem Handy testen (GitHub Pages)
 
