@@ -16,7 +16,7 @@ exec(open(os.path.join(os.path.dirname(__file__), 'haeuser.py'), encoding='utf-8
 
 # Höhe im Spiel in Pixeln (am 05.12.2026 anhand der Vorschau freigegeben)
 HOEHE = {'01-01': 84, '02-01': 60, '05-01': 96, '06-01': 100, '08-01': 106, '08-02': 100, '10-E': 92}
-# 10-01 (Höhe 90, unten ab 904) seit 2.49 durch das Ensemble 10-E ersetzt, Original bleibt in haeuser/
+# 10-01 (Höhe 90, unten ab 904) seit 2.49 durch das Ensemble 10-E ersetzt; Originale von 10 und 10-01 nur noch in der Git-Geschichte (zuletzt in Commit bd1f2d2)
 # Haus im Spiel <- Dateiname des Originals, falls abweichend.
 # 08-01 steht auf einer Anhöhe: Original 08-01-A_Haus.png (seit 2.47). Höhe 106 gilt für das ganze Bild MIT Mauer,
 # damit das Haus so groß bleibt wie das frühere 08-01 (90 ohne Anhöhe).
