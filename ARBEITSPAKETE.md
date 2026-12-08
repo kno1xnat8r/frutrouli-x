@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 08.12.2026 · aktuelle Version: 2.49 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 08.12.2026 · aktuelle Version: 2.50 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Musik Halloween | Toccata d-Moll (Bach), erste zwei Takte nach den Noten des Nutzers, Schleife ≈ 12 s, Fermaten verkürzt; tiefe Stimme eine Oktave tiefer statt Akkordbegleitung (`low` in `SONGS`) | 2.50 |
 | Bildtest auf neuem Stand | Straße 2.49 freigegeben, Referenzbilder neu (7 Welten × 20 Abschnitte = 140 Bilder); Sicherung von 2.41 in `tests/bildtest/referenz-2.41/` | Test |
 | Jahreszeiten der neuen Häuser, Ensemble 10-E | Alle 7 neuen Häuser in allen 6 Versionen (Ostern nutzt Frühling). Ensemble 10-E ersetzt 10 und 10-01 (247 × 92). Jahreszeiten so breit wie das Sommerbild, Höhe im gleichen Maßstab; das Spiel stellt jedes Bild mit eigener Höhe unten bündig auf. Schnittkanten je Bild in `UNTEN_AB`. 10-E an Halloween bewusst dunkel (verlassenes Haus) | 2.49 |
 | Haus 02-01 kleiner | Höhe 70 → 60 Pixel (`HOEHE` in `tools/neue_haeuser.py`), Bild 108 × 60 statt 126 × 70 | 2.48 |
@@ -48,7 +49,6 @@ Verworfen: Querformat auf dem Handy.
 
 | Idee | Aufwand | Risiko | Offene Fragen |
 |---|---|---|---|
-| **Lied für Halloween** (Vorschlag: „In der Halle des Bergkönigs“, Grieg; Alternativen: „Danse macabre“, Bach Toccata d-Moll) | klein | sehr gering | Welches Lied? |
 | **Geburtstagswelt (Spezial-Welt)**, 5 Tage im Jahr. **Alles austauschbar, nur in dieser Welt:** komplett andere Kulisse (eigene Häuser von ChatGPT, eigener Straßenplan mit eigenen Lücken und Gegenständen, eigener Hintergrund), eigene Hindernisse (z. B. Geschenk, Torte, Luftballon), „Happy Birthday“ als Musik und **eine andere Spielfigur statt Ulli** (gleiche Größe und Trefferzone, im Code gezeichnet). Geprüft: technisch umsetzbar. Code: Straßenplan je Welt statt fest Buschmühlenweg | groß (Code mittel, Häuserbilder groß) | gering bis mittel (bestehende Welten müssen unverändert bleiben, per Vergleichsbild prüfen) | Wessen Geburtstag, Datum, Lage der 5 Tage, Vorrang vor anderen Welten? Welche Kulisse (echter Ort mit Fotos oder ausgedacht), wie viele Häuser? Wer ist die Figur (Beschreibung/Foto), was passiert beim Zusammenstoß, Überschrift statt „LAUF ULLI“? Eigene Highscore-Liste? |
 | **Hochwasser-Welt (Spezial-Welt)**: Buschmühlenweg bleibt (Häuser Sommer), davor aufgestapelte Sandsäcke, Gehweg und Straße mit Wasser gefüllt (im Code gezeichnet, mit Wellen). **Ulli sitzt in einem Schlauchboot statt zu rennen** (neue Bilder sitzend/rudernd, gleiche Trefferzone). **Springen: Variante B (beschlossen)**, Ulli springt mit dem Schlauchboot über eine Welle. **Hindernisse:** niedrig = Ast im Wasser, hoch = Betzi auf einem Schwimmring (nur Oberkörper schaut heraus, nicht höher als andere hohe Hindernisse), fliegend = noch offen (Vorschlag: Möwe). **Betzi** wird in dieser Welt vor Haus 3 entfernt (beschlossen, Umsetzung später). **Gimmicks in den Lücken** (wie Friedhof, Weihnachtsmarkt, Rentierschlitten): THW-Fahrzeug, Feuerwehrauto, Sandberge zum Befüllen der Sandsäcke u. a. Geprüft: technisch umsetzbar | mittel bis groß | gering | Wann aktiv (feste Tage, zufällig, eigener Knopf)? Welches fliegende Hindernis? Was passiert beim Zusammenstoß (Schlauchboot kentert, Ruder fliegt weg)? Echter Anlass (fröhlich oder ernst)? Wo ist trockener Boden für Sandberge und Fahrzeuge (Fahrzeuge halb im Wasser)? Was passiert mit den übrigen Gegenständen (Autos, Tonnen, Fahrrad, Katze): halb im Wasser oder weg? |
 | **Weitere Häuser**: 7 Häuser eingebaut (2.44), alle Jahreszeiten seit 2.49. Für weitere Häuser: `python3 tools/neue_haeuser.py <Ordner> <Version>` | Bilder groß | gering | Bei den anderen Versionen Bürgersteig je Bild neu messen (`UNTEN_AB`). **08-01:** Original heißt `08-01-A_Haus.png`, kommt mit Mauer: Mauer immer abschneiden (`UNTEN_AB` = Oberkante der Mauer). **10-E** (Ensemble 10 + 10-01) eingebaut (2.49) |

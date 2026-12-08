@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.49';
+  var VERSION = '2.50';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1089,6 +1089,25 @@
       ]),
       bass: ['E', 'E', 'B', 'E', 'B', 'E', 'E'],
       chords: { E: [52, 59], B: [47, 54] }
+    },
+    // Toccata d-Moll BWV 565 (Johann Sebastian Bach, gemeinfrei) – 8-bit-Fassung der ersten zwei Takte nach den
+    // vom Nutzer bereitgestellten Noten: dreimal der Ruf (A-G-A, Lauf abwärts), jeweils eine Oktave tiefer, dann
+    // Orgelpunkt D mit aufsteigendem verminderten Akkord und Auflösung nach D-Dur. Fermaten verkürzt.
+    // Statt Akkordbegleitung eine eigene tiefe Stimme (low): wie auf der Orgel eine Oktave tiefer mitgespielt.
+    halloween: {
+      beat: 0.5,
+      melody: bars([
+        [81, 0.25], [79, 0.25], [81, 0.75], [null, 0.75], [79, 0.2], [77, 0.2], [76, 0.2], [74, 0.2], [73, 0.6], [74, 1.5], [null, 1],
+        [69, 0.25], [67, 0.25], [69, 0.75], [null, 0.75], [64, 0.25], [65, 0.25], [61, 0.5], [62, 1.5], [null, 1],
+        [57, 0.25], [55, 0.25], [57, 0.75], [null, 0.75], [55, 0.2], [53, 0.2], [52, 0.2], [50, 0.2], [49, 0.6], [50, 1.5], [null, 0.5],
+        [49, 0.25], [52, 0.25], [55, 0.25], [58, 0.25], [61, 0.25], [64, 0.25], [73, 0.25], [76, 1.75], [74, 2.5], [null, 1.5]
+      ]),
+      low: [
+        [69, 0.25], [67, 0.25], [69, 0.75], [null, 0.75], [67, 0.2], [65, 0.2], [64, 0.2], [62, 0.2], [61, 0.6], [62, 1.5], [null, 1],
+        [57, 0.25], [55, 0.25], [57, 0.75], [null, 0.75], [52, 0.25], [53, 0.25], [49, 0.5], [50, 1.5], [null, 1],
+        [45, 0.25], [43, 0.25], [45, 0.75], [null, 0.75], [43, 0.2], [41, 0.2], [40, 0.2], [38, 0.2], [37, 0.6], [38, 1.5], [null, 0.5],
+        [38, 3.5], [[50, 54, 57], 2.5], [null, 1.5]
+      ]
     }
   };
   function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
@@ -1106,6 +1125,7 @@
     var gain = audio.createGain(); gain.gain.value = 1; gain.connect(audio.destination);
     var keep = !fromStart && lastMusic && lastMusic.song === song ? lastMusic : null;
     music = { song: song, gain: gain, mi: keep ? keep.mi : 0, bi: keep ? keep.bi : 0, mt: audio.currentTime + 0.08, bt: audio.currentTime + 0.08 };
+    if (song.low) { music.mi = 0; music.bi = 0; }   // eigene tiefe Stimme: nach einer Pause von vorn, damit beide Stimmen im Gleichschritt bleiben
   }
   var lastMusic = null;
   function musicStop() {
@@ -1123,7 +1143,12 @@
       if (n[0] !== null) musicNote('square', n[0], music.mt, d, 0.035, music.gain);
       music.mt += d; music.mi = (music.mi + 1) % S2.melody.length;
     }
-    while (music.bt < ahead) {
+    while (music.bt < ahead && S2.low) {   // eigene tiefe Stimme (Ton, Akkord als Liste oder Pause)
+      var ln = S2.low[music.bi % S2.low.length], ld = ln[1] * S2.beat;
+      [].concat(ln[0] === null ? [] : ln[0]).forEach(function (m) { musicNote('triangle', m, music.bt, ld, 0.06, music.gain); });
+      music.bt += ld; music.bi = (music.bi + 1) % S2.low.length;
+    }
+    while (music.bt < ahead && !S2.low) {
       var ch = S2.chords[S2.bass[Math.floor(music.bi / 4) % S2.bass.length]];
       musicNote('triangle', ch[music.bi % 2], music.bt, S2.beat, 0.06, music.gain);
       music.bt += S2.beat; music.bi = (music.bi + 1) % (S2.bass.length * 4);
