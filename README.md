@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.50 (Testversion)**
+**Stand: Version 2.51 (Testversion)**
 
 ## Spielregeln
 
@@ -45,12 +45,12 @@ und Highscores sind dadurch auf allen Geräten gleich.
 
 ## Welten
 
-Die Welt richtet sich nach dem Datum (gleiche Regeln wie im Poker-Spiel):
+Die Welt richtet sich nach dem Datum:
 
 | Welt | Zeitraum |
 |---|---|
-| Winter | 27.12.–14.03. |
-| Frühling | 15.03.–31.05. |
+| Winter | 27.12.–28.02. (im Schaltjahr 29.02.) |
+| Frühling | 01.03.–31.05. |
 | Ostern | Palmsonntag bis Ostermontag (statt Frühling) |
 | Sommer | 01.06.–31.08. |
 | Herbst | 01.09.–30.11. |

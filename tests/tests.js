@@ -256,9 +256,11 @@
   });
 
   // ---------- Welten nach Kalender ----------
-  test('Welten: Grenzen wie im Poker-Spiel', function () {
-    eq(G.worldFor(d(2027, 3, 14)), 'winter');
-    eq(G.worldFor(d(2027, 3, 15)), 'fruehling');
+  test('Welten: Grenzen der Jahreszeiten', function () {
+    eq(G.worldFor(d(2027, 2, 28)), 'winter');
+    eq(G.worldFor(d(2027, 3, 1)), 'fruehling');
+    eq(G.worldFor(d(2028, 2, 29)), 'winter', 'Schaltjahr');
+    eq(G.worldFor(d(2028, 3, 1)), 'fruehling');
     eq(G.worldFor(d(2027, 6, 1)), 'sommer');
     eq(G.worldFor(d(2027, 9, 1)), 'herbst');
     eq(G.worldFor(d(2027, 10, 15)), 'halloween');
@@ -280,7 +282,8 @@
     eq(G.daysUntilNextWorld(d(2026, 12, 2)), 25, '02.12. → Winter ab 27.12.');
     eq(G.daysUntilNextWorld(d(2026, 12, 26)), 1, 'letzter Weihnachtstag');
     eq(G.daysUntilNextWorld(d(2027, 10, 14)), 1, 'morgen Halloween');
-    eq(G.daysUntilNextWorld(d(2027, 3, 14)), 1, 'morgen Frühling');
+    eq(G.daysUntilNextWorld(d(2027, 2, 28)), 1, 'morgen Frühling');
+    eq(G.daysUntilNextWorld(d(2028, 2, 28)), 2, 'Schaltjahr: erst 29.02., dann Frühling');
     eq(G.daysUntilNextWorld(d(2027, 3, 20)), 1, 'morgen Palmsonntag (Ostern 2027)');
   });
 

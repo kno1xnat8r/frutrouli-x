@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 08.12.2026 · aktuelle Version: 2.50 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 08.12.2026 · aktuelle Version: 2.51 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Winter kürzer, Frühling länger | Winter 27.12.–28.02. (Schaltjahr 29.02.), Frühling ab 01.03. (bisher 14.03./15.03. wie im Poker-Spiel). Tests angepasst, Schaltjahr geprüft | 2.51 |
 | Musik Halloween | Toccata d-Moll (Bach), erste zwei Takte nach den Noten des Nutzers, Schleife ≈ 12 s, Fermaten verkürzt; tiefe Stimme eine Oktave tiefer statt Akkordbegleitung (`low` in `SONGS`) | 2.50 |
 | Bildtest auf neuem Stand | Straße 2.49 freigegeben, Referenzbilder neu (7 Welten × 20 Abschnitte = 140 Bilder); Sicherung von 2.41 in `tests/bildtest/referenz-2.41/` | Test |
 | Jahreszeiten der neuen Häuser, Ensemble 10-E | Alle 7 neuen Häuser in allen 6 Versionen (Ostern nutzt Frühling). Ensemble 10-E ersetzt 10 und 10-01 (247 × 92). Jahreszeiten so breit wie das Sommerbild, Höhe im gleichen Maßstab; das Spiel stellt jedes Bild mit eigener Höhe unten bündig auf. Schnittkanten je Bild in `UNTEN_AB`. 10-E an Halloween bewusst dunkel (verlassenes Haus) | 2.49 |
