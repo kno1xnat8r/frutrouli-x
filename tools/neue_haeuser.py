@@ -15,7 +15,7 @@ sys.argv, ARGS = sys.argv[:1] + ['-', '-', '-'], sys.argv[1:]
 exec(open(os.path.join(os.path.dirname(__file__), 'haeuser.py'), encoding='utf-8').read().split('src_s, src_w, dst')[0])
 
 # Höhe im Spiel in Pixeln (am 05.12.2026 anhand der Vorschau freigegeben)
-HOEHE = {'01-01': 84, '02-01': 70, '05-01': 96, '06-01': 100, '08-01': 106, '08-02': 100, '10-01': 90}
+HOEHE = {'01-01': 84, '02-01': 60, '05-01': 96, '06-01': 100, '08-01': 106, '08-02': 100, '10-01': 90}
 # Haus im Spiel <- Dateiname des Originals, falls abweichend.
 # 08-01 steht auf einer Anhöhe: Original 08-01-A_Haus.png (seit 2.47). Höhe 106 gilt für das ganze Bild MIT Mauer,
 # damit das Haus so groß bleibt wie das frühere 08-01 (90 ohne Anhöhe).

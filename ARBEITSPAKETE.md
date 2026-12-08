@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 07.12.2026 · aktuelle Version: 2.47 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 08.12.2026 · aktuelle Version: 2.48 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Haus 02-01 kleiner | Höhe 70 → 60 Pixel (`HOEHE` in `tools/neue_haeuser.py`), Bild 108 × 60 statt 126 × 70 | 2.48 |
 | Haus 08-01 auf einer Anhöhe | Neues Original `haeuser/08-01-A_Haus.png` ersetzt 08-01 (nur Sommer). Mauer unten abgeschnitten, Haus so groß wie vorher, Bild 125 × 99 statt 73 × 90. Unter 08-01 kein Rasenstreifen mehr (`noTuck`), sonst standen an den Hangspitzen grüne Klötze. Werkzeug schneidet leere Ränder jetzt selbst ab | 2.47 |
 | 10 und 10-01 teilen sich eine Wand | Lücke nach 10 auf −5 Pixel (überlappen, 10-01 vorn); Laterne und zwei Bäume stehen jetzt nach 10-01 | 2.46 |
 | Garten an Haus 06, ohne Bürgersteig | Garten mit Einfahrt, SUV und gelber Tonne hängt jetzt an Haus 06 (steht immer direkt davor, neue Angabe `vor` in `STREET`). Bürgersteig-Streifen bei 05-01, 08-02, 10-01 abgeschnitten (`UNTEN_AB` in `tools/neue_haeuser.py`, je Bild), Größe der Häuser unverändert. Test zählt auskommentierte Häuser nicht mehr mit | 2.45 |
