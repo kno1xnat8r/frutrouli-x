@@ -41,7 +41,7 @@ Stand: 08.12.2026 · Version 2.49 · Projektbeschreibung in `README.md`, Aufgabe
 
 ## Automatischer Bildtest (eingerichtet am 05.12.2026)
 
-**Benutzung:** `node tests/bildtest/bildtest.js` vergleicht, `--neu` schreibt die Referenzbilder neu (nur nach Freigabe). Referenzen in `tests/bildtest/referenz/` (7 Welten × 20 Abschnitte), Abweichungen landen als Bild (Referenz | jetzt | Unterschied in Pink) in `tests/bildtest/ergebnis/` (nicht im Repo). Kein Webserver nötig, Zeit und Zufall eingefroren, Kamera über „Erkunden“ mit Fingerwischen. Die Zeile mit der Versionsnummer wird nicht verglichen. **Wenn die Straße länger wird (weitere Häuser), `ABSCHNITTE` im Skript erhöhen.**
+**Benutzung:** `node tests/bildtest/bildtest.js` vergleicht, `--neu` schreibt die Referenzbilder neu (nur nach Freigabe). Referenzen in `tests/bildtest/referenz/` (7 Welten × 20 Abschnitte), Abweichungen landen als Bild (Referenz | jetzt | Unterschied in Pink) in `tests/bildtest/ergebnis/` (nicht im Repo). Kein Webserver nötig, Zeit und Zufall eingefroren, Kamera über „Erkunden“ mit Fingerwischen. Die Zeile mit der Versionsnummer wird nicht verglichen. Sicherung der Referenzbilder von 2.41 (11 Häuser) in `tests/bildtest/referenz-2.41/`. **Wenn die Straße länger wird (weitere Häuser), `ABSCHNITTE` im Skript erhöhen.**
 
 ### Ursprüngliche Beschreibung
 
