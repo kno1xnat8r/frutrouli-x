@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.54';
+  var VERSION = '2.55';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1317,7 +1317,7 @@
     if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (housesReady) {
-      lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; wavers.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
+      vehAt.length = 0; sandAt.length = 0; lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; wavers.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
         var psBack = propSprites(w);
@@ -1348,6 +1348,8 @@
           if (nativeNight) nightHouses.push([hp, hx, hy]); // nachher, nicht abgedunkelt
           else bctx.drawImage(hp, hx, hy);
           if (L.lit && !nativeNight) { var lc = lightsCanvas(hs.lights[set], L.lit); if (lc) glowAt.push([lc, hx, hy]); }
+          if (L.water && VEH_SPOT[hs.id] !== undefined) vehAt.push([hx + Math.round(hs.img.width / 2), VEH_SPOT[hs.id]]);
+          if (L.water && SAND_SPOT[hs.id]) sandAt.push(hx + Math.round(hs.img.width * SAND_SPOT[hs.id]));
           var ex = HOUSE_EXTRA[hs.id];
           if (ex && ex.waver) wavers.push(hx + Math.round(hs.img.width * ex.waver));
           if (ex && ex.fence) {
@@ -1510,6 +1512,35 @@
   // Wasser von der Hauskante bis unten, nach unten dunkler, mit wenigen ruhigen Wellenstrichen.
   // Die Häuser stehen 4 Pixel tief im Wasser, davor liegen drei Lagen Sandsäcke.
   var WATER = [[107, 127, 134], [77, 92, 104]], pegelAt = [], waterTop = 0;
+  // Fahrzeuge (THW, Feuerwehr) stehen viermal vor Häusern im Wasser; welche Kombination wo steht, wird jede Runde neu gemischt.
+  // Sandhaufen mit Säcken stehen vor zwei weiteren Häusern (Anteil der Hausbreite).
+  var VEH_SPOT = { '02': 0, '05': 1, '08-02': 2, '10-E': 3 }, SAND_SPOT = { '03': 0.8, '09': 0.3 };
+  var VEH_POOL = [['thw'], ['thw', 'thw'], ['thw', 'feuerwehr'], ['feuerwehr', 'thw'], ['feuerwehr']];
+  var vehMix = VEH_POOL.slice(0, 4), vehAt = [], sandAt = [], hwImgs = {}, hwSpr = null;
+  function mixVehicles() {
+    var p = VEH_POOL.slice();
+    for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), q = p[i]; p[i] = p[j]; p[j] = q; }
+    vehMix = p.slice(0, 4);
+  }
+  function hwImg(name) {
+    if (!hwImgs[name]) { hwImgs[name] = new Image(); hwImgs[name].src = 'img/hochwasser/' + name + '.png'; }
+    return hwImgs[name].naturalWidth ? hwImgs[name] : null;
+  }
+  // Schmuck auf dem Wasser: Ente an der Häuserkante, Treibgut in der Mitte (weit weg von Ullis Bahn)
+  function drawFloaters(ws, t) {
+    if (!hwSpr) hwSpr = { duck: makeSprite(S.SWIM_DUCK), drift: S.DRIFT.map(makeSprite) };
+    var P = C.WORLD_W + 160;
+    var dx = ((Math.floor(120 - scrollX * HOUSE_PARALLAX - t * 4) % (P + 140)) + P + 140) % (P + 140) - 40;
+    bctx.drawImage(hwSpr.duck, dx, ws + 6 - hwSpr.duck.height + (Math.floor(t * 2) % 2));
+    var rows = [[20, 0.8, 30], [33, 0.86, 150], [45, 0.92, 260]];
+    for (var i = 0; i < hwSpr.drift.length; i++) {
+      var im = hwSpr.drift[i], r = rows[i];
+      var x = ((Math.floor(r[2] - scrollX * r[1] - t * 2) % P) + P) % P - 30;
+      bctx.drawImage(im, x, ws + r[0] - im.height + Math.round(Math.sin(t * 1.5 + i * 2)));
+      bctx.fillStyle = waterAt(ws + r[0]); bctx.fillRect(x - 1, ws + r[0] - 2, im.width + 2, 2);   // liegt im Wasser
+      bctx.fillStyle = '#a0b2b6'; bctx.fillRect(x - 1, ws + r[0] - 2, im.width + 2, 1);
+    }
+  }
   function waterAt(y) { return waterCol(Math.min(1, Math.floor((y - waterTop) / 4) * 4 / 120)); }   // Farbe des Wassers in Zeile y
   function waterCol(k) { var a = WATER[0], b = WATER[1]; return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(',') + ')'; }
   function drawWater(top, L) {
@@ -1544,8 +1575,18 @@
       bctx.fillStyle = '#ffd23c'; bctx.fillRect(px - 3, ws - 6, 12, 1);
     }
     pegelAt.length = 0;
+    var sand = hwImg('sandhaufen');
+    if (sand) for (var si = 0; si < sandAt.length; si++) bctx.drawImage(sand, sandAt[si] - (sand.width >> 1), ws + 3 - sand.height);
+    for (var vi = 0; vi < vehAt.length; vi++) {
+      var combo = vehMix[vehAt[vi][1]], imgs = combo.map(hwImg), tw = -4;
+      if (imgs.indexOf(null) >= 0) continue;
+      imgs.forEach(function (im) { tw += im.width + 4; });
+      var vx = vehAt[vi][0] - (tw >> 1);
+      imgs.forEach(function (im) { bctx.drawImage(im, vx, ws + 4 - im.height); vx += im.width + 4; });
+    }
     bctx.fillStyle = waterCol(0); bctx.fillRect(0, ws + 1, C.WORLD_W, 3);   // Wasser vor dem Fuß der Latte
     bctx.fillStyle = '#bed0d0'; bctx.fillRect(0, ws, C.WORLD_W, 1);          // Wasseroberfläche an der Hauskante
+    drawFloaters(ws, t);
   }
   // Was vor der Hauskante steht (Autos in Einfahrten), steht unten im Wasser
   function drawWaterFront(top) {
@@ -1737,7 +1778,7 @@
   }
 
   // ---------- Schleife mit festem Zeitschritt ----------
-  var STEP = 1 / 120, acc = 0, last = 0;
+  var STEP = 1 / 120, acc = 0, last = 0, lastMode = '';
   function frame(now) {
     var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now; acc += dt;
@@ -1749,6 +1790,10 @@
       if (state.mode === 'over') updateDumbbell(STEP);
       updateDrops(STEP);
       acc -= STEP;
+    }
+    if (state.mode !== lastMode) {                     // neue Runde: Fahrzeuge bei Hochwasser neu mischen
+      if ((lastMode === 'ready' || lastMode === 'over') && WORLD_LOOK[currentWorld()].water) mixVehicles();
+      lastMode = state.mode;
     }
     updateParticles(dt, currentWorld());
     updateExplore(dt);

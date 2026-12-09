@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.54 (Testversion)**
+**Stand: Version 2.55 (Testversion)**
 
 ## Spielregeln
 
@@ -54,7 +54,7 @@ Die Welt richtet sich nach dem Datum:
 | Ostern | Palmsonntag bis Ostermontag (statt Frühling) |
 | Sommer | 01.06.–31.08. |
 | Herbst | 01.09.–30.11. |
-| Hochwasser | 22.09.–28.09. (statt Herbst; im Aufbau) |
+| Hochwasser | 22.09.–28.09. (statt Herbst) |
 | Halloween | 15.10.–31.10. (statt Herbst) |
 | Weihnachten | 01.12.–26.12. |
 
@@ -143,7 +143,7 @@ Zusätzlich im Browser:
 | `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
 | `img/haeuser/<Version>/`, `img/hintergrund/` | Häuser und Hintergrund im Spiel (freigestellt, Spielgröße) |
 | `haeuser/`, `haeuser-fruehling/`, `haeuser-herbst/`, `haeuser-halloween/`, `haeuser-winter/`, `haeuser-weihnachten/`, `hintergrund/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
-| `tools/haeuser.py`, `tools/neue_haeuser.py`, `tools/hintergrund.py` | Aufbereitung der Häuser und des Hintergrunds |
+| `tools/haeuser.py`, `tools/neue_haeuser.py`, `tools/hintergrund.py`, `tools/hochwasser.py` | Aufbereitung der Häuser, des Hintergrunds und der Hochwasser-Fahrzeuge (`img/hochwasser/`) |
 | `icons/` | App-Icons (`icon-source.png` = Original, daraus 192/512 und maskable) |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |
 | `tests/bildtest/` | Bildtest aller Welten: `node tests/bildtest/bildtest.js` (Referenzbilder in `referenz/`) |

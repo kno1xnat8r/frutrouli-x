@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '2.54';
+var VERSION = '2.55';
 var CACHE = 'ulli-' + VERSION;
 // Hausbilder, die es wirklich gibt (wie STREET in js/app.js). Nur vorhandene Dateien eintragen:
 // Fehlt eine, scheitert das Speichern fürs Handy komplett und es kommen keine Updates mehr an.
@@ -31,7 +31,7 @@ var ASSETS = [
   return list.concat(HOUSE_FILES[id].map(function (set) { return './img/haeuser/' + set + '/' + id + '.png'; }));
 }, [])).concat(['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'].map(function (w) {
   return './img/hintergrund/' + w + '.png';
-}));
+})).concat(['thw', 'feuerwehr', 'sandhaufen'].map(function (n) { return './img/hochwasser/' + n + '.png'; }));
 
 self.addEventListener('install', function (event) {
   event.waitUntil(

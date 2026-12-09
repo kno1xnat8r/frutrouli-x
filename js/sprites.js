@@ -941,12 +941,54 @@
     '........KKK....'
   ];
 
+  // ---------- Hochwasser-Schmuck (keine Hindernisse) ----------
+  var SWIM_DUCK = [       // schwimmende Ente an der Häuserkante, schaut nach links
+    '..KKK.........',
+    '.KqqqK........',
+    'cKqWqK........',
+    '.KKqqK.KKKKK..',
+    '...KWKKNNLLLKK',
+    '...KNNNNLLLLLK',
+    '....KKKKKKKKK.'
+  ];
+  var CRATE = [           // Holzkiste
+    'KKKKKKKKKKKK',
+    'KAAAAAAAAAAK',
+    'KNNNNNNNNNNK',
+    'KAANAAAANAAK',
+    'KAANAAAANAAK',
+    'KNNNNNNNNNNK',
+    'KAAAAAAAAAAK',
+    'KKKKKKKKKKKK'
+  ];
+  var WELLY = [           // grüner Gummistiefel
+    '.KKKKK....',
+    '.KqqqK....',
+    '.KqqqK....',
+    '.KqqqK....',
+    '.KqqqK....',
+    '.KqqqKKKK.',
+    '.KqqqqqqqK',
+    'KvvvvvvvvK',
+    'KKKKKKKKKK'
+  ];
+  var BALL = [            // rot-weißer Ball
+    '..KKK..',
+    '.KRRWK.',
+    'KRRWWRK',
+    'KWWRRRK',
+    'KWRRRWK',
+    '.KRWWK.',
+    '..KKK..'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
     ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,
     ULLI_BOAT: ULLI_BOAT, PADDLE: PADDLE,
+    SWIM_DUCK: SWIM_DUCK, DRIFT: [CRATE, WELLY, BALL],
     BOAT_KEEL: BOAT.slice().reverse(),           // gekentert: Kiel nach oben
     HEAD_SWIM: HEAD_HIT.slice(0, 15),            // nur der Kopf schaut aus dem Wasser
     WAVER: WAVER,
