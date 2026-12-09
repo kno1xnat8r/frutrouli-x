@@ -914,31 +914,37 @@
     '..pppPpp..pppp..ppPppp....',
     'PPPPPPPPPPPPPPPPPPPPPPPPPP'
   ];
-  // Stockente (fliegend), schaut nach links, Flügel oben
+  // Stockente (fliegend, 20 × 13), schaut nach links, Flügel oben; heller Körper, grüner Kopf, blaues Flügelfeld: hebt sich vom dunklen Wasser ab, über dem sie fliegt
   var DUCK1 = [
-    '........KK.....',
-    '.......KLLK....',
-    '......KLGGK....',
-    '.KKK.KLGGK.....',
-    'KqqqKKLGGKKKK..',
-    'cKqqWKNNLLLLLKK',
-    '.KKKWNNNLLLLLGK',
-    '....KKNNLLLLKK.',
-    '......KKKKKK...',
-    '...............'
+    '...........KKK......',
+    '..........KWWJK.....',
+    '.........KLLJJK.....',
+    '........KLLGGK......',
+    '..KKK..KLLGGK.......',
+    '.KgqqK.KLGGK........',
+    'cKqqqKKLGGKKKKKK....',
+    'ccKqqWWNNLLLLLLLKK..',
+    '..KKKWNNNLLLLLLLLGK.',
+    '.....KNNNLLLLLLLKK..',
+    '......KKKKKKKKKKK...',
+    '...........KccK.....',
+    '....................'
   ];
   // Flügel unten
   var DUCK2 = [
-    '...............',
-    '...............',
-    '...............',
-    '.KKK...........',
-    'KqqqK.KKKKKK...',
-    'cKqqWKNNLLLLLKK',
-    '.KKKWNNLGGLLLGK',
-    '....KKNKLGGKKK.',
-    '......KKLGGK...',
-    '........KKK....'
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '..KKK...............',
+    '.KgqqK..............',
+    'cKqqqK.KKKKKKKKK....',
+    'ccKqqWWNNLLLLLLLKK..',
+    '..KKKWNNNLGGLLLLLGK.',
+    '.....KNNKLLGGKKKKK..',
+    '........KLLJJK......',
+    '.........KWWJK......',
+    '..........KKK.......'
   ];
 
   // ---------- Hochwasser-Schmuck (keine Hindernisse) ----------

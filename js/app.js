@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.56';
+  var VERSION = '2.57';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1528,7 +1528,12 @@
   }
   // Schmuck auf dem Wasser: Schwan an der Häuserkante, Treibgut in der Mitte (weit weg von Ullis Bahn)
   function drawFloaters(ws, t) {
-    if (!hwSpr) hwSpr = { swan: makeSprite(S.SWAN), drift: S.DRIFT.map(makeSprite) };
+    if (!hwSpr) hwSpr = { swan: makeSprite(S.SWAN), drift: S.DRIFT.map(function (rows) {
+      // Treibgut wirkt ausgegraut, wie hinter einem Schleier aus Wasser: lenkt nicht von den Hindernissen ab
+      var c = makeSprite(rows), x = c.getContext('2d');
+      x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.75; x.fillStyle = waterCol(0.1); x.fillRect(0, 0, c.width, c.height);
+      return c;
+    }) };
     var P = C.WORLD_W + 160;
     var dx = ((Math.floor(120 - scrollX * HOUSE_PARALLAX - t * 4) % (P + 140)) + P + 140) % (P + 140) - 40;
     bctx.drawImage(hwSpr.swan, dx, ws + 7 - hwSpr.swan.height + (Math.floor(t * 2) % 2));
@@ -1587,11 +1592,11 @@
     }
     bctx.fillStyle = waterCol(0); bctx.fillRect(0, ws + 1, C.WORLD_W, 3);   // Wasser vor dem Fuß der Latte
     bctx.fillStyle = '#bed0d0'; bctx.fillRect(0, ws, C.WORLD_W, 1);          // Wasseroberfläche an der Hauskante
-    drawFloaters(ws, t);
   }
   // Was vor der Hauskante steht (Autos in Einfahrten), steht unten im Wasser
   function drawWaterFront(top) {
     bctx.globalAlpha = 0.75; bctx.fillStyle = waterCol(0.1); bctx.fillRect(0, top + 3, C.WORLD_W, 6); bctx.globalAlpha = 1;
+    drawFloaters(top - 4, performance.now() / 1000);   // danach: Schwan und Treibgut nicht doppelt abgeblasst
   }
 
   // Hochwasser: Ulli im Schlauchboot (Bild 34 breit), sitzt 3 Pixel tief im Wasser. Die Trefferzone bleibt dieselbe wie
