@@ -79,6 +79,8 @@
     }
     Object.keys(S.ULLI).forEach(function (k) { check('Ulli ' + k, S.ULLI[k]); });
     check('Hantel', S.DUMBBELL);
+    Object.keys(S.ULLI_BOAT).forEach(function (k) { check('Ulli im Boot ' + k, S.ULLI_BOAT[k]); });
+    check('Ruder', S.PADDLE);
     ['low', 'high', 'fly'].forEach(function (k) { S.OBSTACLES[k].forEach(function (r, i) { check(k + i, r); }); });
   });
   test('Palette: kein Farbbuchstabe ist doppelt vergeben', function () {

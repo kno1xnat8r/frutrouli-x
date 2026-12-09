@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.52';
+  var VERSION = '2.53';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -55,6 +55,9 @@
     run1: makeSprite(S.ULLI.run1), run2: makeSprite(S.ULLI.run2),
     jump: makeSprite(S.ULLI.jump), hit: makeSprite(S.ULLI.hit),
     dumb: makeSprite(S.DUMBBELL), dumbFlat: makeSprite(rotate(S.DUMBBELL)),
+    boat1: makeSprite(S.ULLI_BOAT.row1), boat2: makeSprite(S.ULLI_BOAT.row2), boatHit: makeSprite(S.ULLI_BOAT.hit),
+    paddle: makeSprite(S.PADDLE), paddleFlat: makeSprite(rotate(S.PADDLE)),
+    keel: makeSprite(S.BOAT_KEEL), swimHead: makeSprite(S.HEAD_SWIM),
   };
   SPR_ALL = SPR; SPR_XMAS_ALL = {};
   for (var sk in SPR) SPR_XMAS_ALL[sk] = SPR_XMAS[sk] || SPR[sk];
@@ -1224,10 +1227,11 @@
         fall = null;
         if (state.hitKind === 'low' && lowOwn && w === 'herbst') fall = { kind: 'splash' };
         if (state.hitKind === 'low' && lowOwn && w === 'winter') fall = { kind: 'ice' };
-        if (fall && fall.kind === 'splash') {
+        if (WORLD_LOOK[w].water) fall = { kind: 'boat' };   // Hochwasser: bei jedem Zusammenstoß kentert das Boot
+        if (fall && (fall.kind === 'splash' || fall.kind === 'boat')) {
           SFX.splash();
           for (var d = 0; d < 16; d++) drops.push({
-            x: C.ULLI_X + 14 + (Math.random() * 16 - 4), y: GROUND - 2, vx: (Math.random() * 2 - 1) * 70 + 20,
+            x: C.ULLI_X + 14 + (Math.random() * 16 - 4), y: GROUND - 2 - (fall.kind === 'boat' ? Math.round(state.y) : 0), vx: (Math.random() * 2 - 1) * 70 + 20,
             vy: -(80 + Math.random() * 120), col: Math.random() < 0.4 ? '#e8f6ff' : '#5f86aa', life: 0.9
           });
         } else if (fall && fall.kind === 'ice') {
@@ -1259,6 +1263,7 @@
       d.vy -= C.GRAVITY * dt; d.y += d.vy * dt; d.x += d.vx * dt;
       if (d.y <= 0) {
         d.y = 0;
+        if (WORLD_LOOK[currentWorld()].water) { d.landed = true; d.vy = 0; d.bounces = 1; return; }   // Ruder schwimmt
         if (d.bounces === 0) SFX.clank();
         if (d.bounces < 1) { d.vy = 120; d.bounces++; } else { d.landed = true; d.vy = 0; }
       }
@@ -1504,10 +1509,11 @@
   // ---------- Hochwasser ----------
   // Wasser von der Hauskante bis unten, nach unten dunkler, mit wenigen ruhigen Wellenstrichen.
   // Die Häuser stehen 4 Pixel tief im Wasser, davor liegen drei Lagen Sandsäcke.
-  var WATER = [[107, 127, 134], [77, 92, 104]], pegelAt = [];
+  var WATER = [[107, 127, 134], [77, 92, 104]], pegelAt = [], waterTop = 0;
+  function waterAt(y) { return waterCol(Math.min(1, Math.floor((y - waterTop) / 4) * 4 / 120)); }   // Farbe des Wassers in Zeile y
   function waterCol(k) { var a = WATER[0], b = WATER[1]; return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(',') + ')'; }
   function drawWater(top, L) {
-    var ws = top - 4, t = performance.now() / 1000;
+    var ws = waterTop = top - 4, t = performance.now() / 1000;
     for (var y = ws; y < VIEW_H; y += 4) { bctx.fillStyle = waterCol(Math.min(1, (y - ws) / 120)); bctx.fillRect(0, y, C.WORLD_W, 4); }
     // Wellenstriche: je Reihe eigener Abstand, weiter vorn schneller (Tiefe), ziehen langsam nach links
     for (var r = 0, wy = ws + 8; wy < VIEW_H; r++, wy += 16) {
@@ -1546,7 +1552,41 @@
     bctx.globalAlpha = 0.75; bctx.fillStyle = waterCol(0.1); bctx.fillRect(0, top + 3, C.WORLD_W, 6); bctx.globalAlpha = 1;
   }
 
+  // Hochwasser: Ulli im Schlauchboot. Das Bild ist 34 breit (Ulli wie beim Laufen, Boot ragt 4 Pixel nach hinten)
+  // und sitzt 3 Pixel tief im Wasser; die Trefferzone bleibt dieselbe wie beim Laufen.
+  function drawBoatUlli() {
+    var spr, y = Math.round(state.y);
+    if (state.mode === 'over') spr = SPR_ALL.boatHit;
+    else if (!state.grounded) spr = SPR_ALL.boat2;
+    else if (state.mode === 'ready') spr = SPR_ALL.boat1;
+    else spr = Math.floor(state.dist / 24) % 2 ? SPR_ALL.boat2 : SPR_ALL.boat1;
+    var x = C.ULLI_X - 4, bottom = GROUND + 3 - y;
+    if (state.mode === 'over' && fall) {
+      // Kentern: erst kippt das Boot nach hinten, dann treibt es kieloben, und Ulli schaut daneben aus dem Wasser
+      var t = state.overT;
+      if (t < 0.25) {
+        var k = t / 0.25;
+        bctx.save();
+        bctx.translate(x + 4, bottom - 1);
+        bctx.rotate(-k * 0.9);
+        bctx.drawImage(spr, -4, -spr.height + 1);
+        bctx.restore();
+      } else {
+        var bob = Math.round(Math.sin(t * 3) * 1);
+        bctx.drawImage(SPR_ALL.keel, x + 16, GROUND + 2 - SPR_ALL.keel.height + bob);
+        bctx.drawImage(SPR_ALL.swimHead, x - 10, GROUND - SPR_ALL.swimHead.height - bob);
+      }
+      bottom = GROUND + 3;
+    } else bctx.drawImage(spr, x, bottom - spr.height);
+    // Wasser vor dem Bootsboden (nur, wenn das Boot auf dem Wasser liegt)
+    if (bottom >= GROUND) {
+      for (var wy = GROUND - 1; wy < GROUND + 3; wy++) { bctx.fillStyle = waterAt(wy); bctx.fillRect(x - 2, wy, 40, 1); }
+      bctx.fillStyle = '#a0b2b6'; bctx.fillRect(x - 2, GROUND - 1, 40, 1);
+    }
+  }
+
   function drawUlli() {
+    if (WORLD_LOOK[currentWorld()].water) { drawBoatUlli(); return; }
     var spr, bob = 0, SPR = currentWorld() === 'weihnachten' ? SPR_XMAS_ALL : SPR_ALL; // an Weihnachten mit Mütze
     if (state.mode === 'over') spr = SPR.hit;
     else if (!state.grounded) spr = SPR.jump;
@@ -1598,7 +1638,8 @@
 
   function drawDumbbell() {
     if (!dumbbell) return;
-    var img = dumbbell.landed || dumbbell.bounces > 0 ? SPR.dumbFlat : SPR.dumb;
+    var wet = WORLD_LOOK[currentWorld()].water, flat = dumbbell.landed || dumbbell.bounces > 0;
+    var img = wet ? (flat ? SPR.paddleFlat : SPR.paddle) : (flat ? SPR.dumbFlat : SPR.dumb);
     bctx.drawImage(img, Math.round(dumbbell.x), GROUND - Math.round(dumbbell.y) - img.height);
   }
 

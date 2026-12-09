@@ -37,7 +37,10 @@
     e: '#f48c8c', // Hase rosa
     E: '#dc6473', // Hase rosa dunkel
     g: '#5ac05a', // Gießkanne hell
-    v: '#1e6a2e'  // Gießkanne dunkel
+    v: '#1e6a2e', // Gießkanne dunkel
+    u: '#e24a28', // Schlauchboot rot-orange
+    U: '#a8281c', // Schlauchboot dunkel
+    o: '#ff8a48'  // Schlauchboot Glanz
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -157,6 +160,59 @@
     });
   }
   var ULLI_XMAS = { run1: withHat(ULLI.run1), run2: withHat(ULLI.run2), jump: withHat(ULLI.jump), hit: withHat(ULLI.hit) };
+
+  // ---------- Hochwasser: Ulli im Schlauchboot (34 × 37) ----------
+  // Kopf und Oberkörper wie beim Laufen (ohne Hantel), das Boot ersetzt die Beine. Der Bootsrand liegt direkt
+  // unter dem Oberkörper. Statt der Hantel hält Ulli ein Ruder (Stiel 2 Pixel, Blatt 4 × 9).
+  var BOAT = [
+    '............................KKK...',
+    '..KKKK.....................KoouK..',
+    '..K..K.....................KoouuK.',
+    '.KKKKKKKKKKKKKKKKKKKKKKKKKKKKouuuK',
+    'KooooooooooooooooooooooooooooouuUK',
+    'KouGGuuuuuuuuuGGGuuuuuuuuuGGuuuUK.',
+    'KuuuwwuuuuuwwwwuuuuuuwwwwuuuuuuUK.',
+    'KUuuuuwwwwuuuuuuwwwwuuuuuuuuuuUUK.',
+    '.KDDDDDDDDDDDDDDDDDDDDDDDDDDDDDK..',
+    '..KKKKKKKKKKKKKKKKKKKKKKKKKKKKK...'
+  ];
+  function boatFrame(upper, paddle) {
+    var c = [], y, x;
+    for (y = 0; y < 37; y++) { c.push([]); for (x = 0; x < 34; x++) c[y].push('.'); }
+    function put(rows, dx, dy) {
+      rows.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (r[i] !== '.' && c[j + dy] && j + dy < 37) c[j + dy][i + dx] = r[i]; });
+    }
+    function line(x0, y0, x1, y1, ch) {
+      var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (var i = 0; i <= n; i++) {
+        var px = Math.round(x0 + (x1 - x0) * i / n), py = Math.round(y0 + (y1 - y0) * i / n);
+        if (py >= 0 && py < 37 && px >= 0 && px < 34) c[py][px] = ch;
+      }
+    }
+    put(upper, 4, 3);
+    put(BOAT, 0, 27);
+    if (paddle) {
+      line(paddle[0], paddle[1], paddle[2], paddle[3], 'N'); line(paddle[0] + 1, paddle[1], paddle[2] + 1, paddle[3], 'M');
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -2; dx <= 1; dx++) {
+        y = paddle[3] + dy; x = paddle[2] + dx;
+        if (y >= 0 && y < 37 && x >= 0 && x < 34) c[y][x] = (dx === -2 || dx === 1 || Math.abs(dy) === 4) ? 'K' : 'A';
+      }
+    }
+    return c.map(function (r) { return r.join(''); });
+  }
+  var PADDLE = [          // fliegt beim Kentern weg wie sonst die Hantel
+    '..KK..',
+    '.KAAK.',
+    '.KNMK.', '.KNMK.', '.KNMK.', '.KNMK.', '.KNMK.', '.KNMK.', '.KNMK.', '.KNMK.',
+    'KKKKKK',
+    'KAAAAK', 'KAAAAK', 'KAAAAK', 'KAAAAK', 'KAAAAK', 'KAAAAK', 'KAAAAK',
+    'KKKKKK'
+  ];
+  var ULLI_BOAT = {
+    row1: boatFrame(withoutDumbbell(HEAD.concat(BODY)), [9, 24, 3, 33]),   // Blatt im Wasser
+    row2: boatFrame(withoutDumbbell(HEAD.concat(BODY)), [9, 24, 5, 24]),   // Blatt gehoben (auch beim Sprung)
+    hit: boatFrame(withoutDumbbell(HEAD_HIT.concat(BODY)), null)          // ohne Ruder, es fliegt weg
+  };
 
   var DUMBBELL = [
     '.KKKK.',
@@ -820,6 +876,9 @@
     ULLI: ULLI,
     ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,
+    ULLI_BOAT: ULLI_BOAT, PADDLE: PADDLE,
+    BOAT_KEEL: BOAT.slice().reverse(),           // gekentert: Kiel nach oben
+    HEAD_SWIM: HEAD_HIT.slice(0, 15),            // nur der Kopf schaut aus dem Wasser
     WAVER: WAVER,
     SANTA: SANTA, VAMPIRE: VAMPIRE,
     WAVER_XMAS: WAVER_XMAS,
