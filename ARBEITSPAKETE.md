@@ -6,6 +6,7 @@ Stand: 09.12.2026 · aktuelle Version: 2.57 · kein Zeitdruck, Übergabe zurück
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Bildtest mit Hochwasser | Hochwasser-Welt in den Bildtest aufgenommen (am Ende der Liste, damit die anderen Welten gleich bleiben): 8 Welten × 20 = 160 Bilder; die 140 bisherigen Referenzbilder unverändert | Test |
 | Hochwasser: Ente größer, Treibgut blass | Fliegende Stockente größer (20 × 13 statt 15 × 10), heller Körper, grüner Kopf, blaues Flügelfeld, orange Füße: hebt sich vom Wasser ab, über dem sie fliegt. Treibgut (Kiste, Gummistiefel, Ball) einheitlich ausgegraut wie hinter einem Wasserschleier | 2.57 |
 | Hochwasser: Bug zählt, Schwan | Boot 5 Pixel weiter hinten gezeichnet: Die Trefferzone (unverändert, Fairness und Reaktionszeit gleich) reicht jetzt bis 3 Pixel vor die Bugspitze; hinten zählen Heck und Rücken weiterhin nicht. Schwimmende Ente durch einen **Schwan** ersetzt (Verwechslung mit der fliegenden Ente). Gummistiefel und Ball treiben höher (knapp unter der Kiste), der Schwan bleibt am höchsten | 2.56 |
 | Hochwasser-Welt, Schritt 4 von 4 | Schmuck: THW-Wagen und Feuerwehrauto viermal vor Häusern im Wasser (02, 05, 08-02, 10-E), Kombination jede Runde neu gemischt (aus THW / 2× THW / THW + Feuerwehr / Feuerwehr + THW / Feuerwehr); Sandhaufen vor 03 und 09; schwimmende Ente an der Häuserkante; Treibgut (Kiste, Gummistiefel, Ball) in der Mitte des Wassers. Bilder mit `python3 tools/hochwasser.py` aus `hochwasser-welt/` nach `img/hochwasser/` | 2.55 |

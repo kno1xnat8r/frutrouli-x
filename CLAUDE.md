@@ -10,7 +10,7 @@ Stand: 09.12.2026 · Version 2.57 · Projektbeschreibung in `README.md`, Aufgabe
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
 6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an.
-7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 36/36) und `node tests/bildtest/bildtest.js` (140 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
+7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 36/36) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
 ## Vorhaben: Panorama-Druck (Weihnachten)
@@ -41,7 +41,7 @@ Stand: 09.12.2026 · Version 2.57 · Projektbeschreibung in `README.md`, Aufgabe
 
 ## Automatischer Bildtest (eingerichtet am 05.12.2026)
 
-**Benutzung:** `node tests/bildtest/bildtest.js` vergleicht, `--neu` schreibt die Referenzbilder neu (nur nach Freigabe). Referenzen in `tests/bildtest/referenz/` (7 Welten × 20 Abschnitte), Abweichungen landen als Bild (Referenz | jetzt | Unterschied in Pink) in `tests/bildtest/ergebnis/` (nicht im Repo). Kein Webserver nötig, Zeit und Zufall eingefroren, Kamera über „Erkunden“ mit Fingerwischen. Die Zeile mit der Versionsnummer wird nicht verglichen. Sicherung der Referenzbilder von 2.41 (11 Häuser) in `tests/bildtest/referenz-2.41/`. **Bekannte Schwäche:** Selten weichen nur fallende Blätter oder Schneeflocken am Himmel ab (Zeitmessung bei langsamem Rechner, z. B. am 08.12.2026 einmal 29 Bilder). Dann den Test noch einmal laufen lassen; erst wenn Häuser oder Gegenstände abweichen, ist etwas kaputt. **Wenn die Straße länger wird (weitere Häuser), `ABSCHNITTE` im Skript erhöhen.**
+**Benutzung:** `node tests/bildtest/bildtest.js` vergleicht, `--neu` schreibt die Referenzbilder neu (nur nach Freigabe). Referenzen in `tests/bildtest/referenz/` (8 Welten × 20 Abschnitte, Hochwasser seit 09.12.2026), Abweichungen landen als Bild (Referenz | jetzt | Unterschied in Pink) in `tests/bildtest/ergebnis/` (nicht im Repo). Kein Webserver nötig, Zeit und Zufall eingefroren, Kamera über „Erkunden“ mit Fingerwischen. Die Zeile mit der Versionsnummer wird nicht verglichen. Sicherung der Referenzbilder von 2.41 (11 Häuser) in `tests/bildtest/referenz-2.41/`. **Bekannte Schwäche:** Selten weichen nur fallende Blätter oder Schneeflocken am Himmel ab (Zeitmessung bei langsamem Rechner, z. B. am 08.12.2026 einmal 29 Bilder). Dann den Test noch einmal laufen lassen; erst wenn Häuser oder Gegenstände abweichen, ist etwas kaputt. **Wenn die Straße länger wird (weitere Häuser), `ABSCHNITTE` im Skript erhöhen.** **Neue Welten in `WELTEN` immer hinten anhängen:** Der eingefrorene Zufall läuft über alle Welten weiter; eine Welt in der Mitte verändert die Bilder aller folgenden Welten. Danach `--neu` und prüfen, dass `git status` nur die neuen Bilder zeigt.
 
 ### Ursprüngliche Beschreibung
 
