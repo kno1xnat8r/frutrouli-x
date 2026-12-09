@@ -278,6 +278,15 @@
     eq(G.worldFor(d(2027, 3, 30)), 'fruehling');
   });
 
+  test('Hochwasser 22.09. bis 28.09.', function () {
+    eq(G.worldFor(d(2027, 9, 21)), 'herbst');
+    eq(G.worldFor(d(2027, 9, 22)), 'hochwasser');
+    eq(G.worldFor(d(2027, 9, 28)), 'hochwasser');
+    eq(G.worldFor(d(2027, 9, 29)), 'herbst');
+    eq(G.daysUntilNextWorld(d(2027, 9, 21)), 1, 'morgen Hochwasser');
+    eq(G.daysUntilNextWorld(d(2027, 9, 28)), 1, 'morgen wieder Herbst');
+  });
+
   test('Tage bis zur nächsten Welt', function () {
     eq(G.daysUntilNextWorld(d(2026, 12, 2)), 25, '02.12. → Winter ab 27.12.');
     eq(G.daysUntilNextWorld(d(2026, 12, 26)), 1, 'letzter Weihnachtstag');

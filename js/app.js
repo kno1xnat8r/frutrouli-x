@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.51';
+  var VERSION = '2.52';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -76,6 +76,8 @@
     ostern:      { name: 'OSTERN',      sky: ['#f4f8ff', '#dcefff', '#c9e6ff'], far: '#c4e6ae', near: '#a6d890', grass: '#72c25c', dirt: '#9a6a3a', dirt2: '#84592e', fx: 'petals', fxCol: ['#fff2a0', '#ffd0f0'] , walk: '#c4bfb6', joint: '#a8a39a', road: '#62606a', mark: '#ece8e0', night: 0 , tree: { kind: 'leaf', c: ['#fff0f6', '#f8c8dc', '#6aa84f'] } , lawn: ['#90cc66', '#6ea84e'] , set: 'fruehling' },
     sommer:      { name: 'SOMMER',      sky: ['#a4daf8', '#7fc8f4', '#5fb8f0'], far: '#3a8fd0', near: '#ecd590', grass: '#f0d890', dirt: '#d8b868', dirt2: '#c8a656', fx: 'sun', fxCol: ['#fff4b0'] , walk: '#cfc9bd', joint: '#b3ada1', road: '#5e5c64', mark: '#f0ece2', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#7cb85a', '#5f9c44'] , set: 'sommer' },
     herbst:      { name: 'HERBST',      sky: ['#f9e2c0', '#f6d4a4', '#f2c48a'], far: '#d08848', near: '#b06a34', grass: '#9a6a2a', dirt: '#6e4420', dirt2: '#5a3618', fx: 'leaves', fxCol: ['#d8642a', '#e8a030', '#b84020'] , walk: '#b5aea2', joint: '#978f83', road: '#57545c', mark: '#e0dacf', night: 0, litter: ['#d8642a', '#e8a030', '#b84020'] , tree: { kind: 'leaf', c: ['#f4b040', '#e0702a', '#a8401c'] } , lawn: ['#a8a858', '#86803e'] , set: 'herbst' },
+    // Hochwasser: Herbsthäuser im Regen, grauer Himmel, statt Rasen, Gehweg und Straße nur Wasser (water)
+    hochwasser:  { name: 'HOCHWASSER',  sky: ['#f9e2c0', '#f6d4a4', '#f2c48a'], far: '#d08848', near: '#b06a34', grass: '#9a6a2a', dirt: '#6e4420', dirt2: '#5a3618', fx: 'rain', fxCol: ['#dce6ee'] , walk: '#b5aea2', joint: '#978f83', road: '#57545c', mark: '#e0dacf', night: 0 , tree: { kind: 'leaf', c: ['#f4b040', '#e0702a', '#a8401c'] } , lawn: ['#a8a858', '#86803e'] , set: 'herbst', water: true },
     halloween:   { name: 'HALLOWEEN',   sky: ['#4a2e5a', '#3a2450', '#2a1a40'], far: '#2c1e44', near: '#1e1430', grass: '#4a3a5e', dirt: '#2a1e38', dirt2: '#22182e', fx: 'moon', fxCol: ['#fff0b8'] , walk: '#6a6478', joint: '#544e62', road: '#2e2a38', mark: '#8a8498', night: 0.5 , tree: { kind: 'bare', c: ['#9a8aac'], thick: true }, lit: ['#ffb040', '#e07818'] , lawn: ['#3e4a3a', '#2e382c'] , set: 'halloween' },
     winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' }, set: 'winter' , lawn: ['#e6eef6', '#c8d4e2'] },
     weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] }
@@ -830,7 +832,7 @@
     bctx.globalAlpha = 1;
   }  // ---------- Ferne Landschaft hinter den Häusern (Hintergrund von ChatGPT) ----------
   // Datei je Welt (Ostern nutzt Frühling); null = kein Hintergrund. Läuft mit 30 % der Geschwindigkeit, steht auf der Hauskante.
-  var FAR_FOR = { fruehling: 'fruehling', ostern: 'fruehling', sommer: 'sommer', herbst: 'herbst', halloween: 'halloween', winter: 'winter', weihnachten: 'weihnachten' };
+  var FAR_FOR = { fruehling: 'fruehling', ostern: 'fruehling', sommer: 'sommer', herbst: 'herbst', hochwasser: 'herbst', halloween: 'halloween', winter: 'winter', weihnachten: 'weihnachten' };
   var FAR_PARALLAX = 0.3, farImgs = {};
   function farImage(w) {
     var f = FAR_FOR[w];
@@ -1275,12 +1277,18 @@
         s: fx === 'snow' ? (Math.random() < 0.3 ? 2 : 1) : 2
       });
     }
+    if (fx === 'rain') {                              // Regen: schnelle, schräge Striche (1 × 4 Pixel), ohne Schaukeln
+      for (var rn = Math.random() < (90 * dt) % 1 ? Math.ceil(90 * dt) : Math.floor(90 * dt); rn > 0; rn--) particles.push({
+        x: Math.random() * (C.WORLD_W + 80), y: -6 - Math.random() * 20, vy: 170 + Math.random() * 40, vx: -40,
+        ph: 0, col: L.fxCol[0], s: 1, l: 4, rain: true
+      });
+    }
     var run = state.mode === 'running' ? state.speed * 0.3 : 0;
     for (var i = particles.length - 1; i >= 0; i--) {
       var p = particles[i];
       p.ph += dt * 2;
-      p.x += (p.vx - run + Math.sin(p.ph) * 8) * dt; p.y += p.vy * dt;
-      if (p.y > GROUND || p.x < -6) particles.splice(i, 1);
+      p.x += (p.vx - run + (p.rain ? 0 : Math.sin(p.ph) * 8)) * dt; p.y += p.vy * dt;
+      if (p.y > (p.rain ? p.end || (p.end = GROUND - 56 + Math.random() * 90) : GROUND) || p.x < -6) particles.splice(i, 1);
     }
   }
 
@@ -1293,6 +1301,7 @@
     if (L.fx === 'sun') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(150, safeTop + 40, 18, 18); bctx.fillRect(148, safeTop + 42, 22, 14); bctx.fillRect(152, safeTop + 38, 14, 22); }
     if (L.fx === 'moon') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(152, safeTop + 40, 16, 16); bctx.fillRect(150, safeTop + 42, 20, 12); bctx.fillStyle = L.sky[0]; bctx.fillRect(160, safeTop + 38, 12, 14); }
     drawFarLand(w);
+    if (L.water) { bctx.fillStyle = 'rgba(150, 158, 162, 0.55)'; bctx.fillRect(0, 0, C.WORLD_W, GROUND - 56); }   // Regenwetter: Himmel und Ferne grau verhangen (gleiche Farben wie Herbst darunter)
     if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; for (var s = 0; s < 18; s++) bctx.fillRect((s * 53) % C.WORLD_W, safeTop + 20 + (s * 37) % 120, 1, 1); }
     // Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter Rasen, dahinter die Häuser.
     var WALKH = 30, GRASS = 28; // Rasen so breit, dass die Bienen davor fliegen und nicht vor den Häusern
@@ -1387,10 +1396,11 @@
     bctx = main;
     bctx.drawImage(layer, 0, 0);
     bctx.globalAlpha = 1;
-    signsAt.forEach(function (q) { bctx.drawImage(q[0], q[1], top - q[0].height); });
+    signsAt.forEach(function (q) { bctx.drawImage(q[0], q[1], top - q[0].height); if (L.water) pegelAt.push(q[1] + q[0].width + 6); });
     signsAt.length = 0;
-    // Rasenstreifen zwischen Häusern und Gehweg
-    {
+    // Rasenstreifen zwischen Häusern und Gehweg (bei Hochwasser: Wasser, siehe drawWater)
+    if (L.water) drawWater(top, L);
+    else {
       var gc = L.lawn;
       bctx.fillStyle = gc[0]; bctx.fillRect(0, top, C.WORLD_W, GRASS);
       bctx.fillStyle = gc[1];
@@ -1454,6 +1464,7 @@
       bctx.drawImage(car, carsAt[ci][0], top + 8 - car.height);
     }
     // Winkende Frau steht im Vorgarten vor Haus 3 (vor dem Haus, hinter Ullis Gehweg)
+    if (L.water) wavers.length = 0;                     // bei Hochwasser treibt Betzi als Hindernis im Schwimmring
     var wf = Math.floor(performance.now() / 380) % 2, wx = w === 'weihnachten';
     var wset = wx ? (L.night >= 0.4 ? WAVER_XMAS_NIGHT : WAVER_XMAS_SPR) : (L.night >= 0.4 ? WAVER_NIGHT : WAVER_SPR);
     for (var wi = 0; wi < wavers.length; wi++) bctx.drawImage(wset[wf], wavers[wi], top + 5 - wset[wf].height);
@@ -1466,6 +1477,7 @@
       }
     }
 
+    if (L.water) { drawWaterFront(top); return; }
     // Gehweg mit Pflaster, Bordstein, Straße
     var gx = ((Math.floor(scrollX) % 16) + 16) % 16;
     bctx.fillStyle = L.walk; bctx.fillRect(0, walkTop, C.WORLD_W, WALKH);
@@ -1487,6 +1499,51 @@
     bctx.fillStyle = L.mark;
     var mx = ((Math.floor(scrollX) % 40) + 40) % 40;
     for (var x2 = -mx; x2 < C.WORLD_W; x2 += 40) bctx.fillRect(x2, walkTop + WALKH + 36, 20, 2); // Mittelstreifen
+  }
+
+  // ---------- Hochwasser ----------
+  // Wasser von der Hauskante bis unten, nach unten dunkler, mit wenigen ruhigen Wellenstrichen.
+  // Die Häuser stehen 4 Pixel tief im Wasser, davor liegen drei Lagen Sandsäcke.
+  var WATER = [[107, 127, 134], [77, 92, 104]], pegelAt = [];
+  function waterCol(k) { var a = WATER[0], b = WATER[1]; return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(',') + ')'; }
+  function drawWater(top, L) {
+    var ws = top - 4, t = performance.now() / 1000;
+    for (var y = ws; y < VIEW_H; y += 4) { bctx.fillStyle = waterCol(Math.min(1, (y - ws) / 120)); bctx.fillRect(0, y, C.WORLD_W, 4); }
+    // Wellenstriche: je Reihe eigener Abstand, weiter vorn schneller (Tiefe), ziehen langsam nach links
+    for (var r = 0, wy = ws + 8; wy < VIEW_H; r++, wy += 16) {
+      var sp = 0.55 + Math.min(1, (wy - ws) / 70) * 0.45;
+      var off = ((Math.floor(scrollX * sp + t * 4 + r * 29) % 61) + 61) % 61;
+      for (var x = -off - 61; x < C.WORLD_W; x += 61) {
+        bctx.fillStyle = '#8ca0a6'; bctx.fillRect(x, wy, 10, 1);
+        bctx.fillStyle = '#a0b2b6'; bctx.fillRect(x + 2, wy - 1, 5, 1);
+      }
+    }
+    // Sandsäcke vor den Häusern (bewegen sich mit den Häusern)
+    var so = ((Math.floor(scrollX * HOUSE_PARALLAX)) % 7 + 7) % 7;
+    for (var row = 0; row < 3; row++) {
+      var sy = ws - 5 - row * 4, sh = row % 2 ? 3 : 0;
+      for (var sx = -so - 7 + sh; sx < C.WORLD_W; sx += 7) {
+        bctx.fillStyle = '#7a6440'; bctx.fillRect(sx + 1, sy, 5, 5); bctx.fillRect(sx, sy + 1, 7, 3);
+        bctx.fillStyle = '#c9b48a'; bctx.fillRect(sx + 1, sy + 1, 5, 3);
+        bctx.fillStyle = '#ddcca4'; bctx.fillRect(sx + 2, sy + 1, 2, 1);
+      }
+    }
+    // Pegellatte rechts neben dem Straßenschild: rot-weiß, mit Strichen und gelber Hochwassermarke
+    for (var pi = 0; pi < pegelAt.length; pi++) {
+      var px = pegelAt[pi], py = ws - 30;
+      bctx.fillStyle = '#141018'; bctx.fillRect(px, py, 5, 33);
+      bctx.fillStyle = '#ffffff'; bctx.fillRect(px + 1, py + 1, 3, 32);
+      bctx.fillStyle = '#e21c2c'; for (var m = 0; m < 30; m += 6) bctx.fillRect(px + 1, py + 1 + m, 3, 3);
+      bctx.fillStyle = '#141018'; for (var m2 = 0; m2 < 30; m2 += 3) bctx.fillRect(px + 5, py + m2, m2 % 6 ? 1 : 2, 1);
+      bctx.fillStyle = '#ffd23c'; bctx.fillRect(px - 3, ws - 6, 12, 1);
+    }
+    pegelAt.length = 0;
+    bctx.fillStyle = waterCol(0); bctx.fillRect(0, ws + 1, C.WORLD_W, 3);   // Wasser vor dem Fuß der Latte
+    bctx.fillStyle = '#bed0d0'; bctx.fillRect(0, ws, C.WORLD_W, 1);          // Wasseroberfläche an der Hauskante
+  }
+  // Was vor der Hauskante steht (Autos in Einfahrten), steht unten im Wasser
+  function drawWaterFront(top) {
+    bctx.globalAlpha = 0.75; bctx.fillStyle = waterCol(0.1); bctx.fillRect(0, top + 3, C.WORLD_W, 6); bctx.globalAlpha = 1;
   }
 
   function drawUlli() {
@@ -1631,7 +1688,7 @@
       drawDrops();
       drawUlli();
     }
-    for (var i = 0; i < particles.length; i++) { var p = particles[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }
+    for (var i = 0; i < particles.length; i++) { var p = particles[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.l || p.s); }
     if (DEBUG) drawDebug();
     drawHud(w);
     uctx.drawImage(buf, 0, 0, up.width, up.height);

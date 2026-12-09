@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.51 (Testversion)**
+**Stand: Version 2.52 (Testversion)**
 
 ## Spielregeln
 
@@ -54,6 +54,7 @@ Die Welt richtet sich nach dem Datum:
 | Ostern | Palmsonntag bis Ostermontag (statt Frühling) |
 | Sommer | 01.06.–31.08. |
 | Herbst | 01.09.–30.11. |
+| Hochwasser | 22.09.–28.09. (statt Herbst; im Aufbau) |
 | Halloween | 15.10.–31.10. (statt Herbst) |
 | Weihnachten | 01.12.–26.12. |
 

@@ -80,8 +80,8 @@
   // ---------- Welten nach Kalender ----------
   // Winter 27.12.–28./29.02. · Frühling 01.03.–31.05. (seit 2.51; bis 2.50 wie im Poker-Spiel 14.03./15.03.)
   // · Sommer 01.06.–31.08. · Herbst 01.09.–30.11.
-  // Halloween 15.10.–31.10. · Weihnachten 01.12.–26.12. · Ostern Palmsonntag bis Ostermontag
-  var WORLDS = ['fruehling', 'ostern', 'sommer', 'herbst', 'halloween', 'winter', 'weihnachten'];
+  // Hochwasser 22.09.–28.09. · Halloween 15.10.–31.10. · Weihnachten 01.12.–26.12. · Ostern Palmsonntag bis Ostermontag
+  var WORLDS = ['fruehling', 'ostern', 'sommer', 'herbst', 'hochwasser', 'halloween', 'winter', 'weihnachten'];
 
   function easterSunday(year) {
     var a = year % 19, b = Math.floor(year / 100), c = year % 100;
@@ -101,6 +101,7 @@
     var palm = new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() - 7);
     var easterMonday = new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + 1);
     if (today >= palm && today <= easterMonday) return 'ostern';
+    if (md >= 922 && md <= 928) return 'hochwasser';   // Spezial-Welt mitten im Herbst
     if (md >= 1015 && md <= 1031) return 'halloween';
     if (md >= 1201 && md <= 1226) return 'weihnachten';
     if (md >= 1227 || md <= 229) return 'winter';   // bis Ende Februar (auch 29.02. im Schaltjahr)

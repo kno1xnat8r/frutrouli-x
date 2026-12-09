@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 08.12.2026 · aktuelle Version: 2.51 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 09.12.2026 · aktuelle Version: 2.52 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Hochwasser-Welt, Schritt 1 von 4 | Welt „HOCHWASSER“ vom 22.09. bis 28.09. (Test dazu, jetzt 36): Herbsthäuser, Himmel grau verhangen, Regen, Wasser statt Rasen, Gehweg und Straße mit ruhigen Wellen, drei Lagen Sandsäcke, Pegellatte am Schild, Betzi vor Haus 03 entfällt. Ulli läuft noch zu Fuß (Boot folgt in Schritt 2). Noch nicht im Bildtest (kommt, wenn die Welt fertig ist) | 2.52 |
 | Winter kürzer, Frühling länger | Winter 27.12.–28.02. (Schaltjahr 29.02.), Frühling ab 01.03. (bisher 14.03./15.03. wie im Poker-Spiel). Tests angepasst, Schaltjahr geprüft | 2.51 |
 | Musik Halloween | Toccata d-Moll (Bach), erste zwei Takte nach den Noten des Nutzers, Schleife ≈ 12 s, Fermaten verkürzt; tiefe Stimme eine Oktave tiefer statt Akkordbegleitung (`low` in `SONGS`) | 2.50 |
 | Bildtest auf neuem Stand | Straße 2.49 freigegeben, Referenzbilder neu (7 Welten × 20 Abschnitte = 140 Bilder); Sicherung von 2.41 in `tests/bildtest/referenz-2.41/` | Test |
