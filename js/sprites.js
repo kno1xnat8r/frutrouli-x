@@ -942,14 +942,19 @@
   ];
 
   // ---------- Hochwasser-Schmuck (keine Hindernisse) ----------
-  var SWIM_DUCK = [       // schwimmende Ente an der Häuserkante, schaut nach links
-    '..KKK.........',
-    '.KqqqK........',
-    'cKqWqK........',
-    '.KKqqK.KKKKK..',
-    '...KWKKNNLLLKK',
-    '...KNNNNLLLLLK',
-    '....KKKKKKKKK.'
+  var SWAN = [            // schwimmender Schwan an der Häuserkante, schaut nach links
+    '..KKK.............',
+    '.KKWWK............',
+    'KccKWK............',
+    '.KK.KWK...........',
+    '....KWK...........',
+    '....KWK...........',
+    '....KWK....KKKK...',
+    '....KWWK.KKWWWWKK.',
+    '.....KWWKWWWWLWWWK',
+    '.....KWWWWWWLWWWWK',
+    '......KLLWWWWWWWLK',
+    '.......KKKKKKKKKK.'
   ];
   var CRATE = [           // Holzkiste
     'KKKKKKKKKKKK',
@@ -988,7 +993,7 @@
     ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,
     ULLI_BOAT: ULLI_BOAT, PADDLE: PADDLE,
-    SWIM_DUCK: SWIM_DUCK, DRIFT: [CRATE, WELLY, BALL],
+    SWAN: SWAN, DRIFT: [CRATE, WELLY, BALL],
     BOAT_KEEL: BOAT.slice().reverse(),           // gekentert: Kiel nach oben
     HEAD_SWIM: HEAD_HIT.slice(0, 15),            // nur der Kopf schaut aus dem Wasser
     WAVER: WAVER,

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.55';
+  var VERSION = '2.56';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1241,7 +1241,7 @@
             col: '#e8f6ff', life: 0.5
           });
         } else SFX.hit();
-        dumbbell = { x: C.ULLI_X + 1, y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
+        dumbbell = { x: C.ULLI_X + (WORLD_LOOK[w].water ? BOAT_DX + 2 : 1), y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
         if (state.score > hi) { hi = state.score; save('ulli.hi.' + state.level, hi); newRecord = true; } else newRecord = false;
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) { /* egal */ } }
       }
@@ -1526,13 +1526,14 @@
     if (!hwImgs[name]) { hwImgs[name] = new Image(); hwImgs[name].src = 'img/hochwasser/' + name + '.png'; }
     return hwImgs[name].naturalWidth ? hwImgs[name] : null;
   }
-  // Schmuck auf dem Wasser: Ente an der Häuserkante, Treibgut in der Mitte (weit weg von Ullis Bahn)
+  // Schmuck auf dem Wasser: Schwan an der Häuserkante, Treibgut in der Mitte (weit weg von Ullis Bahn)
   function drawFloaters(ws, t) {
-    if (!hwSpr) hwSpr = { duck: makeSprite(S.SWIM_DUCK), drift: S.DRIFT.map(makeSprite) };
+    if (!hwSpr) hwSpr = { swan: makeSprite(S.SWAN), drift: S.DRIFT.map(makeSprite) };
     var P = C.WORLD_W + 160;
     var dx = ((Math.floor(120 - scrollX * HOUSE_PARALLAX - t * 4) % (P + 140)) + P + 140) % (P + 140) - 40;
-    bctx.drawImage(hwSpr.duck, dx, ws + 6 - hwSpr.duck.height + (Math.floor(t * 2) % 2));
-    var rows = [[20, 0.8, 30], [33, 0.86, 150], [45, 0.92, 260]];
+    bctx.drawImage(hwSpr.swan, dx, ws + 7 - hwSpr.swan.height + (Math.floor(t * 2) % 2));
+    // Treibgut hinten im Wasser, weit weg von den Hindernissen: Kiste, Gummistiefel, Ball (alle tiefer als der Schwan)
+    var rows = [[20, 0.8, 30], [17, 0.78, 150], [14, 0.76, 260]];
     for (var i = 0; i < hwSpr.drift.length; i++) {
       var im = hwSpr.drift[i], r = rows[i];
       var x = ((Math.floor(r[2] - scrollX * r[1] - t * 2) % P) + P) % P - 30;
@@ -1593,15 +1594,17 @@
     bctx.globalAlpha = 0.75; bctx.fillStyle = waterCol(0.1); bctx.fillRect(0, top + 3, C.WORLD_W, 6); bctx.globalAlpha = 1;
   }
 
-  // Hochwasser: Ulli im Schlauchboot. Das Bild ist 34 breit (Ulli wie beim Laufen, Boot ragt 4 Pixel nach hinten)
-  // und sitzt 3 Pixel tief im Wasser; die Trefferzone bleibt dieselbe wie beim Laufen.
+  // Hochwasser: Ulli im Schlauchboot (Bild 34 breit), sitzt 3 Pixel tief im Wasser. Die Trefferzone bleibt dieselbe wie
+  // beim Laufen, das Bild steht aber 9 Pixel weiter links: So deckt sie den Bug bis auf 3 Pixel ab (dort stößt das Boot an),
+  // während das Heck und Ullis Rücken nicht zählen. Reaktionszeit und Fairness bleiben unverändert.
+  var BOAT_DX = -9;
   function drawBoatUlli() {
     var spr, y = Math.round(state.y);
     if (state.mode === 'over') spr = SPR_ALL.boatHit;
     else if (!state.grounded) spr = SPR_ALL.boat2;
     else if (state.mode === 'ready') spr = SPR_ALL.boat1;
     else spr = Math.floor(state.dist / 24) % 2 ? SPR_ALL.boat2 : SPR_ALL.boat1;
-    var x = C.ULLI_X - 4, bottom = GROUND + 3 - y;
+    var x = C.ULLI_X + BOAT_DX, bottom = GROUND + 3 - y;
     if (state.mode === 'over' && fall) {
       // Kentern: erst kippt das Boot nach hinten, dann treibt es kieloben, und Ulli schaut daneben aus dem Wasser
       var t = state.overT;

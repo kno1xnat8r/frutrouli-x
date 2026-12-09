@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.55 (Testversion)**
+**Stand: Version 2.56 (Testversion)**
 
 ## Spielregeln
 

@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 09.12.2026 · aktuelle Version: 2.55 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 09.12.2026 · aktuelle Version: 2.56 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Hochwasser: Bug zählt, Schwan | Boot 5 Pixel weiter hinten gezeichnet: Die Trefferzone (unverändert, Fairness und Reaktionszeit gleich) reicht jetzt bis 3 Pixel vor die Bugspitze; hinten zählen Heck und Rücken weiterhin nicht. Schwimmende Ente durch einen **Schwan** ersetzt (Verwechslung mit der fliegenden Ente). Gummistiefel und Ball treiben höher (knapp unter der Kiste), der Schwan bleibt am höchsten | 2.56 |
 | Hochwasser-Welt, Schritt 4 von 4 | Schmuck: THW-Wagen und Feuerwehrauto viermal vor Häusern im Wasser (02, 05, 08-02, 10-E), Kombination jede Runde neu gemischt (aus THW / 2× THW / THW + Feuerwehr / Feuerwehr + THW / Feuerwehr); Sandhaufen vor 03 und 09; schwimmende Ente an der Häuserkante; Treibgut (Kiste, Gummistiefel, Ball) in der Mitte des Wassers. Bilder mit `python3 tools/hochwasser.py` aus `hochwasser-welt/` nach `img/hochwasser/` | 2.55 |
 | Hochwasser-Welt, Schritt 3 von 4 | Hindernisse: treibender Baumstamm (niedrig, 20 × 8; auf 20 Pixel gekürzt, damit Doppel und Dreier mit einem Sprung lösbar bleiben), Betzi im rot-weißen Schwimmring (hoch, 26 × 27, mit Mund und Augenbrauen), Stockente (fliegend, 2 Bilder). Fairness-Tests decken die neue Welt automatisch mit ab | 2.54 |
 | Hochwasser-Welt, Schritt 2 von 4 | Ulli im Schlauchboot (34 × 37, in `sprites.js` aus Kopf und Oberkörper zusammengesetzt), rudert mit großem Ruder (zwei Bilder), springt mit dem Boot. Zusammenstoß: Boot kippt nach hinten, treibt dann kieloben, Ulli schaut daneben aus dem Wasser, Spritzwasser; das Ruder fliegt weg und schwimmt. Trefferzone unverändert | 2.53 |
