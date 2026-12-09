@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 09.12.2026 · aktuelle Version: 2.53 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 09.12.2026 · aktuelle Version: 2.54 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Hochwasser-Welt, Schritt 3 von 4 | Hindernisse: treibender Baumstamm (niedrig, 20 × 8; auf 20 Pixel gekürzt, damit Doppel und Dreier mit einem Sprung lösbar bleiben), Betzi im rot-weißen Schwimmring (hoch, 26 × 27, mit Mund und Augenbrauen), Stockente (fliegend, 2 Bilder). Fairness-Tests decken die neue Welt automatisch mit ab | 2.54 |
 | Hochwasser-Welt, Schritt 2 von 4 | Ulli im Schlauchboot (34 × 37, in `sprites.js` aus Kopf und Oberkörper zusammengesetzt), rudert mit großem Ruder (zwei Bilder), springt mit dem Boot. Zusammenstoß: Boot kippt nach hinten, treibt dann kieloben, Ulli schaut daneben aus dem Wasser, Spritzwasser; das Ruder fliegt weg und schwimmt. Trefferzone unverändert | 2.53 |
 | Hochwasser-Welt, Schritt 1 von 4 | Welt „HOCHWASSER“ vom 22.09. bis 28.09. (Test dazu, jetzt 36): Herbsthäuser, Himmel grau verhangen, Regen, Wasser statt Rasen, Gehweg und Straße mit ruhigen Wellen, drei Lagen Sandsäcke, Pegellatte am Schild, Betzi vor Haus 03 entfällt. Ulli läuft noch zu Fuß (Boot folgt in Schritt 2). Noch nicht im Bildtest (kommt, wenn die Welt fertig ist) | 2.52 |
 | Winter kürzer, Frühling länger | Winter 27.12.–28.02. (Schaltjahr 29.02.), Frühling ab 01.03. (bisher 14.03./15.03. wie im Poker-Spiel). Tests angepasst, Schaltjahr geprüft | 2.51 |

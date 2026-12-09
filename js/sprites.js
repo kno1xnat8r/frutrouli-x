@@ -871,6 +871,76 @@
     '........KKKKKKKK..'
   ];
 
+
+  // ---------- Hochwasser-Hindernisse ----------
+  // Treibender Baumstamm (niedrig), Schnittfläche rechts
+  var DRIFTLOG = [
+    '......KK............',
+    '.....KNNK...........',
+    '.....KNNK...........',
+    '.KMNNNNMNNMNNNNKAAK.',
+    'KNNMNNNNNNNMNNNKAwAK',
+    'KMNNNNMNNMNNNMNKAAAK',
+    '.KMMMMMMMMMMMMMMKAK.',
+    '..KKKKKKKKKKKKKKKK..'
+  ];
+  // Betzi im rot-weißen Schwimmring (hoch), winkt, schaukelt auf einer kleinen Welle; 1,5-fach vergrößert
+  var BETZI_RING = [
+    '.......KK....KKKKK........',
+    '......KKKK..KKKKKK........',
+    '......KSSK..KKKHHHHHK.....',
+    '.....KSSSKKKKHHHHHHHHK....',
+    '......KSSKKKHHHHHHHHHKK...',
+    '......KSSKKKHHHhhhhHHKK...',
+    '......KKTKKKHHSSSSSSHHKK..',
+    '......KKTKKKHhhShhSSHHHK..',
+    '......KKTKKKHSKSSKSSHHHK..',
+    '......KKTKKHSSSSSSSSHHHK..',
+    '.......KTTKKSSKRRKSSHHHK..',
+    '.......KKTTKKSSSSSSKHHHK..',
+    '........KTTTKKWKKWKKTHHK..',
+    '.........KTTTKWKKWKTTTHK..',
+    '.........KTTTTWTTWTTTTTK..',
+    '.........KKTTTTTTTTTTTKK..',
+    '..KKKKKKKKKKKKKKKKKKSSSK..',
+    '.KRRWWWWRRRRWWWWRRRKSSSKK.',
+    'KRRWWWWRRRRWWWWRRRRWWWWRRK',
+    'KRRWWWWRRRRWWWWRRRRWWWWRRK',
+    'KRRWWWWRRRRWWWWRRRRWWWWRRK',
+    'KUULLLLUUUULLLLUUUULLLLUUK',
+    '.KUULLLLUUUULLLLUUUULLLLK.',
+    '..KKKKKKKKKKKKKKKKKKKKKK..',
+    '....pp...........pp.......',
+    '..pppPpp..pppp..ppPppp....',
+    'PPPPPPPPPPPPPPPPPPPPPPPPPP'
+  ];
+  // Stockente (fliegend), schaut nach links, Flügel oben
+  var DUCK1 = [
+    '........KK.....',
+    '.......KLLK....',
+    '......KLGGK....',
+    '.KKK.KLGGK.....',
+    'KqqqKKLGGKKKK..',
+    'cKqqWKNNLLLLLKK',
+    '.KKKWNNNLLLLLGK',
+    '....KKNNLLLLKK.',
+    '......KKKKKK...',
+    '...............'
+  ];
+  // Flügel unten
+  var DUCK2 = [
+    '...............',
+    '...............',
+    '...............',
+    '.KKK...........',
+    'KqqqK.KKKKKK...',
+    'cKqqWKNNLLLLLKK',
+    '.KKKWNNLGGLLLGK',
+    '....KKNKLGGKKK.',
+    '......KKLGGK...',
+    '........KKK....'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -895,7 +965,8 @@
       sommer: { low: [CAN], high: [GRILL] },
       halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
-      weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] }
+      weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] },
+      hochwasser: { low: [DRIFTLOG], high: [BETZI_RING], fly: [DUCK1, DUCK2] }
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

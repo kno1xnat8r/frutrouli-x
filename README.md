@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.53 (Testversion)**
+**Stand: Version 2.54 (Testversion)**
 
 ## Spielregeln
 
@@ -66,11 +66,12 @@ Die Welt richtet sich nach dem Datum:
 | Ostern | Osterei | Osterhase | Schmetterling |
 | Sommer | Gießkanne | Grill mit Rauch | Biene |
 | Herbst | Pfütze (Ulli spritzt und fällt) | Laubhaufen | Krähe |
+| Hochwasser | treibender Baumstamm | Betzi im Schwimmring | Stockente |
 | Halloween | Kürbis | Geist | Fledermaus |
 | Winter | Eisplatte (Ulli rutscht und fällt) | Schneemann | Schneeball |
 | Weihnachten | Geschenk | Tannenbaum | rote Christbaumkugel |
 
-An Weihnachten trägt Ulli eine Weihnachtsmütze. Die Grafiken stehen in `js/sprites.js` (`WORLD_OBSTACLES`).
+An Weihnachten trägt Ulli eine Weihnachtsmütze. Bei Hochwasser sitzt Ulli im Schlauchboot und rudert; bei jedem Zusammenstoß kentert das Boot. Die Grafiken stehen in `js/sprites.js` (`WORLD_OBSTACLES`).
 
 ## Straße und Häuser
 
