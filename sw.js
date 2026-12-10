@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '2.63';
+var VERSION = '2.64';
 var CACHE = 'ulli-' + VERSION;
 // Hausbilder, die es wirklich gibt (wie STREET in js/app.js). Nur vorhandene Dateien eintragen:
 // Fehlt eine, scheitert das Speichern fürs Handy komplett und es kommen keine Updates mehr an.
@@ -33,7 +33,9 @@ var ASSETS = [
   return './img/hintergrund/' + w + '.png';
 })).concat(['thw', 'feuerwehr', 'sandhaufen'].map(function (n) { return './img/hochwasser/' + n + '.png'; }))
   // Geburtstagswelt (Lindenstraße): Häuser A bis J, Baumgruppen, Heuwagen
-  .concat('A B C D E F G H I J g1 g2 g3 g4 g5 heuwagen'.split(' ').map(function (n) { return './img/geburtstag/' + n + '.png'; }));
+  .concat('A B C D E F G H I J g1 g2 g3 g4 g5 heuwagen'.split(' ').map(function (n) { return './img/geburtstag/' + n + '.png'; }))
+  // Weihnachtsmarkt, Karussell, Schlitten, großer Baum
+  .concat('bude1 bude2 bude3 karussell schlitten baum baum_klein'.split(' ').map(function (n) { return './img/weihnachten/' + n + '.png'; }));
 
 self.addEventListener('install', function (event) {
   event.waitUntil(

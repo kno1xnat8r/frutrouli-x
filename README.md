@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.63 (Testversion)**
+**Stand: Version 2.64 (Testversion)**
 
 ## Spielregeln
 
@@ -145,7 +145,7 @@ Zusätzlich im Browser:
 | `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
 | `img/haeuser/<Version>/`, `img/hintergrund/` | Häuser und Hintergrund im Spiel (freigestellt, Spielgröße) |
 | `haeuser/`, `haeuser-fruehling/`, `haeuser-herbst/`, `haeuser-halloween/`, `haeuser-winter/`, `haeuser-weihnachten/`, `hintergrund/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
-| `tools/haeuser.py`, `tools/neue_haeuser.py`, `tools/hintergrund.py`, `tools/hochwasser.py`, `tools/geburtstag.py` | Aufbereitung der Häuser, des Hintergrunds, der Hochwasser-Fahrzeuge (`img/hochwasser/`) und der Lindenstraße (`img/geburtstag/` aus `geburtstagswelt/`) |
+| `tools/haeuser.py`, `tools/neue_haeuser.py`, `tools/hintergrund.py`, `tools/hochwasser.py`, `tools/geburtstag.py`, `tools/weihnachten.py` | Aufbereitung der Häuser, des Hintergrunds, der Hochwasser-Fahrzeuge (`img/hochwasser/`), der Lindenstraße (`img/geburtstag/` aus `geburtstagswelt/`) und von Markt, Karussell, Schlitten und Baum an Weihnachten (`img/weihnachten/` aus `weihnachtswelt/`) |
 | `icons/` | App-Icons (`icon-source.png` = Original, daraus 192/512 und maskable) |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |
 | `tests/bildtest/` | Bildtest aller Welten: `node tests/bildtest/bildtest.js` (Referenzbilder in `referenz/`) |

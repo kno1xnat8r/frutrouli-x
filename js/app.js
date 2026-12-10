@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.63';
+  var VERSION = '2.64';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -131,8 +131,14 @@
   var HOUSE_SETS = ['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'];
   var NIGHT_SETS = { halloween: true, weihnachten: true };
   var houses = [], streetW = 0, startOffset = 0, housesReady = false;
+  // Weihnachtsmarkt, Karussell, Schlitten und großer Baum als Bilder (aus weihnachtswelt/, tools/weihnachten.py)
+  var XMAS_NAMES = ['bude1', 'bude2', 'bude3', 'karussell', 'schlitten', 'baum', 'baum_klein'], XMAS_IMG = {};
   (function loadHouses() {
-    var left = 0;
+    var left = XMAS_NAMES.length;
+    XMAS_NAMES.forEach(function (n) {
+      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
+      img.src = 'img/weihnachten/' + n + '.png'; XMAS_IMG[n] = img;
+    });
     STREET.forEach(function (st) { left += (st.sets || HOUSE_SETS).length; });
     STREET.forEach(function (st) {
       var h = { id: st.id, x: 0, imgs: {}, pale: {}, lights: {} };
@@ -545,38 +551,18 @@
     rows.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (col[r[i]]) { x.fillStyle = col[r[i]]; x.fillRect(i, j, 1, 1); } });
     return c;
   }
-  // Weihnachtsmarkt: drei beleuchtete Buden und ein geschmückter Baum (ersetzt an Weihnachten die Bushaltestelle)
-  function makeMarket(roofs) {
-    roofs = roofs || ['#b8282c', '#2e6a3e', '#b8282c'];
-    var W = 90, H = 42, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
-    function booth(bx, roof) {
-      var w = 22, by = H - 24;
-      // Dach mit Schnee
-      for (var r = 0; r < 6; r++) { x.fillStyle = '#141018'; x.fillRect(bx + 5 - r - 1, by + r, w - 10 + 2 * r + 2, 1); x.fillStyle = roof; x.fillRect(bx + 5 - r, by + r, w - 10 + 2 * r, 1); }
-      x.fillStyle = '#eef3f8'; x.fillRect(bx + 4, by, w - 8, 1); x.fillRect(bx + 2, by + 2, w - 4, 1);
-      // Holzwand, Theke, Lichterkette
-      x.fillStyle = '#141018'; x.fillRect(bx - 1, by + 6, w + 2, 18);
-      x.fillStyle = '#8a5a2b'; x.fillRect(bx, by + 6, w, 17);
-      x.fillStyle = '#ffd870'; x.fillRect(bx + 2, by + 8, w - 4, 7);               // beleuchtete Auslage
-      x.fillStyle = '#f0a040'; x.fillRect(bx + 2, by + 13, w - 4, 2);
-      x.fillStyle = '#a84e1e'; for (var g = bx + 3; g < bx + w - 3; g += 4) x.fillRect(g, by + 11, 2, 2); // Waren
-      x.fillStyle = '#5e3a1a'; x.fillRect(bx, by + 16, w, 1);
-      ['#ff5a4a', '#ffd84a', '#5ac8ff', '#7aff6a'].forEach(function (cl, i2) { for (var lx = bx + 1 + i2; lx < bx + w; lx += 4) { x.fillStyle = cl; x.fillRect(lx, by + 6, 1, 1); } });
-    }
-    booth(0, roofs[0]); booth(24, roofs[1]); booth(68, roofs[2]);
-    // Weihnachtsbaum zwischen Bude 2 und 3
-    var tx = 56, ty = 4;
-    x.fillStyle = '#ffd23c'; x.fillRect(tx - 1, ty - 3, 3, 3); x.fillRect(tx, ty - 4, 1, 5);
-    for (var r2 = 0; r2 < 30; r2++) {
-      var half = Math.round(2 + r2 * 0.33 - (r2 % 6) * 0.35);
-      x.fillStyle = '#141018'; x.fillRect(tx - half - 1, ty + r2, 2 * half + 3, 1);
-      x.fillStyle = '#2e8a3e'; x.fillRect(tx - half, ty + r2, 2 * half + 1, 1);
-    }
-    var bl = ['#ff5a4a', '#ffd84a', '#5ac8ff', '#ffffff'];
-    for (var k2 = 0; k2 < 26; k2++) { var yy = ty + 3 + Math.floor(hash(k2 * 3.1) * 26), hw = Math.round(2 + (yy - ty) * 0.33) - 1; x.fillStyle = bl[k2 % 4]; x.fillRect(tx - hw + Math.floor(hash(k2 * 7.7) * (2 * hw + 1)), yy, 1, 1); }
-    x.fillStyle = '#141018'; x.fillRect(tx - 2, ty + 30, 5, H - ty - 30); x.fillStyle = '#6a4020'; x.fillRect(tx - 1, ty + 30, 3, H - ty - 31);
+  // Teile nebeneinander auf eine Fläche setzen, unten bündig: [[Bildname, Abstand davor], ...]
+  function xmasRow(parts) {
+    var W = 0, H = 0;
+    parts.forEach(function (p) { var im = XMAS_IMG[p[0]]; W += p[1] + im.naturalWidth; H = Math.max(H, im.naturalHeight); });
+    var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'), px = 0;
+    parts.forEach(function (p) { var im = XMAS_IMG[p[0]]; px += p[1]; x.drawImage(im, px, H - im.naturalHeight); px += im.naturalWidth; });
     return c;
   }
+  // Weihnachtsmarkt: drei Buden (rot, gold, blau) und ein kleiner geschmückter Baum (ersetzt an Weihnachten die Bushaltestelle)
+  function makeMarketImg() { return xmasRow([['bude1', 0], ['bude3', 1], ['baum_klein', 2], ['bude2', 2]]); }
+  // Variante B am Straßenende: zwei Buden und das Karussell
+  function makeMarket2Img() { return xmasRow([['bude2', 0], ['bude3', 1], ['karussell', 3]]); }
   // Friedhof: kleine Gruft, drei Grabsteine, alte Eiche, kaputter Zaun (ersetzt an Halloween die Bushaltestelle)
   function makeGraveyard() {
     var W = 90, H = 50, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
@@ -613,32 +599,6 @@
     return c;
   }
 
-  // Variante B Weihnachtsmarkt: zwei Buden und ein kleines Karussell
-  function makeMarket2() {
-    var W = 92, H = 44, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
-    var m = makeMarket(['#2a5aa8', '#c8a040', '#2a5aa8']); x.drawImage(m, 0, 0, 46, m.height, 0, H - m.height, 46, m.height); // zwei Buden links (blau, gold)
-    // Karussell rechts
-    var cx = 70, top = 6;
-    for (var r = 0; r < 10; r++) {                         // spitzes Zeltdach, rot-weiß gestreift
-      var half = 2 + r * 2;
-      x.fillStyle = '#141018'; x.fillRect(cx - half - 1, top + r, 2 * half + 3, 1);
-      for (var k = -half; k <= half; k++) { x.fillStyle = (Math.floor((k + 40) / 3) % 2) ? '#d8282c' : '#f4f4f4'; x.fillRect(cx + k, top + r, 1, 1); }
-    }
-    x.fillStyle = '#ffd23c'; x.fillRect(cx - 1, top - 4, 3, 4);                 // Spitze
-    x.fillStyle = '#141018'; x.fillRect(cx - 21, top + 10, 44, 3);
-    x.fillStyle = '#ffd23c'; for (var lx = cx - 20; lx < cx + 22; lx += 3) x.fillRect(lx, top + 11, 1, 1); // Lichterkranz
-    x.fillStyle = '#b08850'; x.fillRect(cx, top + 13, 2, 20);                    // Mittelstange
-    // Stangen und Pferdchen
-    [-15, -5, 7, 16].forEach(function (dx, i) {
-      x.fillStyle = '#c8c4d2'; x.fillRect(cx + dx, top + 13, 1, 18);
-      var hy = top + 20 + (i % 2) * 3, col = ['#f4f4f4', '#ffd23c', '#5ac8ff', '#f4f4f4'][i];
-      x.fillStyle = '#141018'; x.fillRect(cx + dx - 3, hy - 1, 7, 5);
-      x.fillStyle = col; x.fillRect(cx + dx - 2, hy, 5, 3); x.fillRect(cx + dx + 2, hy - 2, 2, 2);
-    });
-    x.fillStyle = '#141018'; x.fillRect(cx - 22, top + 32, 46, 4);
-    x.fillStyle = '#8a5a2b'; x.fillRect(cx - 21, top + 33, 44, 2);               // Plattform
-    return c;
-  }
   // Variante B Friedhof: kleine Kirche mit Turm und leuchtendem Fenster, Grabsteine, Eiche, kaputter Zaun
   function makeGraveyard2() {
     var W = 92, H = 60, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
@@ -668,53 +628,6 @@
     return c;
   }
 
-  // Großer Weihnachtsbaum mit Stern (links vom Straßenschild)
-  function makeBigTree() {
-    var W = 34, H = 66, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'), cx = 17;
-    // Stern
-    x.fillStyle = '#141018'; x.fillRect(cx - 4, 1, 9, 3); x.fillRect(cx - 1, -1, 3, 9);
-    x.fillStyle = '#ffd23c'; x.fillRect(cx - 3, 2, 7, 1); x.fillRect(cx, 0, 1, 7); x.fillRect(cx - 1, 1, 3, 3);
-    for (var r = 0; r < 54; r++) {
-      var half = Math.round(1 + r * 0.3 - (r % 9) * 0.45);
-      if (half < 1) half = 1;
-      x.fillStyle = '#141018'; x.fillRect(cx - half - 1, 6 + r, 2 * half + 3, 1);
-      x.fillStyle = r % 9 < 2 ? '#3a9a4e' : '#2e8a3e'; x.fillRect(cx - half, 6 + r, 2 * half + 1, 1);
-      x.fillStyle = '#eef3f8'; if (r % 9 === 0) x.fillRect(cx - half + 1, 6 + r, 2 * half - 1, 1);   // Schnee auf den Ästen
-    }
-    var bl = ['#ff5a4a', '#ffd84a', '#5ac8ff', '#ffffff', '#7aff6a'];
-    for (var k = 0; k < 40; k++) { var yy = 9 + Math.floor(hash(k * 3.7) * 50), hw = Math.max(1, Math.round(1 + (yy - 6) * 0.3) - 2); x.fillStyle = bl[k % 5]; x.fillRect(cx - hw + Math.floor(hash(k * 9.1) * (2 * hw + 1)), yy, 1, 1); }
-    x.fillStyle = '#141018'; x.fillRect(cx - 3, 60, 7, 6); x.fillStyle = '#6a4020'; x.fillRect(cx - 2, 60, 5, 5);
-    return c;
-  }
-  // Schlitten des Weihnachtsmanns mit Rentier (Rudolph mit roter Nase)
-  function makeSleigh() {
-    // Rentier links (schaut nach links, wie in der ersten Fassung), dahinter der Schlitten mit der Kufenspitze zum Rentier
-    var rows = [
-      '...................................................KKKK......',
-      '...KK..KK.........................................KYYYYK.....',
-      '....K..K.........................................KKKKKKKK....',
-      '..KKKKKKKK.....................................KYYYYGGYYYK...',
-      '....KAAK......................................KYYYYGGGGYYYK..',
-      '...KAAAK.....................................KYYYYGGGGGYYYYK.',
-      '..KRAAAK....................................KYYYYGGGGGGGYYYK.',
-      '...KAAAK.......................KKKK........KYYYYYYGGGGGYYYYK.',
-      '....KAAKKKKKKKKKKKKKKKK........KRRRRK.....KKKKKKKKKKKKKKKKKK.',
-      '....KAAAAAAAAAAAAAAAAAAK......KRRRRRRK...KRRRRRRRRRRRRRRK....',
-      '.....KAAAAAAAAAAAAAAAAAAK.....KRRRRRRRK.KRRRRRRRRRRRRRRRRK...',
-      '.....KAAWWAAAAAAAAAAAAAAK.....KRRRRRRRRKRRRRRRRRRRRRRRRRRK...',
-      '.....KAAAAAAAAAAAAAAAAAAK......KRRRRRRRRRRRYYYYYYYYYYYYRRK...',
-      '.....KAAAAAAAAAAAAAAAAAK........KRRRRRRRRRRRRRRRRRRRRRRRRK...',
-      '......KAAK.KAAK..KAAK.KAAK.......KRRRRRRRRRRRRRRRRRRRRRRK....',
-      '......KAAK.KAAK..KAAK.KAAK........KKKKKKKKKKKKKKKKKKKKKK.....',
-      '......KAAK.KAAK..KAAK.KAAK............KYK...........KYK......',
-      '......KAAK.KAAK..KAAK.KAAK............KYK...........KYK......',
-      '......KKKK.KKKK..KKKK.KKKK.........KKKKYKKKKKKKKKKKKKYKKK....',
-      '..................................KYYYYYYYYYYYYYYYYYYYYYYK...',
-      '........................................................KYK..',
-      '.........................................................KK..'
-    ];
-    return rowsCanvas(rows, { K: '#141018', A: '#8a5a2b', R: '#c8202c', W: '#f4f4f4', Y: '#ffd23c', G: '#2e8a3e' });
-  }
 
   // Metallzaun in Anthrazit wie auf dem Foto: Pfosten, oben und unten ein Riegel, senkrechte Stäbe,
   // in der Mitte eine Reihe kleiner Rauten als Verzierung. Beim Weg zur Haustür ein geschlossenes Tor.
@@ -952,7 +865,7 @@
         E: paleW(makeGarage(L.tree.snow)),
         Z: w === 'weihnachten' ? paleW(rowsCanvas(S.SANTA, { K: '#141018', R: '#d8282c', W: '#f4f4f4', S: '#ffbe86', Y: '#ffd23c' }))
           : w === 'halloween' ? paleW(rowsCanvas(S.VAMPIRE, { K: '#141018', R: '#b8182c', W: '#f4f4f4', S: '#e8e4f0' })) : paleW(makeGnome()), K: paleW(makeCatBins(L.tree.snow)), F: paleW(makeBike()),
-        P: w === 'weihnachten' ? makeMarket() : w === 'halloween' ? paleW(makeGraveyard()) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree)), Ql: gardenSrc.lights,
+        P: w === 'weihnachten' ? makeMarketImg() : w === 'halloween' ? paleW(makeGraveyard()) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree)), Ql: gardenSrc.lights,
         G: makeYellowBin(L.tree.snow), fences: {} };
     }
     return propCache[w];
@@ -1398,7 +1311,7 @@
         }
         var ps = propSprites(w);
         if (w === 'weihnachten' && gapRange['11']) {
-          ps.bigTree = ps.bigTree || makeBigTree(); ps.sleigh = ps.sleigh || makeSleigh();
+          ps.bigTree = ps.bigTree || xmasRow([['baum', 0]]); ps.sleigh = ps.sleigh || xmasRow([['schlitten', 0]]);
           var signP = props.filter(function (q) { return q.kind === 'S'; })[0];
           var btx = signP.cx - 36 - ps.bigTree.width / 2 - off + rep2 * streetW;
           if (btx < C.WORLD_W && btx + ps.bigTree.width > 0) { bctx.drawImage(ps.bigTree, btx, top - ps.bigTree.height); glowAt.push([ps.bigTree, btx, top - ps.bigTree.height]); }
@@ -1406,7 +1319,7 @@
           if (slx < C.WORLD_W && slx + ps.sleigh.width > 0) bctx.drawImage(ps.sleigh, slx, top - ps.sleigh.height);
         }
         if ((w === 'weihnachten' || w === 'halloween') && gapRange['11']) {
-          var alt = w === 'weihnachten' ? (ps.alt = ps.alt || makeMarket2()) : (ps.alt = ps.alt || makeGraveyard2());
+          var alt = w === 'weihnachten' ? (ps.alt = ps.alt || makeMarket2Img()) : (ps.alt = ps.alt || makeGraveyard2());
           var ax = gapRange['11'][1] - alt.width - 4 - off + rep2 * streetW;
           if (ax < C.WORLD_W && ax + alt.width > 0) { bctx.drawImage(alt, ax, top - alt.height); if (w === 'weihnachten') glowAt.push([alt, ax, top - alt.height]); }
         }
