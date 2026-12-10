@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 10.12.2026 · aktuelle Version: 2.61 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 10.12.2026 · aktuelle Version: 2.62 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Geburtstagswelt, Schritt 4a: Musik | Happy Birthday (gemeinfrei) als 8-bit-Fassung in C-Dur, 3/4-Takt, mit Auftakt; Begleitung als eigene tiefe Stimme im Walzertakt (C, G7, C7, F). Melodie und Begleitung je 24 Schläge, laufen in der Wiederholung gleich. Hinweis „NEUE WELT IN … TAGEN“ bleibt vor dem Geburtstag stehen (Entscheidung 10.12.2026: damit das Spiel geöffnet wird) | 2.62 |
 | Geburtstagswelt, Schritt 3 von 4 | Der kleine Ulli (24 × 33, Sprung 30): Wuschelhaare, Pulli, kurze Hose, hält nichts. Trefferzone gleich breit und gleiche Fußkante wie Ulli, nur niedriger (`HIT_KID`), deshalb gleiche Reaktionszeit; unter den Schwalben läuft er sicher durch, der hohe Sprung trifft sie. Zusammenstoß: kippt nach vorn über die Fußspitzen, landet vor dem Hindernis auf dem Bauch, Kopf hoch, weint (Tränen tropfen, drei Schluchzer als Ton). Keine Hantel. Neuer Test (jetzt 37) | 2.61 |
 | Geburtstagswelt, Schritt 2 von 4 | Hindernisse nach den Vorlagen: Hahn (niedrig, 14 × 14, schaut zu Ulli), Milchkanne aus Blech (hoch, 16 × 24), drei Schwalben (fliegend, 32 × 12, zwei Bilder mit wechselndem Flügelschlag). Drei neue Farben (t, k, n). Fairness-Tests decken sie automatisch mit ab | 2.60 |
 | Geburtstag: Sepiaton | Leichter Sepiaton über der Spielwelt wie ein altes Foto (Farben halb ausgebleicht, dann warm getönt; `sepia` in WORLD_LOOK), Schrift und Knöpfe bleiben farbig. Stärke „mittel“ (gewählt am 10.12.2026 aus leicht/mittel/stark) | 2.59 |

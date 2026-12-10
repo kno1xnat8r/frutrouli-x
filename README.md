@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.61 (Testversion)**
+**Stand: Version 2.62 (Testversion)**
 
 ## Spielregeln
 
@@ -16,7 +16,7 @@ Nach der Installation läuft das Spiel komplett offline.
   und Biene mit Baumstumpf direkt dahinter. Die Abstände werden mit der Zeit immer kürzer.
 - Punkte = zurückgelegte Strecke. Der Highscore wird pro Gerät gespeichert.
 - Musik: an Weihnachten Jingle Bells, an Ostern Vivaldis „Frühling“, an Halloween der Anfang von Bachs
-  Toccata d-Moll (eigene 8-bit-Fassungen der gemeinfreien Stücke). Sie startet mit der Runde und schweigt auf Start- und Game-Over-Bildschirm.
+  Toccata d-Moll, am Geburtstag Happy Birthday (eigene 8-bit-Fassungen der gemeinfreien Stücke). Sie startet mit der Runde und schweigt auf Start- und Game-Over-Bildschirm.
 - Pause-Knopf und Ton-aus-Knopf oben rechts (schaltet Effekte und Musik).
 - **Erkunden** (Knopf auf dem Startbildschirm): ohne Ulli mit dem Finger durch die Straße wischen, nur die
   aktuelle Welt. „Zurück“ führt zum Startbildschirm.

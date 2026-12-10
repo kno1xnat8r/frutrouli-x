@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.61';
+  var VERSION = '2.62';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1067,6 +1067,26 @@
   // Noten als [MIDI-Nummer oder null für Pause, Länge in Schlägen]; Bass läuft taktweise mit.
   function bars(list) { return list; }
   var SONGS = {
+    // Happy Birthday („Good Morning to All“, Mildred und Patty Hill, gemeinfrei) – eigene 8-bit-Fassung, C-Dur, 3/4-Takt.
+    // Beginnt mit dem Auftakt „Hap-py“; der Schlusston ist so lang, dass mit dem Auftakt der Wiederholung der Takt voll wird.
+    // Begleitung als eigene tiefe Stimme im Walzertakt: Grundton, dann zweimal der Akkord (C, G7, C7, F)
+    geburtstag: {
+      beat: 0.42,
+      melody: bars([
+        [67, 0.75], [67, 0.25],
+        [69, 1], [67, 1], [72, 1], [71, 2], [67, 0.75], [67, 0.25],
+        [69, 1], [67, 1], [74, 1], [72, 2], [67, 0.75], [67, 0.25],
+        [79, 1], [76, 1], [72, 1], [71, 1], [69, 1], [77, 0.75], [77, 0.25],
+        [76, 1], [72, 1], [74, 1], [72, 2]
+      ]),
+      low: [
+        [null, 1],
+        [48, 1], [[52, 55], 1], [[52, 55], 1], [43, 1], [[50, 53], 1], [[50, 53], 1],
+        [43, 1], [[50, 53], 1], [[50, 53], 1], [48, 1], [[52, 55], 1], [[52, 55], 1],
+        [48, 1], [[52, 58], 1], [[52, 58], 1], [41, 1], [[53, 57], 1], [[53, 57], 1],
+        [48, 1], [[52, 55], 1], [[47, 53], 1], [48, 1], [[52, 55], 1]
+      ]
+    },
     // Jingle Bells (James Lord Pierpont, 1857, gemeinfrei) – eigene einfache 8-bit-Fassung, C-Dur
     weihnachten: {
       beat: 0.34,
