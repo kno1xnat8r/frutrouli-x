@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.57 (Testversion)**
+**Stand: Version 2.58 (Testversion)**
 
 ## Spielregeln
 
@@ -57,6 +57,7 @@ Die Welt richtet sich nach dem Datum:
 | Hochwasser | 22.09.–28.09. (statt Herbst) |
 | Halloween | 15.10.–31.10. (statt Herbst) |
 | Weihnachten | 01.12.–26.12. |
+| Geburtstag (Lindenstraße) | im Aufbau, bisher nur über den Knopf WELT; geplant 17.04.–19.04. (hat Vorrang) |
 
 ## Hindernisse je Welt
 
@@ -143,7 +144,7 @@ Zusätzlich im Browser:
 | `manifest.json` | Web-App-Manifest (Hochformat, Vollbild) |
 | `img/haeuser/<Version>/`, `img/hintergrund/` | Häuser und Hintergrund im Spiel (freigestellt, Spielgröße) |
 | `haeuser/`, `haeuser-fruehling/`, `haeuser-herbst/`, `haeuser-halloween/`, `haeuser-winter/`, `haeuser-weihnachten/`, `hintergrund/` | Originale der Häuser von ChatGPT (werden nicht geladen) |
-| `tools/haeuser.py`, `tools/neue_haeuser.py`, `tools/hintergrund.py`, `tools/hochwasser.py` | Aufbereitung der Häuser, des Hintergrunds und der Hochwasser-Fahrzeuge (`img/hochwasser/`) |
+| `tools/haeuser.py`, `tools/neue_haeuser.py`, `tools/hintergrund.py`, `tools/hochwasser.py`, `tools/geburtstag.py` | Aufbereitung der Häuser, des Hintergrunds, der Hochwasser-Fahrzeuge (`img/hochwasser/`) und der Lindenstraße (`img/geburtstag/` aus `geburtstagswelt/`) |
 | `icons/` | App-Icons (`icon-source.png` = Original, daraus 192/512 und maskable) |
 | `tests/` | Tests: `node tests/tests.js` oder `tests/index.html` im Browser öffnen |
 | `tests/bildtest/` | Bildtest aller Welten: `node tests/bildtest/bildtest.js` (Referenzbilder in `referenz/`) |

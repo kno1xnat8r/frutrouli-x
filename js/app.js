@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.57';
+  var VERSION = '2.58';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -83,7 +83,9 @@
     hochwasser:  { name: 'HOCHWASSER',  sky: ['#f9e2c0', '#f6d4a4', '#f2c48a'], far: '#d08848', near: '#b06a34', grass: '#9a6a2a', dirt: '#6e4420', dirt2: '#5a3618', fx: 'rain', fxCol: ['#dce6ee'] , walk: '#b5aea2', joint: '#978f83', road: '#57545c', mark: '#e0dacf', night: 0 , tree: { kind: 'leaf', c: ['#f4b040', '#e0702a', '#a8401c'] } , lawn: ['#a8a858', '#86803e'] , set: 'herbst', water: true },
     halloween:   { name: 'HALLOWEEN',   sky: ['#4a2e5a', '#3a2450', '#2a1a40'], far: '#2c1e44', near: '#1e1430', grass: '#4a3a5e', dirt: '#2a1e38', dirt2: '#22182e', fx: 'moon', fxCol: ['#fff0b8'] , walk: '#6a6478', joint: '#544e62', road: '#2e2a38', mark: '#8a8498', night: 0.5 , tree: { kind: 'bare', c: ['#9a8aac'], thick: true }, lit: ['#ffb040', '#e07818'] , lawn: ['#3e4a3a', '#2e382c'] , set: 'halloween' },
     winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' }, set: 'winter' , lawn: ['#e6eef6', '#c8d4e2'] },
-    weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] }
+    weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] },
+    // Geburtstag: Lindenstraße, ein Dorf in den 60er Jahren, eigene Häuser (LIND) und Asphalt ohne Gehweg (lind)
+    geburtstag:  { name: 'GEBURTSTAG',  sky: ['#b3f9fa', '#b3f9fa', '#b3f9fa'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'none', fxCol: ['#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a60', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#6ea646', '#548234'] , set: 'sommer', lind: true }
   };
   // ---------- Häuser ----------
   var HOUSE_PARALLAX = 0.7;
@@ -835,7 +837,7 @@
     bctx.globalAlpha = 1;
   }  // ---------- Ferne Landschaft hinter den Häusern (Hintergrund von ChatGPT) ----------
   // Datei je Welt (Ostern nutzt Frühling); null = kein Hintergrund. Läuft mit 30 % der Geschwindigkeit, steht auf der Hauskante.
-  var FAR_FOR = { fruehling: 'fruehling', ostern: 'fruehling', sommer: 'sommer', herbst: 'herbst', hochwasser: 'herbst', halloween: 'halloween', winter: 'winter', weihnachten: 'weihnachten' };
+  var FAR_FOR = { fruehling: 'fruehling', ostern: 'fruehling', sommer: 'sommer', herbst: 'herbst', hochwasser: 'herbst', halloween: 'halloween', winter: 'winter', weihnachten: 'weihnachten', geburtstag: 'geburtstag' };
   var FAR_PARALLAX = 0.3, farImgs = {};
   function farImage(w) {
     var f = FAR_FOR[w];
@@ -910,10 +912,12 @@
     C: ['011', '100', '100', '100', '011'], H: ['101', '101', '111', '101', '101'], L: ['100', '100', '100', '100', '111'],
     E: ['111', '100', '110', '100', '111'], G: ['011', '100', '101', '101', '011'],
     M: ['10001', '11011', '10101', '10001', '10001'], W: ['10001', '10001', '10101', '11011', '10001'],
-    N: ['1001', '1101', '1011', '1001', '1001'], 'Ü': ['101', '101', '101', '101', '111']
+    N: ['1001', '1101', '1011', '1001', '1001'], 'Ü': ['101', '101', '101', '101', '111'],
+    I: ['111', '010', '010', '010', '111'], D: ['110', '101', '101', '101', '110'], T: ['111', '010', '010', '010', '010'],
+    R: ['110', '101', '110', '101', '101'], A: ['010', '101', '111', '101', '101']
   };
-  function makeSign() {
-    var txt = 'BUSCHMÜHLENWEG', tw = 0, i;
+  function makeSign(txt) {
+    var tw = 0, i;
     for (i = 0; i < txt.length; i++) tw += SIGN_FONT[txt[i]][0].length + 1;
     tw -= 1;
     var W = tw + 8, H = 50, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
@@ -938,7 +942,7 @@
       var L = WORLD_LOOK[w], hz = hazeFor(w);
       var paleW = function (c) { return pale(c, hz); }, hillSrc, gardenSrc;
       propCache[w] = { Bl: L.tree.lights ? makeTreeLights(L.tree, true) : null, bl: L.tree.lights ? makeTreeLights(L.tree, false) : null,
-        B: paleW(makeTree(L.tree, true)), b: paleW(makeTree(L.tree, false)), h: paleW(makeBush(L.tree)), L: paleW(makeLamp(L.night >= 0.4)), S: makeSign(),
+        B: paleW(makeTree(L.tree, true)), b: paleW(makeTree(L.tree, false)), h: paleW(makeBush(L.tree)), L: paleW(makeLamp(L.night >= 0.4)), S: makeSign(L.lind ? 'LINDENSTRASSE' : 'BUSCHMÜHLENWEG'),
         M: paleW(makeBins([LID.black], L.tree.snow)), T: paleW(makeBins([LID.black, LID.blue], L.tree.snow)),
         Y: paleW(makeBins([LID.yellow], L.tree.snow)), R: paleW(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)),
         E: paleW(makeGarage(L.tree.snow)),
@@ -1316,7 +1320,8 @@
     var main = bctx;
     if (layer.width !== buf.width || layer.height !== buf.height) { layer.width = buf.width; layer.height = buf.height; }
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
-    if (housesReady) {
+    if (L.lind) drawLind(w, top);
+    else if (housesReady) {
       vehAt.length = 0; sandAt.length = 0; lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; wavers.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
@@ -1485,6 +1490,7 @@
     }
 
     if (L.water) { drawWaterFront(top); return; }
+    if (L.lind) { drawAsphalt(walkTop); return; }
     // Gehweg mit Pflaster, Bordstein, Straße
     var gx = ((Math.floor(scrollX) % 16) + 16) % 16;
     bctx.fillStyle = L.walk; bctx.fillRect(0, walkTop, C.WORLD_W, WALKH);
@@ -1506,6 +1512,76 @@
     bctx.fillStyle = L.mark;
     var mx = ((Math.floor(scrollX) % 40) + 40) % 40;
     for (var x2 = -mx; x2 < C.WORLD_W; x2 += 40) bctx.fillRect(x2, walkTop + WALKH + 36, 20, 2); // Mittelstreifen
+  }
+
+  // ---------- Geburtstag: Lindenstraße ----------
+  // Eigene Straße mit den Häusern A bis J (Kirche J am Ende) und dicht gedrängten Bäumen und Büschen dazwischen.
+  // [Bild, Lücke danach]; Lücke kleiner 0 = Bäume stehen dicht am Haus. S = Schild, Rad = Fahrrad,
+  // g1 bis g5 = Baumgruppen aus Linden, Fichten und Büschen (zusammengesetzt von tools/geburtstag.py).
+  var LIND = [['S', 6], ['g5', 4], ['A', -4], ['g1', -4], ['B', 2], ['g3', 4], ['C', -6], ['g2', 4], ['D', 6], ['Rad', 2], ['g5', 4], ['E', -2],
+    ['g4', 0], ['F', 6], ['heuwagen', 2], ['g3', 2], ['G', -4], ['g2', 2], ['H', 0], ['g1', 2], ['I', 4], ['g5', 6], ['J', -2], ['g4', 10]];
+  var lindImgs = {}, lindLayout = null;
+  LIND.forEach(function (it) {
+    var k = it[0];
+    if (k === 'S' || k === 'Rad' || lindImgs[k]) return;
+    lindImgs[k] = new Image(); lindImgs[k].src = 'img/geburtstag/' + k + '.png';
+  });
+  function lindLayoutFor(w) {
+    if (lindLayout) return lindLayout;
+    var ps = propSprites(w), items = [], x = 0, start = 0;
+    for (var i = 0; i < LIND.length; i++) {
+      var k = LIND[i][0], im = k === 'S' ? ps.S : k === 'Rad' ? ps.F : lindImgs[k];
+      if (!im.width) return null;                         // Bilder noch nicht geladen
+      if (k === 'S') start = x + Math.floor(im.width / 2) - SIGN_X;
+      items.push({ img: k === 'S' ? im : pale(im, hazeFor(w)), x: x, sign: k === 'S' });
+      x += im.width + LIND[i][1];
+    }
+    lindLayout = { items: items, w: x, start: start };
+    return lindLayout;
+  }
+  function drawLind(w, top) {
+    vehAt.length = 0; sandAt.length = 0; lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; wavers.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
+    var lay = lindLayoutFor(w);
+    if (!lay) return;
+    var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + lay.start) % lay.w + lay.w) % lay.w;
+    for (var rep = 0; rep < 2; rep++) {
+      for (var i = 0; i < lay.items.length; i++) {
+        var it = lay.items[i], px = it.x - off + rep * lay.w;
+        if (px > C.WORLD_W || px + it.img.width < 0) continue;
+        if (it.sign) signsAt.push([it.img, px]);
+        else bctx.drawImage(it.img, px, top + 1 - it.img.height);
+      }
+    }
+  }
+  // Durchgehender alter Asphalt ohne Gehweg, mit Rissen und Schlaglöchern (Kachel, läuft mit der Straße mit)
+  var asphalt = null;
+  function drawAsphalt(walkTop) {
+    var L = WORLD_LOOK.geburtstag, TW = 432, TH = 120;
+    if (!asphalt) {
+      asphalt = document.createElement('canvas'); asphalt.width = TW; asphalt.height = TH;
+      var a = asphalt.getContext('2d'), seed = 4;
+      var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };   // eigener Zufall: immer gleiche Risse
+      a.fillStyle = L.road; a.fillRect(0, 0, TW, TH);
+      a.fillStyle = '#46444a'; a.fillRect(0, 0, TW, 1);
+      for (var r = 0; r < 18; r++) {                   // Risse
+        var x = Math.floor(rnd() * (TW - 30)), y = 4 + Math.floor(rnd() * (TH - 12)), n = 4 + Math.floor(rnd() * 5);
+        a.fillStyle = '#343238';
+        for (var k = 0; k < n; k++) {
+          var nx = x + [-2, -1, 1, 2, 3][Math.floor(rnd() * 5)], ny = Math.max(2, y + [-1, 0, 1][Math.floor(rnd() * 3)]);
+          for (var t = 0; t <= 4; t++) a.fillRect(Math.round(x + (nx - x) * t / 4), Math.round(y + (ny - y) * t / 4), 1, 1);
+          x = nx; y = ny;
+        }
+      }
+      for (var h = 0; h < 5; h++) {                    // Schlaglöcher
+        var hx = 6 + Math.floor(rnd() * (TW - 30)), hy = 6 + Math.floor(rnd() * (TH - 20)), hw = 8 + Math.floor(rnd() * 7);
+        a.fillStyle = '#2c2a30'; a.fillRect(hx + 1, hy, hw - 2, 5); a.fillRect(hx, hy + 1, hw, 3);
+        a.fillStyle = '#3c3a40'; a.fillRect(hx + 2, hy + 1, hw - 4, 3);
+        a.fillStyle = '#78767e'; a.fillRect(hx + 2, hy + 5, hw - 4, 1);
+      }
+    }
+    bctx.fillStyle = L.road; bctx.fillRect(0, walkTop, C.WORLD_W, VIEW_H - walkTop);
+    var o = ((Math.floor(scrollX) % TW) + TW) % TW;
+    for (var x0 = -o; x0 < C.WORLD_W; x0 += TW) bctx.drawImage(asphalt, x0, walkTop);
   }
 
   // ---------- Hochwasser ----------

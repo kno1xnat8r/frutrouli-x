@@ -81,7 +81,7 @@
   // Winter 27.12.–28./29.02. · Frühling 01.03.–31.05. (seit 2.51; bis 2.50 wie im Poker-Spiel 14.03./15.03.)
   // · Sommer 01.06.–31.08. · Herbst 01.09.–30.11.
   // Hochwasser 22.09.–28.09. · Halloween 15.10.–31.10. · Weihnachten 01.12.–26.12. · Ostern Palmsonntag bis Ostermontag
-  var WORLDS = ['fruehling', 'ostern', 'sommer', 'herbst', 'hochwasser', 'halloween', 'winter', 'weihnachten'];
+  var WORLDS = ['fruehling', 'ostern', 'sommer', 'herbst', 'hochwasser', 'halloween', 'winter', 'weihnachten', 'geburtstag'];
 
   function easterSunday(year) {
     var a = year % 19, b = Math.floor(year / 100), c = year % 100;
