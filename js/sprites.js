@@ -40,7 +40,10 @@
     v: '#1e6a2e', // Gießkanne dunkel
     u: '#e24a28', // Schlauchboot rot-orange
     U: '#a8281c', // Schlauchboot dunkel
-    o: '#ff8a48'  // Schlauchboot Glanz
+    o: '#ff8a48', // Schlauchboot Glanz
+    t: '#1e4a5a', // Hahn Schwanz dunkel
+    k: '#3a7a80', // Hahn Schwanz Glanz
+    n: '#343c68'  // Schwalbe Rücken
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -993,6 +996,82 @@
     '..KKK..'
   ];
 
+  // ---------- Geburtstag (Lindenstraße, 60er Jahre) ----------
+  // Hahn (niedrig, 14 × 14): schaut nach links zu Ulli, roter Kamm, gelber Schnabel und Füße, dunkler Schwanz
+  var HAHN = [
+    '..KKK.........',
+    '.KRRRK....KK..',
+    '..KRRK...KttK.',
+    '..KWWWK.KtkttK',
+    '.KWKWWK.KtkktK',
+    'KYYWWWWKKtktK.',
+    '.KRWWWFKtkttK.',
+    '..KRWFFFKttK..',
+    '..KWFFBBFKKK..',
+    '..KFFBBBBFFK..',
+    '...KFFFFFFK...',
+    '....KKKKKK....',
+    '.....YK.YK....',
+    '....YYK.YYK...'
+  ];
+  // Milchkanne aus Blech (hoch, 16 × 24) mit Deckel und braunen Griffen
+  var MILCHKANNE = [
+    '.....KKKKKK.....',
+    '.....KLLLGK.....',
+    '....KKKKKKKK....',
+    '...KLWLLLLGDK...',
+    '..KLWLLLLLLGDK..',
+    '..KKKKKKKKKKKK..',
+    '....KLWLLGDK....',
+    '...KLWLLLLGDK...',
+    '.NKLWLLLLLLGDKN.',
+    'NMKLWLLLLLLGDKMN',
+    'NMKLWLLLLLLGDKMN',
+    '.NKLWLLLLLLGDKN.',
+    '..KLWLLLLLLGDK..',
+    '..KLWLLLLLLGDK..',
+    '..KLWLLLLLLGDK..',
+    '..KLWLLLLLLGDK..',
+    '..KLWLLLLLLGDK..',
+    '..KLWLLLLLLGDK..',
+    '..KLWLLLLLLGDK..',
+    '..KLWLLLLLLGDK..',
+    '..KKKKKKKKKKKK..',
+    '..KLWLLLLLLGDK..',
+    '..KDDDDDDDDDDK..',
+    '...KKKKKKKKKK...'
+  ];
+  // drei Schwalben (fliegend, 32 × 12), zwei Bilder mit wechselndem Flügelschlag
+  var SWALLOWS1 = [
+    '................................',
+    '................................',
+    '...........KKKKKKKKK.K..........',
+    '..........KRWWWKKKKKK...........',
+    '.....KK.....WWnKK....K..........',
+    '....KnK.......KnK........KK.....',
+    '...KnK.........K........KnK.....',
+    '.KKKKKKKKK.K...........KnK......',
+    'KRWWWKKKKKK..........KKKKKKKKK.K',
+    '..WWW......K........KRWWWKKKKKK.',
+    '......................WWW......K',
+    '................................'
+  ];
+  // zweites Bild: jede Schwalbe mit dem anderen Flügel
+  var SWALLOWS2 = [
+    '...............KK...............',
+    '..............KnK...............',
+    '.............KnK................',
+    '...........KKKKKKKKK.K..........',
+    '..........KRWWWKKKKKK...........',
+    '............WWW......K..........',
+    '.KKKKKKKKK.K....................',
+    'KRWWWKKKKKK..........KKKKKKKKK.K',
+    '..WWnKK....K........KRWWWKKKKKK.',
+    '....KnK...............WWnKK....K',
+    '.....K..................KnK.....',
+    '.........................K......'
+  ];
+
   var api = {
     PALETTE: PALETTE,
     ULLI: ULLI,
@@ -1019,7 +1098,8 @@
       halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
       weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] },
-      hochwasser: { low: [DRIFTLOG], high: [BETZI_RING], fly: [DUCK1, DUCK2] }
+      hochwasser: { low: [DRIFTLOG], high: [BETZI_RING], fly: [DUCK1, DUCK2] },
+      geburtstag: { low: [HAHN], high: [MILCHKANNE], fly: [SWALLOWS1, SWALLOWS2] }
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

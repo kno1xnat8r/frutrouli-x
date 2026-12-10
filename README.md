@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.59 (Testversion)**
+**Stand: Version 2.60 (Testversion)**
 
 ## Spielregeln
 
@@ -68,6 +68,7 @@ Die Welt richtet sich nach dem Datum:
 | Sommer | Gießkanne | Grill mit Rauch | Biene |
 | Herbst | Pfütze (Ulli spritzt und fällt) | Laubhaufen | Krähe |
 | Hochwasser | treibender Baumstamm | Betzi im Schwimmring | Stockente |
+| Geburtstag | Hahn | Milchkanne | drei Schwalben |
 | Halloween | Kürbis | Geist | Fledermaus |
 | Winter | Eisplatte (Ulli rutscht und fällt) | Schneemann | Schneeball |
 | Weihnachten | Geschenk | Tannenbaum | rote Christbaumkugel |
