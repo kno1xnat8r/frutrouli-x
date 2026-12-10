@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '2.62';
+var VERSION = '2.63';
 var CACHE = 'ulli-' + VERSION;
 // Hausbilder, die es wirklich gibt (wie STREET in js/app.js). Nur vorhandene Dateien eintragen:
 // Fehlt eine, scheitert das Speichern fürs Handy komplett und es kommen keine Updates mehr an.

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.62';
+  var VERSION = '2.63';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -20,11 +20,13 @@
   // Stufe und Highscore je Stufe (der alte gemeinsame Highscore aus 0.1–0.3 gehört zu Joggen)
   var level = load('ulli.stufe', G.DEFAULT_LEVEL);
   if (!G.LEVELS[level]) level = G.DEFAULT_LEVEL;
-  function hiFor(l) { return load('ulli.hi.' + l, l === 'joggen' ? load('ulli.hi', 0) : 0); }
-  var hi = hiFor(level);
+  // Am Geburtstag eigene Rekorde (der kleine Ulli), je Stufe getrennt
+  function hiKey(l, w) { return 'ulli.hi.' + (w === 'geburtstag' ? 'geburtstag.' : '') + l; }
+  function hiFor(l, w) { return load(hiKey(l, w), l === 'joggen' && w !== 'geburtstag' ? load('ulli.hi', 0) : 0); }
   var muted = load('ulli.mute', false);
   var worldPick = DEV ? (params.get('welt') || load('ulli.welt', 'auto')) : 'auto';
   if (worldPick !== 'auto' && G.WORLDS.indexOf(worldPick) < 0) worldPick = 'auto';
+  var hiWorld = currentWorld(), hi = hiFor(level, hiWorld);   // Rekord passend zu Stufe und Welt
 
   // ---------- Grafiken aus Text erzeugen ----------
   function makeSprite(rows) {
@@ -1275,7 +1277,7 @@
         } else if (fall && fall.kind === 'kid') { SFX.hit(); SFX.sob(); }
         else SFX.hit();
         if (!WORLD_LOOK[w].kid) dumbbell = { x: C.ULLI_X + (WORLD_LOOK[w].water ? BOAT_DX + 2 : 1), y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
-        if (state.score > hi) { hi = state.score; save('ulli.hi.' + state.level, hi); newRecord = true; } else newRecord = false;
+        if (state.score > hi) { hi = state.score; save(hiKey(state.level, w), hi); newRecord = true; } else newRecord = false;
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) { /* egal */ } }
       }
     }
@@ -1885,7 +1887,7 @@
     // Zusatzhinweise klein auf dunklem Feld
     var top = safeTop + 40;
     if (state.mode === 'ready') {
-      drawTextC(bctx, 'LAUF', top, 3, light, ink);
+      drawTextC(bctx, w === 'geburtstag' ? 'ALLES GUTE' : 'LAUF', top, 3, light, ink);
       drawTextC(bctx, 'ULLI', top + 19, 5, light, ink);
       var y2 = textPanel([['TIPPEN ZUM', light], ['STARTEN', light]], top + 52, 2);
       y2 = textPanel([['KURZ TIPPEN: KLEINER SPRUNG'], ['HALTEN: HOHER SPRUNG']], y2 + 3, 1);
@@ -1941,6 +1943,7 @@
     var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now; acc += dt;
     state.sizes = obstaclesFor(currentWorld()).sizes;
+    if (currentWorld() !== hiWorld) { hiWorld = currentWorld(); hi = hiFor(level, hiWorld); newRecord = false; }   // Welt gewechselt: deren Rekord zeigen
     state.hit = WORLD_LOOK[currentWorld()].kid ? C.HIT_KID : null;   // der kleine Ulli ist niedriger
     while (acc >= STEP) {
       G.step(state, STEP);
@@ -2045,7 +2048,7 @@
     var order = G.LEVEL_ORDER;
     level = order[(order.indexOf(level) + 1) % order.length];
     save('ulli.stufe', level);
-    state.level = level; hi = hiFor(level); newRecord = false;
+    state.level = level; hi = hiFor(level, currentWorld()); newRecord = false;
     SFX.click(); updateButtons(true);
   });
   guard(btnUpdate, function () { SFX.click(); checkForUpdate(true); });

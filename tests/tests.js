@@ -295,6 +295,18 @@
     eq(G.worldFor(d(2027, 3, 30)), 'fruehling');
   });
 
+  test('Geburtstag 17.04. bis 19.04., auch wenn Ostern darauf fällt', function () {
+    eq(G.worldFor(d(2027, 4, 16)), 'fruehling');
+    eq(G.worldFor(d(2027, 4, 17)), 'geburtstag');
+    eq(G.worldFor(d(2027, 4, 19)), 'geburtstag');
+    eq(G.worldFor(d(2027, 4, 20)), 'fruehling');
+    eq(G.easterSunday(2025).getDate(), 20, 'Ostern 2025 am 20.04.');
+    eq(G.worldFor(d(2025, 4, 16)), 'ostern');
+    eq(G.worldFor(d(2025, 4, 17)), 'geburtstag', 'Geburtstag vor Ostern');
+    eq(G.worldFor(d(2025, 4, 19)), 'geburtstag');
+    eq(G.worldFor(d(2025, 4, 20)), 'ostern');
+  });
+
   test('Hochwasser 22.09. bis 28.09.', function () {
     eq(G.worldFor(d(2027, 9, 21)), 'herbst');
     eq(G.worldFor(d(2027, 9, 22)), 'hochwasser');

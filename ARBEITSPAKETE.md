@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 10.12.2026 · aktuelle Version: 2.62 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 10.12.2026 · aktuelle Version: 2.63 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Geburtstagswelt, Schritt 4b | Welt läuft vom 17.04. bis 19.04. von selbst, mit Vorrang vor allen Welten, auch vor Ostern (Test mit 2027 und 2025, Ostern am 20.04.; jetzt 38). Eigene Rekorde je Stufe (`ulli.hi.geburtstag.<Stufe>`), die normalen bleiben unberührt; beim Wechsel der Welt zeigt „HI“ den passenden Rekord. Startbildschirm: „ALLES GUTE“ über „ULLI“. Noch nicht im Bildtest | 2.63 |
 | Geburtstagswelt, Schritt 4a: Musik | Happy Birthday (gemeinfrei) als 8-bit-Fassung in C-Dur, 3/4-Takt, mit Auftakt; Begleitung als eigene tiefe Stimme im Walzertakt (C, G7, C7, F). Melodie und Begleitung je 24 Schläge, laufen in der Wiederholung gleich. Hinweis „NEUE WELT IN … TAGEN“ bleibt vor dem Geburtstag stehen (Entscheidung 10.12.2026: damit das Spiel geöffnet wird) | 2.62 |
 | Geburtstagswelt, Schritt 3 von 4 | Der kleine Ulli (24 × 33, Sprung 30): Wuschelhaare, Pulli, kurze Hose, hält nichts. Trefferzone gleich breit und gleiche Fußkante wie Ulli, nur niedriger (`HIT_KID`), deshalb gleiche Reaktionszeit; unter den Schwalben läuft er sicher durch, der hohe Sprung trifft sie. Zusammenstoß: kippt nach vorn über die Fußspitzen, landet vor dem Hindernis auf dem Bauch, Kopf hoch, weint (Tränen tropfen, drei Schluchzer als Ton). Keine Hantel. Neuer Test (jetzt 37) | 2.61 |
 | Geburtstagswelt, Schritt 2 von 4 | Hindernisse nach den Vorlagen: Hahn (niedrig, 14 × 14, schaut zu Ulli), Milchkanne aus Blech (hoch, 16 × 24), drei Schwalben (fliegend, 32 × 12, zwei Bilder mit wechselndem Flügelschlag). Drei neue Farben (t, k, n). Fairness-Tests decken sie automatisch mit ab | 2.60 |
@@ -63,7 +64,7 @@ Verworfen: Querformat auf dem Handy.
 
 | Idee | Aufwand | Risiko | Offene Fragen |
 |---|---|---|---|
-| **Geburtstagswelt (Spezial-Welt)**, aktiv **17.–19.04.**, **Vorrang vor allen Welten** (auch vor Ostern, falls Ostern in diese Tage fällt). **Kulisse:** „Lindenstraße“, ein Dorf in Ostdeutschland in den 60er Jahren: Straße **ohne Gehweg**, viel Grün an und um die Häuser (Bäume, große Büsche). Häuserbilder hat der Nutzer schon erstellt (nur eine Version, keine Jahreszeiten). **Spielfigur:** der **10-jährige Ulli** (Vorlage vom Nutzer), etwas kleiner als Ulli. **Zusammenstoß:** fällt **nach vorn und weint**. **Eigene Rekorde** für diese Welt. Noch vorgeschlagen: Hindernisse Geschenk, Torte, Luftballon; Musik „Happy Birthday“. Code: Straßenplan je Welt statt fest Buschmühlenweg | groß | gering bis mittel (bestehende Welten per Bildtest abgesichert) | Belag der Straße, Hintergrund hinter den Häusern, Überschrift statt „LAUF ULLI“, Größe und Trefferzone der Figur, was sie in der Hand hält, Hindernisse und Musik bestätigen, Gegenstände in den Lücken |
+| **Geburtstagswelt (Spezial-Welt)**, aktiv **17.–19.04.**, **Vorrang vor allen Welten**. **Eingebaut in 2.58–2.63** (siehe Erledigt): Lindenstraße mit Häusern A–J, Bäumen und Büschen, Heuwagen, Fahrrad, eigener Hintergrund, Asphalt ohne Gehweg, Sepiaton (mittel); Hahn, Milchkanne, drei Schwalben; der kleine Ulli fällt nach vorn und weint; Happy Birthday; eigene Rekorde; Titel „ALLES GUTE ULLI“ | – | gering (bestehende Welten per Bildtest abgesichert) | auf dem Handy prüfen (Schwalben gut erkennbar? Schluchzen? Sepia?), Feinheiten und Abstände der Häuser, danach in den Bildtest aufnehmen (hinten an `WELTEN`) |
 | **Weitere Häuser**: 7 Häuser eingebaut (2.44), alle Jahreszeiten seit 2.49. Für weitere Häuser: `python3 tools/neue_haeuser.py <Ordner> <Version>` | Bilder groß | gering | Bei den anderen Versionen Bürgersteig je Bild neu messen (`UNTEN_AB`). **08-01:** Original heißt `08-01-A_Haus.png`, kommt mit Mauer: Mauer immer abschneiden (`UNTEN_AB` = Oberkante der Mauer). **10-E** (Ensemble 10 + 10-01) eingebaut (2.49) |
 | **Zweite Spielfigur** (gleiche Größe und Trefferzone wie Ulli, alle Posen inkl. Weihnachtsvariante) | mittel | gering bis mittel | Wer? Passt der Name „Lauf Ulli“ dann noch? |
 

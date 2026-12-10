@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.62 (Testversion)**
+**Stand: Version 2.63 (Testversion)**
 
 ## Spielregeln
 
@@ -57,7 +57,7 @@ Die Welt richtet sich nach dem Datum:
 | Hochwasser | 22.09.–28.09. (statt Herbst) |
 | Halloween | 15.10.–31.10. (statt Herbst) |
 | Weihnachten | 01.12.–26.12. |
-| Geburtstag (Lindenstraße) | im Aufbau, bisher nur über den Knopf WELT; geplant 17.04.–19.04. (hat Vorrang) |
+| Geburtstag (Lindenstraße) | 17.04.–19.04. (hat Vorrang vor allen Welten, auch vor Ostern); eigene Rekorde, Titel „ALLES GUTE ULLI“ |
 
 ## Hindernisse je Welt
 

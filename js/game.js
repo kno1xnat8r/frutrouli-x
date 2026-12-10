@@ -102,6 +102,7 @@
     var today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     var palm = new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() - 7);
     var easterMonday = new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + 1);
+    if (md >= 417 && md <= 419) return 'geburtstag';   // Ullis Geburtstag: hat Vorrang vor allem, auch vor Ostern
     if (today >= palm && today <= easterMonday) return 'ostern';
     if (md >= 922 && md <= 928) return 'hochwasser';   // Spezial-Welt mitten im Herbst
     if (md >= 1015 && md <= 1031) return 'halloween';
