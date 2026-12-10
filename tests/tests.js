@@ -81,6 +81,7 @@
     check('Hantel', S.DUMBBELL);
     Object.keys(S.ULLI_BOAT).forEach(function (k) { check('Ulli im Boot ' + k, S.ULLI_BOAT[k]); });
     check('Ruder', S.PADDLE);
+    Object.keys(S.KID).forEach(function (k) { check('kleiner Ulli ' + k, S.KID[k]); });
     ['low', 'high', 'fly'].forEach(function (k) { S.OBSTACLES[k].forEach(function (r, i) { check(k + i, r); }); });
   });
   test('Palette: kein Farbbuchstabe ist doppelt vergeben', function () {
@@ -131,6 +132,20 @@
     ok(!G.overlap(me, G.obstacleBox(bee)), 'stehend');
     s.y = 20;
     ok(G.overlap(G.ulliBox(s), G.obstacleBox(bee)), 'im Sprung');
+  });
+
+  test('Kleiner Ulli: Trefferzone passt zur Figur, unter den Schwalben sicher, hoher Sprung trifft sie', function () {
+    var K = C.HIT_KID, run = S.KID.run1;
+    eq(run.length, 33); eq(run[0].length, 24); ok(S.KID.jump.length <= run.length);
+    ok(C.ULLI_H - K.y <= run.length, 'Trefferzone ragt nicht über den Kopf');
+    eq(C.ULLI_H - K.y - K.h, C.ULLI_H - C.HIT.y - C.HIT.h, 'Fußkante wie bei Ulli');
+    eq(K.w, C.HIT.w, 'gleich breit: Reaktionszeit und Doppel-Hindernisse wie bei Ulli');
+    var s = G.newState({ sizes: sizes() }); s.hit = K;
+    var fly = S.WORLD_OBSTACLES.geburtstag.fly[0];
+    var birds = { kind: 'fly', x: G.ulliBox(s).x, y: C.FLY_BOTTOM, w: fly[0].length, h: fly.length };
+    ok(!G.overlap(G.ulliBox(s), G.obstacleBox(birds)), 'stehend');
+    s.y = G.maxJumpHeight();
+    ok(G.overlap(G.ulliBox(s), G.obstacleBox(birds)), 'hoher Sprung');
   });
 
   test('Welt-Hindernisse: gleiche Rolle wie der Grundsatz (hoch bleibt hoch, niedrig bleibt niedrig)', function () {

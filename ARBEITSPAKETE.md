@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 10.12.2026 · aktuelle Version: 2.60 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 10.12.2026 · aktuelle Version: 2.61 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Geburtstagswelt, Schritt 3 von 4 | Der kleine Ulli (24 × 33, Sprung 30): Wuschelhaare, Pulli, kurze Hose, hält nichts. Trefferzone gleich breit und gleiche Fußkante wie Ulli, nur niedriger (`HIT_KID`), deshalb gleiche Reaktionszeit; unter den Schwalben läuft er sicher durch, der hohe Sprung trifft sie. Zusammenstoß: kippt nach vorn über die Fußspitzen, landet vor dem Hindernis auf dem Bauch, Kopf hoch, weint (Tränen tropfen, drei Schluchzer als Ton). Keine Hantel. Neuer Test (jetzt 37) | 2.61 |
 | Geburtstagswelt, Schritt 2 von 4 | Hindernisse nach den Vorlagen: Hahn (niedrig, 14 × 14, schaut zu Ulli), Milchkanne aus Blech (hoch, 16 × 24), drei Schwalben (fliegend, 32 × 12, zwei Bilder mit wechselndem Flügelschlag). Drei neue Farben (t, k, n). Fairness-Tests decken sie automatisch mit ab | 2.60 |
 | Geburtstag: Sepiaton | Leichter Sepiaton über der Spielwelt wie ein altes Foto (Farben halb ausgebleicht, dann warm getönt; `sepia` in WORLD_LOOK), Schrift und Knöpfe bleiben farbig. Stärke „mittel“ (gewählt am 10.12.2026 aus leicht/mittel/stark) | 2.59 |
 | Geburtstagswelt, Schritt 1 von 4 | Welt „GEBURTSTAG“ (vorerst nur über den Knopf WELT): eigene Straße Lindenstraße mit den Häusern A bis J (Kirche J am Ende, kleiner), Bordstein unten abgeschnitten, eingeschlossene Hintergrundreste (Torbogen C, Vordach D) freigestellt; dicht gedrängte Linden, Fichten und Büsche, Heuwagen, Fahrrad; eigener Hintergrund (gespiegelt weitergeführt); Schild „LINDENSTRASSE“ in der Schilderschrift; Rasen und durchgehender Asphalt mit Rissen und Schlaglöchern, kein Gehweg. Bilder mit `python3 tools/geburtstag.py`. Noch nicht im Bildtest | 2.58 |

@@ -13,6 +13,8 @@
     ULLI_H: 40,
     // Trefferzone von Ulli relativ zur Grafik (großzügig: Hantel, Arme und Schuhspitzen zählen nicht)
     HIT: { x: 9, y: 3, w: 12, h: 35 },
+    // der kleine Ulli (Geburtstag, 33 px hoch): gleich breit, Fußkante gleich, nur niedriger (Haarspitzen zählen nicht)
+    HIT_KID: { x: 9, y: 10, w: 12, h: 28 },
     GRAVITY: 1250,
     JUMP_V: 365,         // Sprung bei gehaltenem Finger: ca. 53 px hoch
     JUMP_CUT: 190,       // früh loslassen: Aufstieg wird auf diese Geschwindigkeit gebremst (ca. 14 px)
@@ -138,7 +140,8 @@
 
   // Koordinaten: y = Höhe über dem Boden (nach oben positiv). Rechtecke: x, y (Unterkante), w, h.
   function ulliBox(s) {
-    return { x: C.ULLI_X + C.HIT.x, y: s.y + (C.ULLI_H - C.HIT.y - C.HIT.h), w: C.HIT.w, h: C.HIT.h };
+    var H = s.hit || C.HIT;   // s.hit: eigene Trefferzone je Figur (sonst die von Ulli)
+    return { x: C.ULLI_X + H.x, y: s.y + (C.ULLI_H - H.y - H.h), w: H.w, h: H.h };
   }
   function obstacleBox(o, level) {
     var k = lv(level).inset;

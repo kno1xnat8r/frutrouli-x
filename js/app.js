@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.60';
+  var VERSION = '2.61';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -59,6 +59,8 @@
     paddle: makeSprite(S.PADDLE), paddleFlat: makeSprite(rotate(S.PADDLE)),
     keel: makeSprite(S.BOAT_KEEL), swimHead: makeSprite(S.HEAD_SWIM),
   };
+  // der kleine Ulli (Geburtstag): eigene Bilder, hält nichts in der Hand
+  var SPR_KID = { run1: makeSprite(S.KID.run1), run2: makeSprite(S.KID.run2), jump: makeSprite(S.KID.jump), hit: makeSprite(S.KID.hit), lie: makeSprite(S.KID.lie) };
   SPR_ALL = SPR; SPR_XMAS_ALL = {};
   for (var sk in SPR) SPR_XMAS_ALL[sk] = SPR_XMAS[sk] || SPR[sk];
   // Hindernisse je Welt (Grundsatz plus Ersatz aus WORLD_OBSTACLES)
@@ -85,7 +87,7 @@
     winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' }, set: 'winter' , lawn: ['#e6eef6', '#c8d4e2'] },
     weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] },
     // Geburtstag: Lindenstraße, ein Dorf in den 60er Jahren, eigene Häuser (LIND) und Asphalt ohne Gehweg (lind)
-    geburtstag:  { name: 'GEBURTSTAG',  sky: ['#b3f9fa', '#b3f9fa', '#b3f9fa'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'none', fxCol: ['#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a60', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#6ea646', '#548234'] , set: 'sommer', lind: true, sepia: [0.5, 0.6] }
+    geburtstag:  { name: 'GEBURTSTAG',  sky: ['#b3f9fa', '#b3f9fa', '#b3f9fa'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'none', fxCol: ['#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a60', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#6ea646', '#548234'] , set: 'sommer', lind: true, sepia: [0.5, 0.6], kid: true }
   };
   // ---------- Häuser ----------
   var HOUSE_PARALLAX = 0.7;
@@ -1057,7 +1059,8 @@
     splash: function () { noise(0.3, 0.3); tone('sine', 500, 120, 0.25, 0.08); },
     slip: function () { tone('square', 900, 1400, 0.18, 0.05); tone('square', 300, 70, 0.35, 0.08, 0.15); },
     milestone: function () { tone('square', 660, 660, 0.07, 0.06); tone('square', 990, 990, 0.1, 0.06, 0.08); },
-    click: function () { tone('square', 500, 500, 0.04, 0.05); }
+    click: function () { tone('square', 500, 500, 0.04, 0.05); },
+    sob: function () { tone('triangle', 620, 430, 0.28, 0.07, 0.3); tone('triangle', 600, 400, 0.32, 0.07, 0.65); tone('triangle', 560, 330, 0.5, 0.07, 1.05); }   // Weinen: drei Schluchzer
   };
 
   // ---------- Musik (8-bit, nur in einzelnen Welten, läuft nur während einer Runde) ----------
@@ -1232,6 +1235,11 @@
         if (state.hitKind === 'low' && lowOwn && w === 'herbst') fall = { kind: 'splash' };
         if (state.hitKind === 'low' && lowOwn && w === 'winter') fall = { kind: 'ice' };
         if (WORLD_LOOK[w].water) fall = { kind: 'boat' };   // Hochwasser: bei jedem Zusammenstoß kentert das Boot
+        if (WORLD_LOOK[w].kid) {                            // der kleine Ulli fällt nach vorn und weint
+          fall = { kind: 'kid', ox: null };                 // ox: linke Kante des Hindernisses am Boden, vor dem er landet
+          var me0 = G.ulliBox(state);
+          state.obstacles.forEach(function (o) { if (o.kind !== 'fly' && o.x + o.w > me0.x && (fall.ox === null || o.x < fall.ox)) fall.ox = o.x; });
+        }
         if (fall && (fall.kind === 'splash' || fall.kind === 'boat')) {
           SFX.splash();
           for (var d = 0; d < 16; d++) drops.push({
@@ -1244,8 +1252,9 @@
             x: C.ULLI_X + 14 + Math.random() * 10, y: GROUND - 1, vx: 30 + Math.random() * 60, vy: -(20 + Math.random() * 50),
             col: '#e8f6ff', life: 0.5
           });
-        } else SFX.hit();
-        dumbbell = { x: C.ULLI_X + (WORLD_LOOK[w].water ? BOAT_DX + 2 : 1), y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
+        } else if (fall && fall.kind === 'kid') { SFX.hit(); SFX.sob(); }
+        else SFX.hit();
+        if (!WORLD_LOOK[w].kid) dumbbell = { x: C.ULLI_X + (WORLD_LOOK[w].water ? BOAT_DX + 2 : 1), y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
         if (state.score > hi) { hi = state.score; save('ulli.hi.' + state.level, hi); newRecord = true; } else newRecord = false;
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) { /* egal */ } }
       }
@@ -1712,6 +1721,7 @@
 
   function drawUlli() {
     if (WORLD_LOOK[currentWorld()].water) { drawBoatUlli(); return; }
+    if (WORLD_LOOK[currentWorld()].kid) { drawKid(); return; }
     var spr, bob = 0, SPR = currentWorld() === 'weihnachten' ? SPR_XMAS_ALL : SPR_ALL; // an Weihnachten mit Mütze
     if (state.mode === 'over') spr = SPR.hit;
     else if (!state.grounded) spr = SPR.jump;
@@ -1734,6 +1744,42 @@
     }
     var top = GROUND - Math.round(state.y) - spr.height - bob;
     bctx.drawImage(spr, C.ULLI_X, top);
+  }
+  // Der kleine Ulli: 4 Pixel schmaler als Ulli, deshalb 2 Pixel weiter rechts (Trefferzone liegt gleich).
+  // Beim Zusammenstoß kippt er nach vorn um (über die Fußspitzen), liegt dann auf dem Bauch und weint.
+  function drawKid() {
+    var spr, bob = 0, x = C.ULLI_X + 2;
+    if (state.mode === 'over' && fall) {
+      var t = state.overT, lie = SPR_KID.lie;
+      // liegt vor dem Hindernis (Kopf berührt es fast), nicht darauf; ganz links höchstens bis zum Bildrand
+      var lx = fall.ox === null ? x + 2 : Math.max(2, Math.min(x + 2, Math.round(fall.ox) - lie.width + 1)), ly = GROUND - lie.height;
+      if (t < 0.25) {
+        var k = t / 0.25, foot = x + 20 + (lx - x - 20) * k;   // Drehpunkt an den Fußspitzen, prallt dabei etwas zurück
+        spr = SPR_KID.hit;
+        bctx.save();
+        bctx.translate(Math.round(foot), GROUND - Math.round(state.y * (1 - k)));
+        bctx.rotate(k * k * Math.PI / 2);
+        bctx.drawImage(spr, -20, -spr.height);
+        bctx.restore();
+        return;
+      }
+      bctx.drawImage(lie, lx, ly);
+      // Tränen tropfen aus beiden Augen auf die Straße
+      bctx.fillStyle = S.PALETTE.p;
+      for (var e = 0; e < 2; e++) {
+        var ph = ((t - 0.25) * 1.6 + e * 0.5) % 1, ex = lx + (e ? 31 : 26), ey = ly + 17 + Math.round(ph * 7);
+        bctx.fillRect(ex, ey, 1, 2);
+      }
+      return;
+    }
+    if (state.mode === 'over') spr = SPR_KID.hit;
+    else if (!state.grounded) spr = SPR_KID.jump;
+    else if (state.mode === 'ready') spr = SPR_KID.run1;
+    else {
+      var f = Math.floor(state.dist / 12) % 2;
+      spr = f ? SPR_KID.run2 : SPR_KID.run1; bob = f ? 1 : 0;
+    }
+    bctx.drawImage(spr, x, GROUND - Math.round(state.y) - spr.height - bob);
   }
   function drawDrops() {
     for (var i = 0; i < drops.length; i++) { var p = drops[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 2); }
@@ -1875,6 +1921,7 @@
     var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now; acc += dt;
     state.sizes = obstaclesFor(currentWorld()).sizes;
+    state.hit = WORLD_LOOK[currentWorld()].kid ? C.HIT_KID : null;   // der kleine Ulli ist niedriger
     while (acc >= STEP) {
       G.step(state, STEP);
       onEvents();

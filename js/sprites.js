@@ -43,7 +43,12 @@
     o: '#ff8a48', // Schlauchboot Glanz
     t: '#1e4a5a', // Hahn Schwanz dunkel
     k: '#3a7a80', // Hahn Schwanz Glanz
-    n: '#343c68'  // Schwalbe Rücken
+    n: '#343c68', // Schwalbe Rücken
+    x: '#c0501c', // Pulli des kleinen Ulli
+    X: '#8a3412', // Pulli dunkel
+    b: '#e0b47a', // kurze Hose
+    d: '#a87c4a', // Hose dunkel
+    m: '#4a2c18'  // Schuhe braun
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -996,6 +1001,115 @@
     '..KKK..'
   ];
 
+  // ---------- Der kleine Ulli (Geburtstag: Ulli mit 10 Jahren) ----------
+  // 24 breit, 33 hoch (Sprung 30): Kopf mit Wuschelhaaren, Pulli, kurze helle Hose, braune Schuhe; hält nichts in der Hand
+  var KID_HEAD = [
+    '..........K.K...........',
+    '.......KK.KHK.KK........',
+    '......KhhKhhhKhhK.......',
+    '.....KhhHhhhHhhHhK......',
+    '....KhhhhHhhhhhHhhK.....',
+    '....KhhHhhhhhhhhhhK.....',
+    '...KhhhhSSSSShhSSSK.....',
+    '...KhhhSSSShhSShhSSK....',
+    '...KhhSSSSSSSKSSSKSK....',
+    '....KhSSSSSSSKSSSKSK....',
+    '....KOSBBSSSSSSSSSSK....',
+    '....KOSBBSSSSSKKKKSK....',
+    '.....KOSSSSSSKRRRKK.....',
+    '......KKOSSSSSSKKSK.....',
+    '........KKKKKKKKKK......'
+  ];
+  // weinend: Augen zugekniffen, Tränen, offener Mund
+  var KID_CRY = [
+    '..........K.K...........',
+    '.......KK.KHK.KK........',
+    '......KhhKhhhKhhK.......',
+    '.....KhhHhhhHhhHhK......',
+    '....KhhhhHhhhhhHhhK.....',
+    '....KhhHhhhhhhhhhhK.....',
+    '...KhhhhSSSSShhSSSK.....',
+    '...KhhhSSSShShhhhhSK....',
+    '...KhhSSSSSSSSSSSSSK....',
+    '....KhSSSSSSKKKSKKKK....',
+    '....KOSBBSSSSpSSSSpK....',
+    '....KOSBBSSSSKKKKKSK....',
+    '.....KOSSSSSKRRRRKK.....',
+    '......KKOSSSSKKKKSK.....',
+    '........KKKKKKKKKK......'
+  ];
+  var KID_BODY = [
+    '.......KxxxxxxxxxK......',
+    '.....KKxXxxxxxxxxxK.KKK.',
+    '....KxxxXxxxxxxxxxxKSSSK',
+    '...KxxxxXxxxxxxxxxxKSBSK',
+    '..KxxxKxXxxxxxxxxxKKSSSK',
+    '..KSSKKxxXxxxxxxxxK.KKK.',
+    '..KSSSKxxxXxxxxxxxK.....',
+    '...KKK.KXXXXXXXXXK......',
+    '.......KbbbbbbbbbK......'
+  ];
+  // Beine: Schritt, nah beieinander, im Sprung angezogen
+  var KID_LEGS1 = [
+    '......KbbbbbbbbbbK......',
+    '.....KbbbbdKKbbbbbK.....',
+    '....KbbbbdK..KbbbbbK....',
+    '...KbbbbdK....KbbbbbK...',
+    '..KbbbbK.......KbbbbK...',
+    '.KmmmmK.........KbbbK...',
+    'KmmmmmK.........KmmmmK..',
+    '.KKKKK.........KmmmmmmK.',
+    '................KKKKKKK.'
+  ];
+  var KID_LEGS2 = [
+    '.......KbbbbbbbbbK......',
+    '.......KbbbbdbbbbK......',
+    '........KbbbdbbbK.......',
+    '........KbbbKbbbK.......',
+    '........KbbbKbbbK.......',
+    '........KbbbKbbbK.......',
+    '.......KmmmmKmmmmK......',
+    '.......KmmmmmKmmmmmK....',
+    '........KKKKKKKKKKKK....'
+  ];
+  var KID_LEGSJ = [
+    '......KbbbbbbbbbbK......',
+    '.....KbbbbdKbbbbbbK.....',
+    '....KbbbbdK.KbbbbbbK....',
+    '...KmmmmK....KbbbbK.....',
+    '...KmmmmK....KmmmmmK....',
+    '....KKKK.....KKKKKK.....'
+  ];
+  // nach vorn hingefallen: liegt auf dem Bauch, Kopf hoch, weint (33 × 24)
+  var KID_LIE = [
+    '..K..............................',
+    '.KmK.............................',
+    '.KmmK......KKK...................',
+    '.KmmbK....KSSxK..................',
+    '.KmmbbK...KSSxxK.................',
+    '.KmmbbbK..KSKxxxK................',
+    '..KKbbbbK..KKKxxK......K.K.......',
+    '....KbbbbKKxxxxxxK..KK.KHK.KK....',
+    '.....dbbbbXxxXXXXx.KhhKhhhKhhK...',
+    '.....KdbbbXxXxxxxxKhhHhhhHhhHhK..',
+    '......KdbbXXxxxxxKhhhhHhhhhhHhhK.',
+    '.......KbbXxxxxxxKhhHhhhhhhhhhhK.',
+    '.......KbbXxxxxxKhhhhSSSSShhSSSK.',
+    '......KbbbXxxxxxKhhhSSSShShhhhhSK',
+    '.....KbbbbXxxxxxKhhSSSSSSSSSSSSSK',
+    '.K..KbbbbbXxxxxxxKhSSSSSSKKKSKKKK',
+    'KmKKbbbbbbXxxxxxxKOSBBSSSSpSSSSpK',
+    'KmmbbbbbKKKxxxxxxKOSBBSSSSKKKKKSK',
+    'KmmbbbbK...KKKxxK.KOSSSSSKRRRRKK.',
+    'KmmbbbK......KKK...KKOSSSSKKKKSK.',
+    'KmmKKK......KSSSK....KKKKKKKKKK..',
+    'KmK.........KSBSK................',
+    'KK..........KSSSK................',
+    '.............KKK.................'
+  ];
+  var KID = { run1: KID_HEAD.concat(KID_BODY, KID_LEGS1), run2: KID_HEAD.concat(KID_BODY, KID_LEGS2), jump: KID_HEAD.concat(KID_BODY, KID_LEGSJ),
+    hit: KID_CRY.concat(KID_BODY, KID_LEGS2), lie: KID_LIE };
+
   // ---------- Geburtstag (Lindenstraße, 60er Jahre) ----------
   // Hahn (niedrig, 14 × 14): schaut nach links zu Ulli, roter Kamm, gelber Schnabel und Füße, dunkler Schwanz
   var HAHN = [
@@ -1074,6 +1188,7 @@
 
   var api = {
     PALETTE: PALETTE,
+    KID: KID,
     ULLI: ULLI,
     ULLI_XMAS: ULLI_XMAS,
     DUMBBELL: DUMBBELL,

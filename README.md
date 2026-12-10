@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.60 (Testversion)**
+**Stand: Version 2.61 (Testversion)**
 
 ## Spielregeln
 
@@ -73,7 +73,7 @@ Die Welt richtet sich nach dem Datum:
 | Winter | Eisplatte (Ulli rutscht und fällt) | Schneemann | Schneeball |
 | Weihnachten | Geschenk | Tannenbaum | rote Christbaumkugel |
 
-An Weihnachten trägt Ulli eine Weihnachtsmütze. Bei Hochwasser sitzt Ulli im Schlauchboot und rudert; bei jedem Zusammenstoß kentert das Boot. Die Grafiken stehen in `js/sprites.js` (`WORLD_OBSTACLES`).
+An Weihnachten trägt Ulli eine Weihnachtsmütze. Bei Hochwasser sitzt Ulli im Schlauchboot und rudert; bei jedem Zusammenstoß kentert das Boot. Am Geburtstag läuft der kleine Ulli (10 Jahre, ohne Hantel, etwas niedrigere Trefferzone); bei einem Zusammenstoß fällt er nach vorn und weint. Die Grafiken stehen in `js/sprites.js` (`WORLD_OBSTACLES`).
 
 ## Straße und Häuser
 
