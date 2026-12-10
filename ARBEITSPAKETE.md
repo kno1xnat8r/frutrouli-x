@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 10.12.2026 · aktuelle Version: 2.58 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 10.12.2026 · aktuelle Version: 2.59 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Geburtstag: Sepiaton | Leichter Sepiaton über der Spielwelt wie ein altes Foto (Farben halb ausgebleicht, dann warm getönt; `sepia` in WORLD_LOOK), Schrift und Knöpfe bleiben farbig. Stärke „mittel“ (gewählt am 10.12.2026 aus leicht/mittel/stark) | 2.59 |
 | Geburtstagswelt, Schritt 1 von 4 | Welt „GEBURTSTAG“ (vorerst nur über den Knopf WELT): eigene Straße Lindenstraße mit den Häusern A bis J (Kirche J am Ende, kleiner), Bordstein unten abgeschnitten, eingeschlossene Hintergrundreste (Torbogen C, Vordach D) freigestellt; dicht gedrängte Linden, Fichten und Büsche, Heuwagen, Fahrrad; eigener Hintergrund (gespiegelt weitergeführt); Schild „LINDENSTRASSE“ in der Schilderschrift; Rasen und durchgehender Asphalt mit Rissen und Schlaglöchern, kein Gehweg. Bilder mit `python3 tools/geburtstag.py`. Noch nicht im Bildtest | 2.58 |
 | Hochwasser-Welt abgeschlossen | Alle Punkte der Vorschaubilder umgesetzt (2.52–2.57), aus der Merkliste entfernt. Musik: bewusst keine (Entscheidung 09.12.2026; Händel „Wassermusik“ bleibt als Idee) | – |
 | Bildtest mit Hochwasser | Hochwasser-Welt in den Bildtest aufgenommen (am Ende der Liste, damit die anderen Welten gleich bleiben): 8 Welten × 20 = 160 Bilder; die 140 bisherigen Referenzbilder unverändert | Test |

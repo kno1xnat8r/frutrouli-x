@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.58';
+  var VERSION = '2.59';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -85,7 +85,7 @@
     winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' }, set: 'winter' , lawn: ['#e6eef6', '#c8d4e2'] },
     weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] },
     // Geburtstag: Lindenstraße, ein Dorf in den 60er Jahren, eigene Häuser (LIND) und Asphalt ohne Gehweg (lind)
-    geburtstag:  { name: 'GEBURTSTAG',  sky: ['#b3f9fa', '#b3f9fa', '#b3f9fa'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'none', fxCol: ['#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a60', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#6ea646', '#548234'] , set: 'sommer', lind: true }
+    geburtstag:  { name: 'GEBURTSTAG',  sky: ['#b3f9fa', '#b3f9fa', '#b3f9fa'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'none', fxCol: ['#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a60', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#6ea646', '#548234'] , set: 'sommer', lind: true, sepia: [0.5, 0.6] }
   };
   // ---------- Häuser ----------
   var HOUSE_PARALLAX = 0.7;
@@ -1855,6 +1855,14 @@
       drawUlli();
     }
     for (var i = 0; i < particles.length; i++) { var p = particles[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.l || p.s); }
+    var sep = WORLD_LOOK[w].sepia;
+    if (sep) {   // Sepiaton wie ein altes Foto: [Ausbleichen, warme Tönung] je 0 bis 1; Schrift und Knöpfe bleiben farbig
+      bctx.globalCompositeOperation = 'saturation'; bctx.globalAlpha = sep[0]; bctx.fillStyle = '#808080';   // Farben etwas ausbleichen
+      bctx.fillRect(0, 0, C.WORLD_W, VIEW_H);
+      bctx.globalCompositeOperation = 'multiply'; bctx.globalAlpha = sep[1]; bctx.fillStyle = '#f0d2a0';      // dann warm tönen
+      bctx.fillRect(0, 0, C.WORLD_W, VIEW_H);
+      bctx.globalCompositeOperation = 'source-over'; bctx.globalAlpha = 1;
+    }
     if (DEBUG) drawDebug();
     drawHud(w);
     uctx.drawImage(buf, 0, 0, up.width, up.height);
