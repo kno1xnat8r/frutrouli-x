@@ -1,12 +1,13 @@
 # Arbeitspakete
 
-Stand: 12.12.2026 · aktuelle Version: 2.65 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 12.12.2026 · aktuelle Version: 2.66 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
-| Hindernisse Winter und Weihnachten nach ChatGPT-Vorlagen | Von Hand als Pixel-Raster nachgezeichnet (Vorlagen in `winterwelt/` und `weihnachtswelt/`, Name `hindernis_…`). Winter: Schneemann 22 × 30 statt 16 × 24 (Zylinder mit rotem Band, Möhrennase, roter Schal, Ast-Arme; Schneehaufen weggelassen; Arme zählen als Treffer). Weihnachten: Tanne 19 × 28 statt 16 × 25 (Stern, drei Etagen, Kugeln, Girlanden, schwarzer Rand statt dunkelgrün, damit sie nachts sichtbar bleibt), Geschenk 15 × 12 statt 14 × 11 (schräg von vorn; bewusst 12 statt 14 hoch, damit der kurze Sprung genug Spielraum hat, Entscheidung 12.12.2026). Bildtest unverändert (fotografiert ohne Hindernisse) | 2.65 |
+| Hindernisse Halloween nach ChatGPT-Vorlagen | Von Hand nachgezeichnet (Vorlagen in `halloweenwelt/`). Kürbis 15 × 12 statt 14 × 11 (Stiel, Dreieck-Augen und -Nase, Grinsen mit Zähnen; Ranke weggelassen). Geist 26 × 24 statt 16 × 22, wie die Vorlage, aber gespiegelt (schaut zu Ulli, Schwanz weht nach hinten). Leere Fläche unten vorn im Trefferrahmen ist unschädlich, weil Ulli dort immer zugleich die Hand des Geistes berührt (Hinweis des Nutzers 12.12.2026); hinten füllt der Geist den Rahmen aus | 2.66 |
+| Hindernisse Winter und Weihnachten nach ChatGPT-Vorlagen | Von Hand als Pixel-Raster nachgezeichnet (Vorlagen in `winterwelt/` und `weihnachtswelt/`, Name `hindernis_…`). Winter: Schneemann 22 × 30 statt 16 × 24 (Zylinder mit rotem Band, Möhrennase, roter Schal, Ast-Arme; Schneehaufen weggelassen; Arme liegen außerhalb der Trefferzone, die das Spiel links, rechts und oben um 2–3 Pixel kürzt). Weihnachten: Tanne 19 × 28 statt 16 × 25 (Stern, drei Etagen, Kugeln, Girlanden, schwarzer Rand statt dunkelgrün, damit sie nachts sichtbar bleibt), Geschenk 15 × 12 statt 14 × 11 (schräg von vorn; bewusst 12 statt 14 hoch, damit der kurze Sprung genug Spielraum hat, Entscheidung 12.12.2026). Bildtest unverändert (fotografiert ohne Hindernisse) | 2.65 |
 | Weihnachten: Markt, Karussell, Schlitten und Baum als Bilder | Selbst gezeichnete Fassungen durch die ChatGPT-Bilder aus `weihnachtswelt/` ersetzt (`python3 tools/weihnachten.py`): großer Baum am Schild, Markt an der Bushaltestelle (Buden rot, gold, kleiner Baum, Bude blau), Markt am Straßenende (Buden blau, gold, Karussell), Schlitten mit Rentier (abgedunkelt wie vorher, Entscheidung 10.12.2026). Buden und Bäume leuchten wie bisher. Bildtest-Referenzen der Weihnachtswelt erneuert | 2.64 |
 | Geburtstagswelt, Schritt 4b | Welt läuft vom 17.04. bis 19.04. von selbst, mit Vorrang vor allen Welten, auch vor Ostern (Test mit 2027 und 2025, Ostern am 20.04.; jetzt 38). Eigene Rekorde je Stufe (`ulli.hi.geburtstag.<Stufe>`), die normalen bleiben unberührt; beim Wechsel der Welt zeigt „HI“ den passenden Rekord. Startbildschirm: „ALLES GUTE“ über „ULLI“. Noch nicht im Bildtest | 2.63 |
 | Geburtstagswelt, Schritt 4a: Musik | Happy Birthday (gemeinfrei) als 8-bit-Fassung in C-Dur, 3/4-Takt, mit Auftakt; Begleitung als eigene tiefe Stimme im Walzertakt (C, G7, C7, F). Melodie und Begleitung je 24 Schläge, laufen in der Wiederholung gleich. Hinweis „NEUE WELT IN … TAGEN“ bleibt vor dem Geburtstag stehen (Entscheidung 10.12.2026: damit das Spiel geöffnet wird) | 2.62 |
@@ -83,6 +84,6 @@ Verworfen: Querformat auf dem Handy.
 | Ostern | Osterei | Osterhase | Schmetterling |
 | Sommer | Gießkanne | Grill mit Rauch | Biene |
 | Herbst | Pfütze | Laubhaufen | Krähe |
-| Halloween | Kürbis | Geist | Fledermaus |
-| Winter | Eisplatte | Schneemann | Schneeball |
-| Weihnachten | Geschenk | Tannenbaum | Christbaumkugel |
+| Halloween | Kürbis (2.66 neu) | Geist (2.66 neu) | Fledermaus |
+| Winter | Eisplatte | Schneemann (2.65 neu) | Schneeball |
+| Weihnachten | Geschenk (2.65 neu) | Tannenbaum (2.65 neu) | Christbaumkugel |

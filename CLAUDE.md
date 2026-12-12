@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 12.12.2026 · Version 2.65 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 12.12.2026 · Version 2.66 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,9 +13,9 @@ Stand: 12.12.2026 · Version 2.65 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 12.12.2026, Spiel 2.65 auf dem Arbeits-Branch, `main` noch auf 2.64)
+## Übergabe (Stand 12.12.2026, Spiel 2.66 auf dem Arbeits-Branch, `main` noch auf 2.64)
 
-**Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65, Details in `ARBEITSPAKETE.md`). Noch nicht nach `main` übertragen (braucht „verschiebe auf main“). Offen: auf dem Handy prüfen. Übrige Hindernisse der beiden Welten (Eisplatte, Schneeball, Christbaumkugel) unverändert. Parallel arbeitet der Nutzer an Bäumen von ChatGPT (Prompts gegeben, Ablage `baeume/art_jahreszeit.png`, Linde/Ulme/Eiche und ein Magnolienstrauch (`magnolie_…`) × fruehling/sommer/herbst/winter/weihnachten/halloween).
+**Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. Noch nicht nach `main` übertragen (braucht „verschiebe auf main“). Offen: auf dem Handy prüfen. Übrige Hindernisse dieser Welten (Eisplatte, Schneeball, Christbaumkugel, Fledermaus) unverändert. Parallel arbeitet der Nutzer an Bäumen von ChatGPT (Prompts gegeben, Ablage `baeume/art_jahreszeit.png`, Linde/Ulme/Eiche und ein Magnolienstrauch (`magnolie_…`) × fruehling/sommer/herbst/winter/weihnachten/halloween).
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 
@@ -23,6 +23,7 @@ Stand: 12.12.2026 · Version 2.65 · Projektbeschreibung in `README.md`, Aufgabe
 |---|---|---|---|
 | Winter | Eisplatte `ICE` 22 × 5 (Sturz: Ulli rutscht, `fall.kind = 'ice'`) | Schneemann `SNOWMAN` 22 × 30 | Schneeball `SNOWBALL` 8 × 8 |
 | Weihnachten | Geschenk `GIFT` 15 × 12 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel `BAUBLE` 9 × 10 |
+| Halloween | Kürbis `PUMPKIN` 15 × 12 | Geist `GHOST` 26 × 24 | Fledermaus `BAT1`/`BAT2` 18 × 10 |
 
 **Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit (Doppel und Dreier mit einem Sprung) und niedriger als der kurze Sprung (14,4 px); hoch höher als 14,4 und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Fliegende Hindernisse schweben 46 px über dem Boden.
 
@@ -31,6 +32,7 @@ Stand: 12.12.2026 · Version 2.65 · Projektbeschreibung in `README.md`, Aufgabe
 - **Hindernisse als Pixel-Raster nachzeichnen** (Zeichen aus `PALETTE`, neue Farben mit freien Buchstaben hinten anhängen; Test „kein Buchstabe doppelt“), nicht automatisch verkleinern: Bei 14 bis 25 Pixel Höhe wird das sonst Pixelbrei. Hilfreich: erst automatisch auf Zielgröße bringen und auf Palettenfarben runden, dann von Hand säubern.
 - **Kulissen** (Buden, Häuser, Bäume) dagegen automatisch: `freistellen()` in `tools/hochwasser.py` (Flutfüllung von den Ecken), dazu `loecher()` und `klein()` in `tools/geburtstag.py` (eingeschlossene Hintergrundreste entfernen, verkleinern, Randpixel ganz oder gar nicht); `tools/weihnachten.py` zusätzlich `gruensaum()` gegen grüne Ränder. Hintergrund knallgrün, bei grünem Motiv Magenta.
 - **Erst Vorschau, dann einbauen:** Repo-Kopie im Arbeitsordner (`git ls-files | tar …`), dort ändern und mit einer Kopie von `tests/bildtest/bildtest.js` (eigenes `ROOT`, `REF`, `OUT`, nur eine Welt in `WELTEN`) Bilder vorher/nachher erzeugen; vergrößerte Ausschnitte zeigen. Für Bilder aus einer laufenden Runde: `js/app.js` in der Kopie um `window._st = function () { return state; };` vor `function render()` ergänzen und Hindernisse per `page.evaluate` setzen (`?debug=1` zeigt Trefferzonen).
+- **Trefferzone** eines Hindernisses = Rechteck des Rasters, links, rechts und oben um 2–3 Pixel gekürzt (`obstacleBox` in `js/game.js`). Abstehende Arme oder Zweige zählen daher kaum; leere Flächen im Rahmen nur dann ein Problem, wenn Ulli sie berühren kann, ohne zugleich sichtbare Teile zu berühren (z. B. hinten unten beim Landen).
 - **Bildtest sieht keine Hindernisse** (fotografiert im Modus „Erkunden“). Hindernisse deshalb immer mit Vorschau aus einer laufenden Runde prüfen.
 - **Bildtest:** Beim ersten Lauf nach einer Änderung weichen oft rund 48 Bilder nur wegen Blüten, Schnee oder Nebel ab; zweiter Lauf ist dann grün. Bei gewollten Änderungen `--neu`, danach mit `git status` prüfen, dass nur die erwarteten Bilder geändert sind.
 - **Bilder in `sw.js`** in die Liste aufnehmen (fehlt eine Datei, kommen keine Updates mehr aufs Handy); prüfbar mit einem kurzen Node-Aufruf, der `ASSETS` gegen die Dateien abgleicht.
