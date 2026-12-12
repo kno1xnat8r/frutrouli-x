@@ -15,7 +15,7 @@ Stand: 10.12.2026 · Version 2.64 · Projektbeschreibung in `README.md`, Aufgabe
 
 ## Übergabe (Stand 12.12.2026, Spiel 2.64 auf `main`; der Arbeits-Branch hat zusätzlich nur neuere Unterlagen: Merkliste und diese Übergabe)
 
-**Nächstes Thema: Hindernisse der Winter- und der Weihnachtswelt** (Merkliste „Hindernisse der Spielwelten anpassen“). Der Nutzer hat einen Schneemann von ChatGPT für die Weihnachtswelt; Ablage in `weihnachtswelt/schneemann.png` (noch zu klären: ersetzt er an Weihnachten den Tannenbaum als hohes Hindernis?). Parallel arbeitet der Nutzer an Bäumen von ChatGPT (Prompts gegeben, Ablage `baeume/art_jahreszeit.png`, Linde/Ulme/Eiche/Busch × fruehling/sommer/herbst/winter/weihnachten/halloween).
+**Nächstes Thema: Hindernisse der Winter- und der Weihnachtswelt** (Merkliste „Hindernisse der Spielwelten anpassen“). Der Nutzer hat einen Schneemann von ChatGPT für die Weihnachtswelt; Ablage in `weihnachtswelt/schneemann.png` (noch zu klären: ersetzt er an Weihnachten den Tannenbaum als hohes Hindernis?). Parallel arbeitet der Nutzer an Bäumen von ChatGPT (Prompts gegeben, Ablage `baeume/art_jahreszeit.png`, Linde/Ulme/Eiche und ein Magnolienstrauch (`magnolie_…`) × fruehling/sommer/herbst/winter/weihnachten/halloween).
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 
