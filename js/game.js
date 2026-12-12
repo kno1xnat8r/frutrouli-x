@@ -16,13 +16,8 @@
     // der kleine Ulli (Geburtstag, 33 px hoch): gleich breit, Fußkante gleich, nur niedriger (Haarspitzen zählen nicht)
     HIT_KID: { x: 9, y: 10, w: 12, h: 28 },
     GRAVITY: 1250,
-    // Sprung: Jeder Sprung beginnt als kleiner Sprung (ca. 18 px). Bleibt der Finger länger als BOOST_FROM
-    // auf dem Bildschirm, schiebt das Spiel bis BOOST_TO weiter nach oben (voll gehalten ca. 53 px).
-    // Normales Tippen (bis ca. 0,12 s) ergibt so immer den kleinen Sprung, bewusstes Halten den hohen.
-    JUMP_V: 212,         // Startgeschwindigkeit: kleiner Sprung ca. 18 px
-    BOOST: 1952,         // Schub nach oben, solange der Finger zwischen BOOST_FROM und BOOST_TO gehalten wird
-    BOOST_FROM: 0.12,    // ab dieser Haltezeit (Sekunden) wird der Sprung höher
-    BOOST_TO: 0.30,      // ab dieser Haltezeit ist der hohe Sprung erreicht
+    JUMP_V: 365,         // Sprung bei gehaltenem Finger: ca. 53 px hoch
+    JUMP_CUT: 190,       // früh loslassen: Aufstieg wird auf diese Geschwindigkeit gebremst (ca. 14 px)
     FLY_EXTRA: 25,       // fliegende Hindernisse sind etwas schneller als der Boden
     FLY_BOTTOM: 46,      // Unterkante der Biene über dem Boden (Ulli ist 38 px hoch: drunter durchlaufen geht)
     SCORE_DIV: 8,        // Punkte = Strecke / 8
@@ -129,33 +124,8 @@
   }
 
   // ---------- Physik ----------
-  // Ein Schritt der Sprungphysik (auch für die Tests): Schub nur für den Teil des Zeitschritts, der im Haltefenster liegt
-  function airStep(s, dt) {
-    var t0 = s.air, t1 = s.air + dt;
-    s.air = t1;
-    var b = s.boosting ? Math.max(0, Math.min(t1, C.BOOST_TO) - Math.max(t0, C.BOOST_FROM)) : 0;
-    s.vy += C.BOOST * b - C.GRAVITY * dt;
-    s.y += s.vy * dt;
-  }
-  // Sprungbahn bei gegebener Haltezeit: Gipfelhöhe und Liste der Höhen (alle 1/1000 s) bis zur Landung
-  function jumpPath(hold) {
-    var s = { y: 0, vy: C.JUMP_V, air: 0, boosting: true }, dt = 0.001, ys = [], peak = 0;
-    while (true) {
-      if (s.boosting && s.air >= hold) s.boosting = false;
-      airStep(s, dt);
-      if (s.y <= 0) break;
-      ys.push(s.y); peak = Math.max(peak, s.y);
-    }
-    return { peak: peak, ys: ys, dt: dt };
-  }
-  // Wie lange (Sekunden) der Sprung bei gegebener Haltezeit über der Höhe h ist
-  function airAbove(h, hold) {
-    var p = jumpPath(hold), n = 0;
-    p.ys.forEach(function (y) { if (y > h) n++; });
-    return n * p.dt;
-  }
-  function maxJumpHeight() { return jumpPath(10).peak; }
-  function minJumpHeight() { return C.JUMP_V * C.JUMP_V / (2 * C.GRAVITY); }
+  function maxJumpHeight() { return C.JUMP_V * C.JUMP_V / (2 * C.GRAVITY); }
+  function minJumpHeight() { return C.JUMP_CUT * C.JUMP_CUT / (2 * C.GRAVITY); }
   // Tempo: zügiger Anstieg bis "cruise", danach langsam weiter bis "max"
   function speedAt(t, level) {
     var p = lv(level).speed;
@@ -192,7 +162,7 @@
       dist: 0,
       level: LEVELS[opts.level] ? opts.level : DEFAULT_LEVEL,
       speed: 0,
-      y: 0, vy: 0, air: 0, grounded: true, holding: false, boosting: false,
+      y: 0, vy: 0, grounded: true, holding: false,
       obstacles: [],
       sinceSpawn: 0, nextGap: 0, longRun: 0,
       overT: 0, countdown: 0,
@@ -221,20 +191,18 @@
 
   function release(s) {
     s.holding = false;
-    s.boosting = false;   // einmal losgelassen, bleibt es beim bisherigen Sprung (erneutes Drücken in der Luft hilft nicht)
+    if (!s.grounded && s.vy > C.JUMP_CUT) s.vy = C.JUMP_CUT;
   }
 
   function jump(s) {
     if (!s.grounded) return;
     s.grounded = false;
     s.vy = C.JUMP_V;
-    s.air = 0;
-    s.boosting = s.holding;
     s.events.push('jump');
   }
 
   function pause(s) {
-    if (s.mode === 'running' || s.mode === 'countdown') { s.mode = 'paused'; s.holding = false; s.boosting = false; }
+    if (s.mode === 'running' || s.mode === 'countdown') { s.mode = 'paused'; s.holding = false; }
   }
 
   function gapMin(t, level) { return curve(lv(level).gapMin, t); }
@@ -313,8 +281,9 @@
 
     // Sprung
     if (!s.grounded) {
-      airStep(s, dt);
-      if (s.y <= 0) { s.y = 0; s.vy = 0; s.grounded = true; s.boosting = false; }
+      s.vy -= C.GRAVITY * dt;
+      s.y += s.vy * dt;
+      if (s.y <= 0) { s.y = 0; s.vy = 0; s.grounded = true; }
     }
 
     // Hindernisse
@@ -329,7 +298,7 @@
       if (overlap(me, obstacleBox(o, s.level))) {
         s.mode = 'over';
         s.overT = 0;
-        s.holding = false; s.boosting = false;
+        s.holding = false;
         s.hitKind = o.kind;
         s.events.push('hit');
         return;
@@ -339,7 +308,7 @@
 
   var api = {
     C: C, WORLDS: WORLDS, worldFor: worldFor, daysUntilNextWorld: daysUntilNextWorld, easterSunday: easterSunday,
-    maxJumpHeight: maxJumpHeight, jumpPath: jumpPath, airAbove: airAbove, gapMin: gapMin, patternChance: patternChance, minJumpHeight: minJumpHeight, speedAt: speedAt,
+    maxJumpHeight: maxJumpHeight, gapMin: gapMin, patternChance: patternChance, minJumpHeight: minJumpHeight, speedAt: speedAt,
     overlap: overlap, ulliBox: ulliBox, obstacleBox: obstacleBox,
     LEVELS: LEVELS, LEVEL_ORDER: LEVEL_ORDER, DEFAULT_LEVEL: DEFAULT_LEVEL, curve: curve,
     newState: newState, start: start, press: press, release: release, pause: pause, step: step

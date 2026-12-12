@@ -119,31 +119,6 @@
     var shortHop = peak(1), longHop = peak(1000);
     ok(longHop > shortHop * 2, 'kurz ' + shortHop.toFixed(1) + ', lang ' + longHop.toFixed(1));
   });
-  test('Normales Tippen (bis 0,12 s) gibt immer den kleinen Sprung, Halten ab 0,3 s den hohen', function () {
-    function peak(holdSec) {
-      var s = G.newState({ sizes: sizes(), rand: function () { return 0.99; } }), top = 0, t = 0, held = true;
-      G.press(s);
-      for (var i = 0; i < 200; i++) {
-        if (held && t >= holdSec) { G.release(s); held = false; }
-        G.step(s, STEP); t += STEP; top = Math.max(top, s.y);
-      }
-      return top;
-    }
-    var tipp = [0.03, 0.08, 0.12].map(peak), hoch = peak(0.3);
-    tipp.forEach(function (h) { ok(Math.abs(h - G.minJumpHeight()) < 1, 'Tippen: ' + h.toFixed(1)); });
-    ok(Math.abs(hoch - G.maxJumpHeight()) < 1.5, 'Halten: ' + hoch.toFixed(1));
-    ok(peak(0.2) > tipp[2] + 5 && peak(0.2) < hoch - 5, 'dazwischen: ' + peak(0.2).toFixed(1));
-  });
-  test('Loslassen und erneut drücken in der Luft macht den Sprung nicht höher', function () {
-    var s = G.newState({ sizes: sizes(), rand: function () { return 0.99; } }), top = 0;
-    G.press(s);
-    for (var i = 0; i < 200; i++) {
-      if (i === 2) G.release(s);
-      if (i === 10) G.press(s);
-      G.step(s, STEP); top = Math.max(top, s.y);
-    }
-    ok(Math.abs(top - G.minJumpHeight()) < 1, 'Höhe ' + top.toFixed(1));
-  });
   test('Kein Doppelsprung in der Luft', function () {
     var s = G.newState({ sizes: sizes() });
     G.press(s); G.step(s, STEP * 5);
@@ -211,8 +186,8 @@
       ok(sight / L.speed.max > 0.5, (sight / L.speed.max).toFixed(2) + ' s');
     });
     test(name + ': Doppel und Dreier sind mit einem hohen Sprung lösbar, sobald sie kommen', function () {
-      var h = sizes().low[1] - L.inset;
-      var air = G.airAbove(h, 10);   // hoher Sprung (Finger gehalten): Zeit über der Hindernishöhe
+      var h = sizes().low[1] - L.inset, v = C.JUMP_V, g = C.GRAVITY;
+      var air = 2 * Math.sqrt(v * v - 2 * g * h) / g;
       function needed(n) { return n * (sizes().low[0] - 2 * L.inset) + (n - 1) * (C.PAIR_GAP + 2 * L.inset) + C.HIT.w; }
       var lows = [S.OBSTACLES.low[0]];
       Object.keys(S.WORLD_OBSTACLES).forEach(function (w) { if (S.WORLD_OBSTACLES[w].low) lows.push(S.WORLD_OBSTACLES[w].low[0]); });
