@@ -13,6 +13,27 @@ Stand: 10.12.2026 · Version 2.64 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
+## Übergabe (Stand 12.12.2026, Spiel 2.64 auf `main`; der Arbeits-Branch hat zusätzlich nur neuere Unterlagen: Merkliste und diese Übergabe)
+
+**Nächstes Thema: Hindernisse der Winter- und der Weihnachtswelt** (Merkliste „Hindernisse der Spielwelten anpassen“). Der Nutzer hat einen Schneemann von ChatGPT für die Weihnachtswelt; Ablage in `weihnachtswelt/schneemann.png` (noch zu klären: ersetzt er an Weihnachten den Tannenbaum als hohes Hindernis?). Parallel arbeitet der Nutzer an Bäumen von ChatGPT (Prompts gegeben, Ablage `baeume/art_jahreszeit.png`, Linde/Ulme/Eiche/Busch × fruehling/sommer/herbst/winter/weihnachten/halloween).
+
+**Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
+
+| Welt | niedrig | hoch | fliegend |
+|---|---|---|---|
+| Winter | Eisplatte `ICE` 22 × 5 (Sturz: Ulli rutscht, `fall.kind = 'ice'`) | Schneemann `SNOWMAN` 16 × 24 | Schneeball `SNOWBALL` 8 × 8 |
+| Weihnachten | Geschenk `GIFT` 14 × 11 | Tannenbaum `XMASTREE` 16 × 25 | Christbaumkugel `BAUBLE` 9 × 10 |
+
+**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit (Doppel und Dreier mit einem Sprung) und niedriger als der kurze Sprung (14,4 px); hoch höher als 14,4 und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Fliegende Hindernisse schweben 46 px über dem Boden.
+
+**Bewährtes Vorgehen mit ChatGPT-Bildern:**
+
+- **Hindernisse als Pixel-Raster nachzeichnen** (Zeichen aus `PALETTE`, neue Farben mit freien Buchstaben hinten anhängen; Test „kein Buchstabe doppelt“), nicht automatisch verkleinern: Bei 14 bis 25 Pixel Höhe wird das sonst Pixelbrei. Hilfreich: erst automatisch auf Zielgröße bringen und auf Palettenfarben runden, dann von Hand säubern.
+- **Kulissen** (Buden, Häuser, Bäume) dagegen automatisch: `freistellen()` in `tools/hochwasser.py` (Flutfüllung von den Ecken), dazu `loecher()` und `klein()` in `tools/geburtstag.py` (eingeschlossene Hintergrundreste entfernen, verkleinern, Randpixel ganz oder gar nicht); `tools/weihnachten.py` zusätzlich `gruensaum()` gegen grüne Ränder. Hintergrund knallgrün, bei grünem Motiv Magenta.
+- **Erst Vorschau, dann einbauen:** Repo-Kopie im Arbeitsordner (`git ls-files | tar …`), dort ändern und mit einer Kopie von `tests/bildtest/bildtest.js` (eigenes `ROOT`, `REF`, `OUT`, nur eine Welt in `WELTEN`) Bilder vorher/nachher erzeugen; vergrößerte Ausschnitte zeigen. Für Bilder aus einer laufenden Runde: `js/app.js` in der Kopie um `window._st = function () { return state; };` vor `function render()` ergänzen und Hindernisse per `page.evaluate` setzen (`?debug=1` zeigt Trefferzonen).
+- **Bildtest:** Beim ersten Lauf nach einer Änderung weichen oft rund 48 Bilder nur wegen Blüten, Schnee oder Nebel ab; zweiter Lauf ist dann grün. Bei gewollten Änderungen `--neu`, danach mit `git status` prüfen, dass nur die erwarteten Bilder geändert sind.
+- **Bilder in `sw.js`** in die Liste aufnehmen (fehlt eine Datei, kommen keine Updates mehr aufs Handy); prüfbar mit einem kurzen Node-Aufruf, der `ASSETS` gegen die Dateien abgleicht.
+
 ## Vorhaben: Panorama-Druck (Weihnachten)
 
 **Ziel:** Die ganze Straße Buschmühlenweg an Weihnachten als ein durchgehender Fotostreifen, etwa 5 bis 8 cm hoch. Keine Einzelteile.
