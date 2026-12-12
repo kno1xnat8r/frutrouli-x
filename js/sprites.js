@@ -700,17 +700,18 @@
     '.....KDDK.....'
   ];
   var PUMPKIN = [
-    '......KK......',
-    '......Kq......',
-    '..KKKKKqKKKK..',
-    '.KccBcccBccBK.',
-    'KcYYcBcBcYYcK.',
-    'KcYYccBccYYcK.',
-    'KccBcccBcccBK.',
-    'KcYcYcYcYcYcK.',
-    'KccYYYYYYYccK.',
-    '.KccBcccBccK..',
-    '..KKKKKKKKK...'
+    '.......KKK.....',
+    '......KgvK.....',
+    '..KKKKKgvKKKK..',
+    '.KFcBcccccBcFK.',
+    'KFcYcccccccYcFK',
+    'KcYYYcccccYYYcK',
+    'KFcccccYccccFFK',
+    'KcYcccccccccYcK',
+    'KFcYYcYYYcYYcFK',
+    'KFccYYYcYYYccFK',
+    '.KFFBcccccBFFK.',
+    '..KKKKKKKKKKK..'
   ];
   var GRAVE = [
     '....KKKKKK....',
@@ -762,28 +763,30 @@
   ];
 
   var GHOST = [
-    '.....KKKKKK.....',
-    '...KKWWWWWWKK...',
-    '..KWWWWWWWWWWK..',
-    '.KWWWWWWWWWWWWK.',
-    '.KWWKKWWWWKKWWK.',
-    'KWWWKKWWWWKKWWWK',
-    'KWWWKKWWWWKKWWWK',
-    'KWWWWWWWWWWWWWWK',
-    'KWWWWWKKKKWWWWWK',
-    'KWWWWKKKKKKWWWWK',
-    'KWWWWWKKKKWWWWWK',
-    'KWWWWWWWWWWWWWLK',
-    'KWWWWWWWWWWWWWLK',
-    'KWWWWWWWWWWWWLLK',
-    'KWWWWWWWWWWWWLLK',
-    'KWWWWWWWWWWWWLLK',
-    'KWWWWWWWWWWWLLLK',
-    'KWWWWWWWWWWWLLLK',
-    'KWWLWWWWLWWWLLLK',
-    'KWLKLWWLKLWWLKLK',
-    'KLK.KLLK.KLLK.KK',
-    '.K...KK...KK....'
+    '..........KKKKKK..........',
+    '........KKWWWWWWKK........',
+    '.......KWWWWWWWWWWK.......',
+    '......KWWWWWWWWWWWK.......',
+    '......KWKKWWKKWWWWiK......',
+    '......KWKKWWKKWWWWiK......',
+    '..KK..KWKKWWKKWWWWiK.KKK..',
+    '.KWWK.KWWWWWWWWWWWiKKWWWK.',
+    'KWWWWWWWWWWKWWWWWWiWWWWWWK',
+    'KWiWWWWWWWWKWWWWWWiWWWiiWK',
+    'KKKiiWWWWWWWWWWWWWWWWiiiKK',
+    '...KWiWWWWWWWWWWWWWWiiiK..',
+    '....KiiWWWWWWWWWWWWWiiKK..',
+    '.....KiWWWWWWWWWWWWWiiK...',
+    '......KiWWWWWiWWWWWiiK....',
+    '......KKiWWWWiiWWWWWiK....',
+    '........KiWWWWiiWWWWiKK...',
+    '........KiiWWWWiiWWWWiiK..',
+    '........KiWiiWWWiiWWWWiiK.',
+    '........KKiWWiiWWiiiWWWiK.',
+    '..........KWWiiiWWiiiKKKK.',
+    '..........KKiiKKiWiiKK....',
+    '...........KKK..KiiiK.....',
+    '.................KKK......'
   ];
   var SANTA = [
     '....KK...',
