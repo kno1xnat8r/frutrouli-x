@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 12.12.2026 · Version 2.67 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 12.12.2026 · Version 2.68 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -10,14 +10,14 @@ Stand: 12.12.2026 · Version 2.67 · Projektbeschreibung in `README.md`, Aufgabe
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
 6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an.
-7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
+7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 12.12.2026, Spiel 2.67 auf dem Arbeits-Branch, `main` auf 2.66)
+## Übergabe (Stand 12.12.2026, Spiel 2.68 auf dem Arbeits-Branch, `main` auf 2.67)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
-**Neu in 2.67 (nur Arbeits-Branch): Sprung umgebaut.** Bisher ergab normales Tippen (ca. 0,1 s) schon 45 von 53 px, der „kurze Sprung“ von 14 px war praktisch unerreichbar. Jetzt beginnt jeder Sprung als kleiner Sprung (18 px, `JUMP_V` 212); bleibt der Finger länger als 0,12 s drauf, schiebt `BOOST` bis 0,3 s weiter (voll gehalten 53 px, 0,74 s in der Luft statt 0,58). Simulation „Flieger, dann hohes Hindernis“: Absprung-Fenster in allen Welten und Stufen 30–50 ms größer als vorher. **Offen: der Nutzer prüft den Sprung auf dem Handy** (dafür braucht es „verschiebe auf main“), Werte ggf. nachjustieren (`BOOST_FROM`, `BOOST_TO` in `js/game.js`).
+**Sprung: Versuch 2.67 verworfen, 2.68 = Sprung von 2.66.** In 2.67 begann jeder Sprung als kleiner Sprung (18 px) mit Nachschub beim Halten (0,12–0,3 s). Der Nutzer empfand das als komisch (drei spürbare Stufen) und mochte den alten Sprung lieber. **Wichtig für später:** Beim alten Sprung ergibt normales Tippen (ca. 0,1 s) schon rund 45 von 53 px und überwindet damit jedes Hindernis; der in den Tests angenommene „kurze Sprung“ (14,4 px) wird in der Praxis nie erreicht. Das ist bewusst so gewollt (Entscheidung 12.12.2026), nicht noch einmal „reparieren“. Offen: 2.68 nach `main` (braucht „verschiebe auf main“).
 
 **Danach: Bäume und Büsche** aus `baeume/` (siehe Merkliste, Entscheidungen vom 12.12.2026 dort eingetragen). Übrige Hindernisse dieser Welten (Eisplatte, Schneeball, Christbaumkugel, Fledermaus) unverändert. Parallel arbeitet der Nutzer an Bäumen von ChatGPT (Prompts gegeben, Ablage `baeume/art_jahreszeit.png`, Linde/Ulme/Eiche und ein Magnolienstrauch (`magnolie_…`) × fruehling/sommer/herbst/winter/weihnachten/halloween).
 
@@ -29,7 +29,7 @@ Stand: 12.12.2026 · Version 2.67 · Projektbeschreibung in `README.md`, Aufgabe
 | Weihnachten | Geschenk `GIFT` 15 × 12 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel `BAUBLE` 9 × 10 |
 | Halloween | Kürbis `PUMPKIN` 15 × 12 | Geist `GHOST` 26 × 24 | Fledermaus `BAT1`/`BAT2` 18 × 10 |
 
-**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit (Doppel und Dreier mit einem hohen Sprung) und niedriger als der kurze Sprung (seit 2.67: 18 px; bisher gelebte Grenze 14 hoch, gern beibehalten); hoch höher als 18 und mindestens 20 px unter dem hohen Sprung (53), also höchstens 33 hoch. Fliegende Hindernisse schweben 46 px über dem Boden.
+**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit (Doppel und Dreier mit einem hohen Sprung) und niedriger als der rechnerische kurze Sprung (14,4 px); hoch höher als 14,4 und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. (Der kurze Sprung ist nur rechnerisch, siehe Übergabe zum Sprung.) Fliegende Hindernisse schweben 46 px über dem Boden.
 
 **Bewährtes Vorgehen mit ChatGPT-Bildern:**
 
