@@ -18,6 +18,7 @@
   function ok(v, msg) { if (!v) throw new Error(msg || 'Bedingung nicht erfüllt'); }
   function d(y, m, day) { return new Date(y, m - 1, day); }
   var STEP = 1 / 120;
+  var LOW_MAX = 20;   // Obergrenze für niedrige Hindernisse in Pixeln
   function sizes() {
     return {
       low: [S.OBSTACLES.low[0][0].length, S.OBSTACLES.low[0].length],
@@ -151,11 +152,15 @@
   test('Welt-Hindernisse: gleiche Rolle wie der Grundsatz (hoch bleibt hoch, niedrig bleibt niedrig)', function () {
     Object.keys(S.WORLD_OBSTACLES).forEach(function (w) {
       var own = S.WORLD_OBSTACLES[w];
+      // Niedrig höchstens 20 px (normales Tippen hebt Ulli rund 45 px, der rechnerische kurze Sprung kommt in der Praxis
+      // nicht vor, Entscheidung 13.12.2026); hoch mindestens 8 px höher als das niedrige Hindernis der Welt, damit man
+      // den Unterschied sieht, und mit 20 px Reserve zum hohen Sprung.
+      var lowMax = 0;
+      if (own.low) own.low.forEach(function (r) { ok(r.length <= LOW_MAX, w + ': niedriges Hindernis höchstens ' + LOW_MAX + ' hoch, ist ' + r.length); lowMax = Math.max(lowMax, r.length); });
       if (own.high) own.high.forEach(function (r) {
-        ok(G.minJumpHeight() < r.length, w + ': kleiner Sprung darf nicht reichen');
+        ok(r.length >= Math.max(lowMax, S.OBSTACLES.low[0].length) + 8, w + ': hohes Hindernis mindestens 8 px höher als das niedrige');
         ok(G.maxJumpHeight() > r.length + 20, w + ': hoher Sprung muss reichen');
       });
-      if (own.low) own.low.forEach(function (r) { ok(G.minJumpHeight() > r.length, w + ': kleiner Sprung muss reichen'); });
       Object.keys(own).forEach(function (k) { own[k].forEach(function (r, i) {
         r.forEach(function (row) { eq(row.length, r[0].length, w + ' ' + k + i); for (var q = 0; q < row.length; q++) ok(row[q] === '.' || S.PALETTE[row[q]], 'Farbe ' + row[q]); });
       }); });
