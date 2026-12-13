@@ -1,12 +1,12 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.81 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.82 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
-| Gruft und Friedhof | Halloween: Gruft an der Bushaltestelle, Friedhof mit verlassener Kirche am Straßenende (links vom Schild), Vorlagen von ChatGPT ohne Rasenfläche, `tools/halloween.py` | 2.81 |
+| Gruft und Friedhof | Halloween: Gruft an der Bushaltestelle, Friedhof mit verlassener Kirche am Straßenende (links vom Schild), Vorlagen von ChatGPT ohne Rasenfläche, `tools/halloween.py`; in 2.82 etwas dunkler | 2.81, 2.82 |
 | Zweisprung | Zwei hohe Hindernisse mit 0,65 s Lücke; Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s; Test mit 0,4 s Reaktion | 2.80 |
 | Doppel und Dreier wieder fair | Niedrige Hindernisse zählen nur 12 px breit (mittig), Doppel und Dreier rücken zusammen; neuer Test mit echter Physik und normalem Tippen (mindestens 50 ms Zeitfenster). Aussehen unverändert | 2.79 |
 | Mehr Straßenlaternen | Drei zusätzliche Laternen nach 02-01, 03 und 09 (leuchten nachts) | 2.78 |
