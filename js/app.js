@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.71';
+  var VERSION = '2.72';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1306,6 +1306,9 @@
           var signP = props.filter(function (q) { return q.kind === 'S'; })[0];
           var btx = signP.cx - 36 - ps.bigTree.width / 2 - off + rep2 * streetW;
           if (btx < C.WORLD_W && btx + ps.bigTree.width > 0) { bctx.drawImage(ps.bigTree, btx, top - ps.bigTree.height); glowAt.push([ps.bigTree, btx, top - ps.bigTree.height]); }
+          ps.booth = ps.booth || xmasRow([['bude1', 0]]);   // rote Bude links neben dem großen Baum, damit es dort nicht leer aussieht
+          var bbx = btx - ps.booth.width - 3;
+          if (bbx < C.WORLD_W && bbx + ps.booth.width > 0) { bctx.drawImage(ps.booth, bbx, top - ps.booth.height); glowAt.push([ps.booth, bbx, top - ps.booth.height]); }
           var g6 = gapRange['07'], slx = (g6[0] + g6[1]) / 2 - ps.sleigh.width / 2 - off + rep2 * streetW;
           if (slx < C.WORLD_W && slx + ps.sleigh.width > 0) bctx.drawImage(ps.sleigh, slx, top - ps.sleigh.height);
         }
