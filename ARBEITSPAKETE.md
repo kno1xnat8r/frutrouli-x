@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.76 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.77 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Hase zurück | Neu gezeichneter Hase (ChatGPT-Vorlage) gefiel nicht, frühere Fassung 21 × 26 wieder eingesetzt | 2.77 |
 | Hindernisse einheitlich groß | Hoch etwa 28 px (Erdsäcke 26 × 28, Grill 20 × 28, Laubhaufen 27 × 26, Geist 26 × 28, Hase 23 × 28 neu nach ChatGPT), niedrig 16–18 px (Kübel, Gießkanne, Ei, Kürbis, Geschenk). Flache bleiben flach | 2.76 |
 | Hahn und Milchkanne größer, Testgrenze | Hahn 18 × 18, Milchkanne 17 × 28 nach ChatGPT-Vorlagen; Test: niedrig höchstens 20 px, hoch mindestens 8 px höher | 2.75 |
 | Kübel, Gießkanne, Laubhaufen nach ChatGPT | Von Hand nachgezeichnet; ChatGPT-Erdsäcke verworfen | 2.74 |
