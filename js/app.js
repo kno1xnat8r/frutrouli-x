@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.70';
+  var VERSION = '2.71';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -116,7 +116,7 @@
     { id: '08-01', gap: [48, 'bh'] }, { id: '08-02', gap: [64, 'LhB'] },
     { id: '09', gap: [50, 'hZ'] },
     { id: '10-E', gap: [66, 'LbB'] },   // Ensemble aus 10 und 10-01 in einem Bild (die Häuser teilen sich eine Wand)
-    { id: '11', gap: [170, 'bhSZB'] }  // größte Lücke: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße neu
+    { id: '11', gap: [200, 'BbhSZB'] }  // größte Lücke: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße neu
   ];
   // Breite der Gegenstände in Pixeln (zum gleichmäßigen Verteilen in der Lücke)
   var PROP_W = { B: 30, b: 22, h: 18, L: 9, M: 12, T: 23, Y: 12, R: 34, S: 70, E: 36, Z: 9, K: 23, F: 22, P: 46, C: 40, W: 74, X: 64, Q: 76 };
@@ -137,7 +137,7 @@
   // kleiner Baum b = Magnolie; Busch h = Busch. Je Jahreszeit ein Bild (Ostern nimmt Frühling, Hochwasser Herbst).
   var TREE_ARTS = ['linde', 'ulme', 'eiche', 'magnolie', 'busch', 'linde_m', 'ulme_m', 'ulme_s', 'busch_s'], TREE_SETS = ['fruehling', 'sommer', 'herbst', 'winter', 'weihnachten', 'halloween'];
   var BIG_TREES = ['linde', 'ulme', 'eiche'], TREE_IMG = {};
-  var BIG_AT = { '06': 'linde', '11': 'eiche' };   // feste Wahl für einzelne Lücken (neben 06 Linde, neben 11 eine zweite Eiche)
+  var BIG_AT = { '06': ['linde'], '11': ['eiche'] };   // feste Wahl je Lücke für den 1., 2. … großen Baum (neben 06 Linde, direkt neben 11 eine zweite Eiche); fehlt ein Eintrag, geht es reihum
   (function loadHouses() {
     var left = XMAS_NAMES.length + TREE_ARTS.length * TREE_SETS.length;
     TREE_ARTS.forEach(function (a) { TREE_SETS.forEach(function (z) {
@@ -172,11 +172,11 @@
     function fill(gap, x, name) {
       var items = gap[1].split('');
       var used = items.reduce(function (a, k) { return a + PROP_W[k]; }, 0);
-      var space = Math.max(0, (gap[0] - used) / (items.length + 1)), px0 = x + space;
+      var space = Math.max(0, (gap[0] - used) / (items.length + 1)), px0 = x + space, nB = 0;
       items.forEach(function (k) {
         var cx = Math.round(px0 + PROP_W[k] / 2);
         var pr = { kind: k, cx: cx, gap: name };
-        if (k === 'B') pr.art = BIG_AT[name] || BIG_TREES[bigN++ % BIG_TREES.length];   // jede Stelle immer mit demselben Baum
+        if (k === 'B') pr.art = (BIG_AT[name] || [])[nB++] || BIG_TREES[bigN++ % BIG_TREES.length];   // jede Stelle immer mit demselben Baum
         if (k === 'b') pr.art = 'magnolie';
         if (k === 'h') pr.art = 'busch';
         props.push(pr);
