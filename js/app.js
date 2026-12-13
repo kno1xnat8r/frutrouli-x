@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.68';
+  var VERSION = '2.69';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -133,8 +133,17 @@
   var houses = [], streetW = 0, startOffset = 0, housesReady = false;
   // Weihnachtsmarkt, Karussell, Schlitten und großer Baum als Bilder (aus weihnachtswelt/, tools/weihnachten.py)
   var XMAS_NAMES = ['bude1', 'bude2', 'bude3', 'karussell', 'schlitten', 'baum', 'baum_klein'], XMAS_IMG = {};
+  // Bäume und Büsche von ChatGPT (baeume/, tools/baeume.py): großer Baum B abwechselnd Linde, Ulme, Eiche;
+  // kleiner Baum b = Magnolie; Busch h = Busch. Je Jahreszeit ein Bild (Ostern nimmt Frühling, Hochwasser Herbst).
+  var TREE_ARTS = ['linde', 'ulme', 'eiche', 'magnolie', 'busch', 'linde_m', 'ulme_m', 'ulme_s', 'busch_s'], TREE_SETS = ['fruehling', 'sommer', 'herbst', 'winter', 'weihnachten', 'halloween'];
+  var BIG_TREES = ['linde', 'ulme', 'eiche'], TREE_IMG = {};
+  var BIG_AT = { '06': 'linde' };   // feste Wahl für einzelne Lücken (neben Haus 06 passt keine Eiche)
   (function loadHouses() {
-    var left = XMAS_NAMES.length;
+    var left = XMAS_NAMES.length + TREE_ARTS.length * TREE_SETS.length;
+    TREE_ARTS.forEach(function (a) { TREE_SETS.forEach(function (z) {
+      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
+      img.src = 'img/baeume/' + a + '_' + z + '.png'; TREE_IMG[a + '_' + z] = img;
+    }); });
     XMAS_NAMES.forEach(function (n) {
       var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
       img.src = 'img/weihnachten/' + n + '.png'; XMAS_IMG[n] = img;
@@ -154,9 +163,10 @@
       houses.push(h);
     });
   })();
+  var nightPropsAll = null;   // Nachtwelten: Gegenstände, die erst nach der Abdunkelung gezeichnet werden
   var props = [], gapRange = {};   // gapRange[id] = Anfang und Ende der Lücke nach Haus id
   function layoutHouses() {
-    var x = 0;
+    var x = 0, bigN = 0;
     props = [];
     // Gegenstände mit gleichen Abständen in der Lücke [x, x + gap[0]] verteilen
     function fill(gap, x, name) {
@@ -165,7 +175,11 @@
       var space = Math.max(0, (gap[0] - used) / (items.length + 1)), px0 = x + space;
       items.forEach(function (k) {
         var cx = Math.round(px0 + PROP_W[k] / 2);
-        props.push({ kind: k, cx: cx, gap: name });
+        var pr = { kind: k, cx: cx, gap: name };
+        if (k === 'B') pr.art = BIG_AT[name] || BIG_TREES[bigN++ % BIG_TREES.length];   // jede Stelle immer mit demselben Baum
+        if (k === 'b') pr.art = 'magnolie';
+        if (k === 'h') pr.art = 'busch';
+        props.push(pr);
         if (k === 'S') startOffset = cx - SIGN_X;
         px0 += PROP_W[k] + space;
       });
@@ -408,141 +422,103 @@
   // schmaler wird, Geländer links und rechts, niedrige Steinmauern unten, Laterne und Schild
   // Der Wald ist viel breiter als die Lücke: er läuft zu beiden Seiten abfallend weiter und verschwindet
   // hinter den Nachbarhäusern (wird deshalb vor den Häusern gezeichnet). Die Treppe liegt in der Mitte.
-  function makeStairs(st) {
-    var W = 200, H = 84, CX = 100, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  function makeStairs(st, set, night, lawn) {
+    // Bäume ragen über den Hang hinaus: Fläche oben um DY höher, gezeichnet wird wie bisher (verschoben)
+    // MX: Rand links und rechts, damit die äußeren Bäume nicht abgeschnitten werden (Mitte bleibt gleich)
+    var W = 200, DY = 30, MX = 14, H = 84, CX = 100, c = document.createElement('canvas'); c.width = W + 2 * MX; c.height = H + DY; var x = c.getContext('2d');
+    x.translate(MX, DY);
     var leaf = st.kind === 'bare' ? ['#6a6a62', '#58584e', '#46463e'] : st.c;
     if (st.kind === 'leaf' && st.c[0] === '#ffd6e8') leaf = ['#8fd45a', '#5aa83c', '#2f6e2c']; // Hang bleibt grün
     function ridgeAt(xx) { return 8 + 30 * Math.min(1, Math.pow(Math.abs(xx - CX) / 80, 1.1)) - 3 * Math.sin(xx * 0.45); }
-    for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
-      if (yy < ridgeAt(xx) + 4) continue;
-      x.fillStyle = leaf[2]; x.fillRect(xx, yy, 1, 1);
+    // Hang: Wiese in der Rasenfarbe der Welt (etwas dunkler), im Winter Schnee, an Halloween dunkel
+    function dim(h, f) { var r = hexRgb(h); return 'rgb(' + r.map(function (v) { return Math.round(v * f); }).join(',') + ')'; }
+    var g1 = st.kind !== 'bare' ? dim(lawn[1], 0.92) : st.snow ? '#dfe8f2' : '#3e3448', g2 = st.kind !== 'bare' ? dim(lawn[1], 0.8) : st.snow ? '#c4d0de' : '#2e2838';
+    for (var yb = 0; yb < H; yb++) for (var xb = 0; xb < W; xb++) {
+      if (yb < ridgeAt(xb) + 4) continue;
+      x.fillStyle = ((xb * 7 + yb * 3) % 23 === 0) ? g2 : g1; x.fillRect(xb, yb, 1, 1);
     }
-    // Baumkronen entlang des Hangs (zwei Reihen), Licht von links oben
-    var crowns = [];
-    for (var cx0 = 3; cx0 < W; cx0 += 8) {
-      var rr = 6 + Math.round(hash(cx0) * 2);
-      crowns.push([cx0, Math.round(ridgeAt(cx0)) + rr, rr]);
-      crowns.push([cx0 + 4, Math.round(ridgeAt(cx0)) + rr + 12, rr + 1]);
-    }
-    if (st.kind === 'bare') {
-      // kahle Jahreszeiten: Hang verschneit (bzw. dunkel an Halloween), darauf kahle Bäume statt Kronen
-      var g1 = st.snow ? '#dfe8f2' : '#3e3448', g2 = st.snow ? '#c4d0de' : '#2e2838';
-      for (var yb = 0; yb < H; yb++) for (var xb = 0; xb < W; xb++) {
-        if (yb < ridgeAt(xb) + 4) continue;
-        x.fillStyle = ((xb * 7 + yb * 3) % 23 === 0) ? g2 : g1; x.fillRect(xb, yb, 1, 1);
-      }
-      for (var xo = 0; xo < W; xo++) { x.fillStyle = '#141018'; x.fillRect(xo, Math.round(ridgeAt(xo)) + 3, 1, 1); }
-      var big = makeTree(st, true), small = makeTree(st, false);
-      var lc = st.lights ? document.createElement('canvas') : null, lx2 = null;
-      if (lc) { lc.width = W; lc.height = H; lx2 = lc.getContext('2d'); }
-      // drei Reihen über den ganzen Hang verteilt, hinten groß, vorn klein (tiefer am Hang)
-      [[6, 0, 0], [20, 1, 0], [34, 0, 0], [50, 1, 0], [64, 0, 0], [78, 1, 0], [124, 1, 0], [138, 0, 0], [152, 1, 0], [166, 0, 0], [180, 1, 0], [194, 0, 0],
-       [13, 0, 1], [42, 0, 1], [71, 0, 1], [131, 0, 1], [159, 0, 1], [188, 0, 1],
-       [26, 1, 2], [57, 1, 2], [146, 1, 2], [174, 1, 2]].forEach(function (t, i) {
-        if (Math.abs(t[0] - CX) < 16) return;
-        var tr = t[1] ? small : big, tx2 = t[0] - Math.floor(tr.width / 2), ty = Math.round(ridgeAt(t[0])) + 4 - tr.height + 6 + (i % 3) * 4 + t[2] * 16;
-        x.drawImage(tr, tx2, ty);
-        if (lx2) lx2.drawImage(makeTreeLights(st, !t[1]), tx2, ty);
-      });
-      c.lights = lc;
-      crowns = [];
-    }
-    crowns.forEach(function (q) {
-      if (Math.abs(q[0] - CX) < 10) return; // Platz für die Treppe
-      for (var yy2 = q[1] - q[2]; yy2 <= q[1] + q[2]; yy2++) for (var xx2 = q[0] - q[2]; xx2 <= q[0] + q[2]; xx2++) {
-        if (xx2 < 0 || xx2 >= W || yy2 < 0 || yy2 >= H) continue;
-        var d = Math.hypot(xx2 - q[0], yy2 - q[1]); if (d > q[2]) continue;
-        var l = (xx2 - q[0]) + (yy2 - q[1]);
-        x.fillStyle = d > q[2] - 1 ? '#141018' : l < -q[2] * 0.4 ? leaf[0] : l > q[2] * 0.4 ? leaf[2] : leaf[1];
-        if (hash(xx2 * 31 + yy2 * 17) > 0.94) x.fillStyle = leaf[0];
-        x.fillRect(xx2, yy2, 1, 1);
-      }
-    });
-    if (st.snow) for (var sx = 0; sx < W; sx++) {
-      x.fillStyle = st.snow; x.fillRect(sx, Math.ceil(ridgeAt(sx)) + 1, 1, 2);
-    }
-    x.clearRect(0, H - 9, CX - 48, 9); x.clearRect(CX + 48, H - 9, W - CX - 48, 9); // unten nur in der Lücke
-    // Treppe: unten breit, oben schmal, mit zwei Absätzen
+    for (var xo = 0; xo < W; xo++) { x.fillStyle = '#141018'; x.fillRect(xo, Math.round(ridgeAt(xo)) + 3, 1, 1); }
+    if (st.snow) for (var sx = 0; sx < W; sx++) { x.fillStyle = st.snow; x.fillRect(sx, Math.ceil(ridgeAt(sx)) + 4, 1, 2); }
+    shadeLayer(c, night);
+    // Ulmen am Hang (hinten größer, weiter unten kleiner), davor Büsche; die Treppe bleibt frei
+    var t = document.createElement('canvas'); t.width = W + 2 * MX; t.height = H + DY; var tx = t.getContext('2d'); tx.translate(MX, DY);
+    var u1 = treePic('ulme_m', set), u2 = treePic('ulme_s', set), bu = treePic('busch', set), bs = treePic('busch_s', set);
+    function put(im, px, base) { if (im) tx.drawImage(im, Math.round(px - im.width / 2), Math.round(base - im.height)); }
+    [4, 17, 30, 43, 56, 69, 81, 90, 110, 119, 131, 144, 157, 170, 183, 196].forEach(function (px) { put(u1, px, ridgeAt(px) + 10); });
+    [10, 23, 36, 49, 62, 74, 86, 114, 126, 138, 151, 164, 177, 190].forEach(function (px) { put(u2, px, ridgeAt(px) + 22); });
+    [5, 19, 33, 47, 61, 139, 153, 167, 181, 195].forEach(function (px, i) { put(i % 2 ? bs : bu, px, ridgeAt(px) + 33); });
+    // weitere Büsche auf der freien Wiese weiter unten am Hang (Laterne und Schild links der Treppe bleiben frei)
+    [[26, bu, 46], [44, bs, 44], [60, bu, 40], [126, bu, 40], [142, bs, 44], [160, bu, 46], [176, bs, 48]].forEach(function (q) { put(q[1], q[0], ridgeAt(q[0]) + q[2]); });
+    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(t, 0, 0); x.restore();
+    x.clearRect(-MX, H - 9, CX - 48 + MX, 9); x.clearRect(CX + 48, H - 9, W - CX - 48 + MX, 9); // unten nur in der Lücke
+    // Treppe, Geländer, Laterne und Schild auf eigener Ebene (nachts abgedunkelt)
+    var f = document.createElement('canvas'); f.width = W + 2 * MX; f.height = H + DY; var fx = f.getContext('2d'); fx.translate(MX, DY);
     for (var y = H - 1; y >= 8; y--) {
-      var t = (H - 1 - y) / (H - 9), half = Math.round(12 - 8 * t), landing = (t > 0.3 && t < 0.4) || (t > 0.64 && t < 0.72);
-      x.fillStyle = '#141018'; x.fillRect(CX - half - 1, y, 2 * half + 2, 1);
-      x.fillStyle = (!landing && (H - y) % 3 === 0) ? '#8e8980' : (st.snow ? '#e6eef6' : '#c4bfb4');
-      x.fillRect(CX - half, y, 2 * half, 1);
-      // Geländer links und rechts: Handlauf mit Pfosten, dunkler Rand damit es vor Schnee und Wald sichtbar bleibt
+      var tt = (H - 1 - y) / (H - 9), half = Math.round(12 - 8 * tt), landing = (tt > 0.3 && tt < 0.4) || (tt > 0.64 && tt < 0.72);
+      fx.fillStyle = '#141018'; fx.fillRect(CX - half - 1, y, 2 * half + 2, 1);
+      fx.fillStyle = (!landing && (H - y) % 3 === 0) ? '#8e8980' : (st.snow ? '#e6eef6' : '#c4bfb4');
+      fx.fillRect(CX - half, y, 2 * half, 1);
       [CX + half + 2, CX - half - 3].forEach(function (gx) {
-        x.fillStyle = '#141018'; x.fillRect(gx - 1, y - 5, 3, 1);
-        x.fillStyle = '#e0dcd2'; x.fillRect(gx, y - 4, 1, 1);
-        if (y % 6 === 0) { x.fillStyle = '#141018'; x.fillRect(gx + 1, y - 4, 1, 4); x.fillStyle = '#e0dcd2'; x.fillRect(gx, y - 4, 1, 4); }
+        fx.fillStyle = '#141018'; fx.fillRect(gx - 1, y - 5, 3, 1);
+        fx.fillStyle = '#e0dcd2'; fx.fillRect(gx, y - 4, 1, 1);
+        if (y % 6 === 0) { fx.fillStyle = '#141018'; fx.fillRect(gx + 1, y - 4, 1, 4); fx.fillStyle = '#e0dcd2'; fx.fillRect(gx, y - 4, 1, 4); }
       });
     }
-    // Laterne und Schild
-    x.fillStyle = '#3e4048'; x.fillRect(CX - 16, 34, 2, H - 34); x.fillStyle = '#141018'; x.fillRect(CX - 18, 31, 6, 4); x.fillStyle = '#e8e0c8'; x.fillRect(CX - 17, 32, 4, 2);
-    x.fillStyle = '#5a5c64'; x.fillRect(CX - 24, 56, 1, H - 56);
-    x.fillStyle = '#141018'; x.fillRect(CX - 28, 50, 9, 8); x.fillStyle = '#f2f0ea'; x.fillRect(CX - 27, 51, 7, 6);
-    x.fillStyle = '#8a8a92'; x.fillRect(CX - 26, 52, 5, 1); x.fillRect(CX - 26, 54, 4, 1);
+    fx.fillStyle = '#3e4048'; fx.fillRect(CX - 16, 34, 2, H - 34); fx.fillStyle = '#141018'; fx.fillRect(CX - 18, 31, 6, 4); fx.fillStyle = '#e8e0c8'; fx.fillRect(CX - 17, 32, 4, 2);
+    fx.fillStyle = '#5a5c64'; fx.fillRect(CX - 24, 56, 1, H - 56);
+    fx.fillStyle = '#141018'; fx.fillRect(CX - 28, 50, 9, 8); fx.fillStyle = '#f2f0ea'; fx.fillRect(CX - 27, 51, 7, 6);
+    fx.fillStyle = '#8a8a92'; fx.fillRect(CX - 26, 52, 5, 1); fx.fillRect(CX - 26, 54, 4, 1);
+    shadeLayer(f, night);
+    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(f, 0, 0); x.restore();
+    c.lights = null; c.night = !!night;
     return c;
   }
 
-  function makeGarden(st) {
-    var W = 120, H = 58, CX = 60, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'), gLights = null;
-    var leaf = st.kind === 'bare' ? ['#6a6a62', '#58584e', '#46463e'] : st.c;
-    if (st.kind === 'leaf' && st.c[0] === '#ffd6e8') leaf = ['#8fd45a', '#5aa83c', '#2f6e2c'];
-    function crown(cx, cy, r, cols) {
-      for (var yy = cy - r; yy <= cy + r; yy++) for (var xx = cx - r; xx <= cx + r; xx++) {
-        if (xx < 0 || xx >= W || yy < 0 || yy >= H) continue;
-        var d = Math.hypot(xx - cx, yy - cy); if (d > r) continue;
-        var l = (xx - cx) + (yy - cy);
-        x.fillStyle = d > r - 1 ? '#141018' : l < -r * 0.4 ? cols[0] : l > r * 0.4 ? cols[2] : cols[1];
-        if (hash(xx * 31 + yy * 17) > 0.94) x.fillStyle = cols[0];
-        x.fillRect(xx, yy, 1, 1);
-      }
-    }
-    function darker(cols, f) { return cols.map(function (h) { var r = hexRgb(h); return 'rgb(' + r.map(function (v) { return Math.round(v * f); }).join(',') + ')'; }); }
-    // gleiche Helligkeit wie die übrigen Bäume; im Frühling/an Ostern blühen die mittleren Bäume wie die anderen
-    var back = darker(leaf, 0.95), mid = st.kind === 'leaf' ? st.c : leaf;
-    if (st.kind === 'bare') {
-      // Winter, Halloween: kahle Bäume statt Kronen, dahinter dunkles Gehölz
-      // kein Boden hinter den kahlen Bäumen: die ferne Landschaft scheint durch die Äste
-      if (st.lights) { gLights = document.createElement('canvas'); gLights.width = W; gLights.height = H; }
-      [[8, 0], [30, 4], [52, -2], [78, 3], [100, 0]].forEach(function (t) {
-        x.drawImage(makeTree(st, true), t[0] - 15, t[1]);
-        if (gLights) gLights.getContext('2d').drawImage(makeTreeLights(st, true), t[0] - 15, t[1]);
-      });
-    } else {
-      // hinten: unregelmäßige Baumkronen in dunklerem Grün (laufen hinter die Nachbarhäuser)
-      for (var i = 0; i < 16; i++) crown(Math.round(hash(i * 7.1) * W), 10 + Math.round(hash(i * 3.3) * 10), 7 + Math.round(hash(i * 5.7) * 6), back);
-      // davor: Büsche und kleinere Bäume in mittlerem Grün
-      for (var j = 0; j < 14; j++) crown(Math.round(hash(j * 9.3 + 1) * W), 28 + Math.round(hash(j * 2.9) * 8), 5 + Math.round(hash(j * 4.1) * 4), mid);
-    }
+  function makeGarden(st, set, night) {
+    var W = 120, DY = 12, H = 58, CX = 60, c = document.createElement('canvas'); c.width = W; c.height = H + DY; var x = c.getContext('2d');
+    function layer() { var l = document.createElement('canvas'); l.width = W; l.height = H + DY; var lx = l.getContext('2d'); lx.translate(0, DY); return l; }
+    function put(l, name, px, base) { var im = treePic(name, set); if (im) l.getContext('2d').drawImage(im, Math.round(px - im.width / 2), Math.round(base - im.height)); }
+    function add(l, shade) { if (shade) shadeLayer(l, night); x.drawImage(l, 0, 0); }
+    // hinten: Linden und Ulmen (laufen hinter die Nachbarhäuser)
+    var back = layer();
+    [[6, 'ulme_m', 44], [24, 'linde_m', 42], [44, 'ulme_m', 42], [92, 'linde_m', 43], [112, 'ulme_m', 44], [70, 'ulme_m', 40]].forEach(function (t) { put(back, t[1], t[0], t[2]); });
+    add(back, false);
     // Gartenhütte (Holz, Satteldach), steht leicht rechts der Mitte
-    var hx = CX + 2, hy = 22;
-    for (var r = 0; r < 6; r++) { x.fillStyle = '#141018'; x.fillRect(hx + 6 - r - 1, hy + r, 2 * r + 4, 1); x.fillStyle = '#7a4a2a'; x.fillRect(hx + 6 - r, hy + r, 2 * r + 2, 1); }
-    x.fillStyle = '#141018'; x.fillRect(hx - 1, hy + 6, 16, 16);
-    x.fillStyle = '#a06a3c'; x.fillRect(hx, hy + 6, 14, 15);
-    x.fillStyle = '#86542c'; for (var px2 = hx + 2; px2 < hx + 14; px2 += 3) x.fillRect(px2, hy + 6, 1, 15);
-    x.fillStyle = '#5a3418'; x.fillRect(hx + 4, hy + 11, 6, 10);           // Tür
-    if (st.snow) { x.fillStyle = st.snow; for (var r2 = 0; r2 < 6; r2++) x.fillRect(hx + 6 - r2, hy + r2 - 1, 2 * r2 + 2, 1); }
-    // Bäume davor, verdecken die Hütte teilweise
-    if (st.kind === 'bare') {
-      x.drawImage(makeTree(st, false), hx - 16, hy - 6); x.drawImage(makeTree(st, false), hx + 8, hy - 2);
-      if (gLights) { var gl = gLights.getContext('2d'); gl.drawImage(makeTreeLights(st, false), hx - 16, hy - 6); gl.drawImage(makeTreeLights(st, false), hx + 8, hy - 2); }
-    }
-    else { crown(hx - 5, hy + 6, 10, leaf); crown(hx + 19, hy + 13, 7, leaf); crown(hx + 3, hy + 19, 4, mid); }
-    // Natursteinmauer
+    var hut = layer(), hx2 = hut.getContext('2d'), hx = CX + 2, hy = 22;
+    for (var r = 0; r < 6; r++) { hx2.fillStyle = '#141018'; hx2.fillRect(hx + 6 - r - 1, hy + r, 2 * r + 4, 1); hx2.fillStyle = '#7a4a2a'; hx2.fillRect(hx + 6 - r, hy + r, 2 * r + 2, 1); }
+    hx2.fillStyle = '#141018'; hx2.fillRect(hx - 1, hy + 6, 16, 16);
+    hx2.fillStyle = '#a06a3c'; hx2.fillRect(hx, hy + 6, 14, 15);
+    hx2.fillStyle = '#86542c'; for (var px2 = hx + 2; px2 < hx + 14; px2 += 3) hx2.fillRect(px2, hy + 6, 1, 15);
+    hx2.fillStyle = '#5a3418'; hx2.fillRect(hx + 4, hy + 11, 6, 10);           // Tür
+    if (st.snow) { hx2.fillStyle = st.snow; for (var r2 = 0; r2 < 6; r2++) hx2.fillRect(hx + 6 - r2, hy + r2 - 1, 2 * r2 + 2, 1); }
+    add(hut, true);
+    // davor: Magnolie links der Hütte, Büsche rechts (verdecken die Hütte teilweise)
+    var front = layer();
+    put(front, 'magnolie', hx - 22, 45); put(front, 'busch', hx + 22, 45); put(front, 'busch_s', hx + 2, 46);
+    add(front, false);
+    // Natursteinmauer und Hecke vorn
+    var wall = layer(), wx = wall.getContext('2d');
     for (var mx = 0; mx < W; mx++) {
-      x.fillStyle = '#141018'; x.fillRect(mx, 44, 1, 1);
-      x.fillStyle = (mx % 7 === 0) ? '#7a7468' : '#b0a898'; x.fillRect(mx, 45, 1, 4);
-      x.fillStyle = '#8a8478'; if (mx % 7 === 3) x.fillRect(mx, 47, 1, 1);
-      if (st.snow) { x.fillStyle = st.snow; x.fillRect(mx, 44, 1, 1); }
+      wx.fillStyle = '#141018'; wx.fillRect(mx, 44, 1, 1);
+      wx.fillStyle = (mx % 7 === 0) ? '#7a7468' : '#b0a898'; wx.fillRect(mx, 45, 1, 4);
+      wx.fillStyle = '#8a8478'; if (mx % 7 === 3) wx.fillRect(mx, 47, 1, 1);
+      if (st.snow) { wx.fillStyle = st.snow; wx.fillRect(mx, 44, 1, 1); }
     }
-    // Hecke vorn
     var hedge = st.kind === 'bare' ? ['#5a6a56', '#46563f', '#34402e'] : ['#7cc04a', '#4f9a3a', '#2f6e2c'];
-    for (var hx2 = 3; hx2 < W; hx2 += 6) crown(hx2, 53, 5, hedge);
-    if (st.snow) { x.fillStyle = st.snow; for (var sx = 0; sx < W; sx += 1) if (hash(sx) > 0.3) x.fillRect(sx, 48, 1, 1); }
+    for (var hx3 = 3; hx3 < W; hx3 += 6) for (var yy = 48; yy <= 58; yy++) for (var xx = hx3 - 5; xx <= hx3 + 5; xx++) {
+      if (xx < 0 || xx >= W) continue;
+      var d = Math.hypot(xx - hx3, yy - 53); if (d > 5) continue;
+      var l = (xx - hx3) + (yy - 53);
+      wx.fillStyle = d > 4 ? '#141018' : l < -2 ? hedge[0] : l > 2 ? hedge[2] : hedge[1];
+      if (hash(xx * 31 + yy * 17) > 0.94) wx.fillStyle = hedge[0];
+      wx.fillRect(xx, yy, 1, 1);
+    }
+    if (st.snow) { wx.fillStyle = st.snow; for (var sx = 0; sx < W; sx += 1) if (hash(sx) > 0.3) wx.fillRect(sx, 48, 1, 1); }
+    add(wall, true);
     // Alles unterhalb der Baumkronen nur in der Lücke selbst (76 px), sonst schaut es unter den Nachbarhäusern
     // durch und die Häuser wirken, als würden sie schweben
-    x.clearRect(0, 38, CX - 38, H - 38); x.clearRect(CX + 38, 38, W - CX - 38, H - 38);
-    c.lights = gLights;   // Lichterketten (Weihnachten), werden nachts hell darübergezeichnet
+    x.clearRect(0, DY + 38, CX - 38, H - 38); x.clearRect(CX + 38, DY + 38, W - CX - 38, H - 38);
+    c.lights = null; c.night = !!night;
     return c;
   }
 
@@ -854,19 +830,34 @@
     return c;
   }
   function paleW2(c) { return c; }
+  function treeSet(L) { return TREE_SETS.indexOf(L.set) >= 0 ? L.set : 'sommer'; }
+  function nightOf(L) { return L.night >= 0.4 ? L.night : 0; }
+  // Baumbild für Garten und Treppe (oder null, solange es nicht geladen ist)
+  function treePic(name, set) { var im = TREE_IMG[name + '_' + set]; return im && im.naturalWidth ? im : null; }
+  // Nachtwelten: Hang, Hütte, Mauer usw. werden wie die übrigen Gegenstände abgedunkelt, die Bäume bleiben hell
+  // (ihre Lichter leuchten); das ganze Bild wird dann wie die Häuser nach der Abdunkelung gezeichnet
+  function shadeLayer(c, amount) {
+    if (!amount) return;
+    var x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop';
+    x.fillStyle = 'rgba(16, 18, 48, ' + amount + ')'; x.fillRect(0, 0, c.width, c.height); x.restore();
+  }
   function propSprites(w) {
-    if (!propCache[w]) {
+    if (!propCache[w] || (housesReady && !propCache[w].ready)) {   // nach dem Laden der Bilder neu (sonst fehlten die Bäume)
       var L = WORLD_LOOK[w], hz = hazeFor(w);
       var paleW = function (c) { return pale(c, hz); }, hillSrc, gardenSrc;
-      propCache[w] = { Bl: L.tree.lights ? makeTreeLights(L.tree, true) : null, bl: L.tree.lights ? makeTreeLights(L.tree, false) : null,
+      propCache[w] = { Bl: null, bl: null,
         B: paleW(makeTree(L.tree, true)), b: paleW(makeTree(L.tree, false)), h: paleW(makeBush(L.tree)), L: paleW(makeLamp(L.night >= 0.4)), S: makeSign(L.lind ? 'LINDENSTRASSE' : 'BUSCHMÜHLENWEG'),
         M: paleW(makeBins([LID.black], L.tree.snow)), T: paleW(makeBins([LID.black, LID.blue], L.tree.snow)),
         Y: paleW(makeBins([LID.yellow], L.tree.snow)), R: paleW(makeBins([LID.black, LID.blue, LID.brown], L.tree.snow)),
         E: paleW(makeGarage(L.tree.snow)),
         Z: w === 'weihnachten' ? paleW(rowsCanvas(S.SANTA, { K: '#141018', R: '#d8282c', W: '#f4f4f4', S: '#ffbe86', Y: '#ffd23c' }))
           : w === 'halloween' ? paleW(rowsCanvas(S.VAMPIRE, { K: '#141018', R: '#b8182c', W: '#f4f4f4', S: '#e8e4f0' })) : paleW(makeGnome()), K: paleW(makeCatBins(L.tree.snow)), F: paleW(makeBike()),
-        P: w === 'weihnachten' ? makeMarketImg() : w === 'halloween' ? paleW(makeGraveyard()) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree)), Ql: gardenSrc.lights,
-        G: makeYellowBin(L.tree.snow), fences: {} };
+        P: w === 'weihnachten' ? makeMarketImg() : w === 'halloween' ? paleW(makeGraveyard()) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree, treeSet(L), nightOf(L), L.lawn)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree, treeSet(L), nightOf(L))), Ql: gardenSrc.lights,
+        G: makeYellowBin(L.tree.snow), fences: {}, trees: {} };
+      propCache[w].ready = housesReady;
+      propCache[w].X.night = propCache[w].Q.night = !!nightOf(L);
+      var tset = treeSet(L);
+      TREE_ARTS.forEach(function (a) { var im = TREE_IMG[a + '_' + tset]; if (im && im.naturalWidth) propCache[w].trees[a] = paleW(im); });
     }
     return propCache[w];
   }
@@ -1266,6 +1257,7 @@
     bctx = lctx; bctx.clearRect(0, 0, layer.width, layer.height);
     if (L.lind) drawLind(w, top);
     else if (housesReady) {
+      nightPropsAll = null;
       vehAt.length = 0; sandAt.length = 0; lampsLit.length = 0; glowAt.length = 0; nightHouses.length = 0; frontAt.length = 0; wavers.length = 0; plazasAt.length = 0; drivesAt.length = 0; pathsAt.length = 0; binsAt.length = 0; carsAt.length = 0; tracksAt.length = 0;
       var off = ((Math.floor(scrollX * HOUSE_PARALLAX) + startOffset) % streetW + streetW) % streetW;
       for (var rep2 = 0; rep2 < 2; rep2++) {
@@ -1274,9 +1266,8 @@
           if (props[nb].kind !== 'X' && props[nb].kind !== 'Q') continue;
           var imgB = psBack[props[nb].kind], pxB = props[nb].cx - off + rep2 * streetW - Math.floor(imgB.width / 2);
           if (pxB > C.WORLD_W || pxB + imgB.width < 0) continue;
-          bctx.drawImage(imgB, pxB, top - imgB.height);
-          if (props[nb].kind === 'X' && psBack.Xl) glowAt.push([psBack.Xl, pxB, top - imgB.height]); // Lichterketten am Hang leuchten nachts
-          if (props[nb].kind === 'Q' && psBack.Ql) glowAt.push([psBack.Ql, pxB, top - imgB.height]); // und im Garten
+          if (imgB.night) nightHouses.push([imgB, pxB, top - imgB.height]);   // Nachtwelten: wie die Häuser nach der Abdunkelung
+          else bctx.drawImage(imgB, pxB, top - imgB.height);
           if (props[nb].kind === 'X') plazasAt.push(pxB + Math.floor(imgB.width / 2));   // halbrunder Platz vor der Treppe
           else { var gcx = pxB + Math.floor(imgB.width / 2); drivesAt.push(gcx - 12); binsAt.push(gcx - 6); carsAt.push([gcx - 13, 'C']); } // Einfahrt mit SUV und gelber Tonne vor dem Garten
         }
@@ -1323,8 +1314,11 @@
           var ax = gapRange['11'][1] - alt.width - 4 - off + rep2 * streetW;
           if (ax < C.WORLD_W && ax + alt.width > 0) { bctx.drawImage(alt, ax, top - alt.height); if (w === 'weihnachten') glowAt.push([alt, ax, top - alt.height]); }
         }
-        for (var n = 0; n < props.length; n++) {
-          var pr = props[n], img = ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
+        var nightProps = L.night >= 0.4 ? (nightPropsAll = nightPropsAll || []) : null;
+        for (var n0 = 0; n0 < 2 * props.length; n0++) {
+          var n = n0 % props.length, pr = props[n];
+          if ((n0 < props.length) !== (pr.kind === 'B')) continue;   // erst die großen Bäume, davor Magnolien, Büsche und der Rest
+          var img = (pr.art && ps.trees[pr.art]) || ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
           if (px > C.WORLD_W || px + img.width < 0) continue;
           if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
           if ((w === 'weihnachten' || w === 'halloween') && pr.gap === '08' && pr.kind !== 'P') continue;
@@ -1332,7 +1326,12 @@
           if (w === 'weihnachten' && pr.gap === '11' && (pr.kind === 'b' || pr.kind === 'h')) continue;   // Platz für den großen Baum
           if (w === 'weihnachten' && pr.gap === '07') continue;                                            // Platz für den Schlitten
           if (pr.kind === 'X' || pr.kind === 'Q') continue; // schon hinter den Häusern gezeichnet
-          if (pr.kind !== 'C') bctx.drawImage(img, px, top - img.height);
+          if (pr.kind !== 'C') {
+            // Nachtwelten: Bäume wie die Nachtbilder der Häuser erst nach der Abdunkelung (sonst erlöschen ihre Lichter),
+            // die übrigen Gegenstände dann gleichmäßig abgedunkelt davor, damit die Reihenfolge stimmt
+            if (nightProps) nightProps.push([pr.art ? img : shaded(img, 'p' + w + pr.kind, L.night), px, top - img.height]);
+            else bctx.drawImage(img, px, top - img.height);
+          }
           if (pr.kind === 'L') lampsLit.push(px);
           if (pr.kind === 'P' && w === 'weihnachten') glowAt.push([img, px, top - img.height]);
           if ((pr.kind === 'B' || pr.kind === 'b') && ps[pr.kind + 'l']) glowAt.push([ps[pr.kind + 'l'], px, top - img.height]);
@@ -1410,6 +1409,7 @@
     if (L.night) { bctx.fillStyle = 'rgba(16, 18, 48, ' + L.night + ')'; bctx.fillRect(0, 0, C.WORLD_W, top); }
     if (nightHouses.length) {
       for (var nh = 0; nh < nightHouses.length; nh++) bctx.drawImage(nightHouses[nh][0], nightHouses[nh][1], nightHouses[nh][2]);
+      if (nightPropsAll) for (var np = 0; np < nightPropsAll.length; np++) bctx.drawImage(nightPropsAll[np][0], nightPropsAll[np][1], nightPropsAll[np][2]);
       bctx.globalAlpha = 1;
       for (var fi = 0; fi < frontAt.length; fi++) bctx.drawImage(frontAt[fi][0], frontAt[fi][1], frontAt[fi][2]);
     }
