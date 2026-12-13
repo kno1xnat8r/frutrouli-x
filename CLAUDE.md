@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 13.12.2026 · Version 2.80 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 13.12.2026 · Version 2.81 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 13.12.2026 · Version 2.80 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 13.12.2026, Spiel 2.80 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 13.12.2026, Spiel 2.81 auf dem Arbeits-Branch, 2.80 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -31,7 +31,7 @@ Stand: 13.12.2026 · Version 2.80 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Zweisprung (2.80):** neue Kombination: zwei hohe Hindernisse mit `TWIN_GAP = 0,65` s Lücke (landen, sofort wieder springen). Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s (`combos` in `js/game.js`). Test: mit normalem Tippen und 0,4 s Reaktion nach dem Landen in jeder Welt schaffbar (bei 0,45 s Reaktion nicht mehr überall). Zum Vergleich: normaler Mindestabstand anfangs 0,66 bis 0,8 s, beim Joggen später 0,52 s. Ein Sprung über zwei direkt nebeneinander stehende hohe Hindernisse wurde nachgerechnet und verworfen: anfangs für breite (Geist, Erdsäcke, Laubhaufen) auch mit Halten praktisch unschaffbar, bei hohem Tempo kaum schwerer als ein einzelnes.
 
-**Nächstes Thema: Halloween-Friedhof mit Kirche und Gruft.** Prompts wurden gegeben, Bilder liegen in `halloweenwelt/gruft.png` und `halloweenwelt/friedhof.png` (noch nicht angesehen). Gruft ersetzt den Friedhof an der Bushaltestelle (`makeGraveyard`, Lücke 08), Friedhof mit Kirche ersetzt `makeGraveyard2` am Straßenende (rechts vom Schild etwa 110 px Platz; das Schild bleibt).
+**Gruft und Friedhof (2.81):** Halloween-Kulissen von ChatGPT statt der selbst gezeichneten (`makeGraveyard`/`makeGraveyard2` entfernt). Vorlagen ohne Rasenfläche (`halloweenwelt/gruft_2.png`, `friedhof_2.png`; die ersten Fassungen mit grünem Bodenstreifen wirkten wie daraufgestellt), erzeugt mit `python3 tools/halloween.py` nach `img/halloween/` (Gruft 92 × 39, Friedhof 165 × 52), Originalfarben (abgedunkelt wirkte trüber). Gruft an der Bushaltestelle (P, Lücke 08). Friedhof am Straßenende **links** in Lücke 11 (rechts vom Schild sind nur etwa 48 px frei, nicht 110): Kirche links vom Schild, das Schild steht vor dem Kirchenschiff; dafür fallen in Halloween Eiche, Magnolie, Busch und Vampir der Lücke weg, nur der Baum rechts vom Schild bleibt. Beide werden nach der Abdunkelung gezeichnet (`glowAt`), Kerze und Glocke leuchten. Bildtest: nur halloween_01, 13, 19, 20 neu.
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 

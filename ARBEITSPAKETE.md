@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.80 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.81 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Gruft und Friedhof | Halloween: Gruft an der Bushaltestelle, Friedhof mit verlassener Kirche am Straßenende (links vom Schild), Vorlagen von ChatGPT ohne Rasenfläche, `tools/halloween.py` | 2.81 |
 | Zweisprung | Zwei hohe Hindernisse mit 0,65 s Lücke; Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s; Test mit 0,4 s Reaktion | 2.80 |
 | Doppel und Dreier wieder fair | Niedrige Hindernisse zählen nur 12 px breit (mittig), Doppel und Dreier rücken zusammen; neuer Test mit echter Physik und normalem Tippen (mindestens 50 ms Zeitfenster). Aussehen unverändert | 2.79 |
 | Mehr Straßenlaternen | Drei zusätzliche Laternen nach 02-01, 03 und 09 (leuchten nachts) | 2.78 |
@@ -80,7 +81,6 @@ Verworfen: Querformat auf dem Handy.
 |---|---|---|---|
 | **Geburtstagswelt (Spezial-Welt)**, aktiv **17.–19.04.**, **Vorrang vor allen Welten**. **Eingebaut in 2.58–2.63** (siehe Erledigt): Lindenstraße mit Häusern A–J, Bäumen und Büschen, Heuwagen, Fahrrad, eigener Hintergrund, Asphalt ohne Gehweg, Sepiaton (mittel); Hahn, Milchkanne, drei Schwalben; der kleine Ulli fällt nach vorn und weint; Happy Birthday; eigene Rekorde; Titel „ALLES GUTE ULLI“ | – | gering (bestehende Welten per Bildtest abgesichert) | auf dem Handy prüfen (Schwalben gut erkennbar? Schluchzen? Sepia?), Feinheiten und Abstände der Häuser, danach in den Bildtest aufnehmen (hinten an `WELTEN`) |
 | **Hindernisse der Spielwelten anpassen** (vorgemerkt am 10.12.2026) | je Welt klein bis mittel | gering (Fairness-Tests prüfen Größen automatisch, Bildtest sichert das Aussehen) | Welche Welten und welche Hindernisse? Neue Motive oder nur überarbeiten? Vorlagen von ChatGPT (wie Hahn und Milchkanne) oder selbst gezeichnet? Größen müssen in den Fairness-Grenzen bleiben (niedrig höchstens 22 breit, hoch über dem kurzen Sprung) |
-| **Halloween: neuer Friedhof mit Kirche und Gruft von ChatGPT** (vorgemerkt am 10.12.2026), ersetzt die selbst gezeichneten Friedhöfe (an der Bushaltestelle: Gruft, Grabsteine, Eiche, Zaun; am Straßenende: Kirche mit Turm) | klein bis mittel (wie Weihnachtsmarkt 2.64) | gering | Ein Gesamtbild oder Einzelteile (Kirche, Gruft, Grabsteine, Bäume, Zaun)? Beide Stellen neu oder nur eine? Nachtbild mit leuchtendem Kirchenfenster, Hintergrund knallgrün (nicht im Motiv) |
 
 ## Offene Prüfungen durch dich
 
