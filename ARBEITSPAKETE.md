@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.79 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.80 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Zweisprung | Zwei hohe Hindernisse mit 0,65 s Lücke; Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s; Test mit 0,4 s Reaktion | 2.80 |
 | Doppel und Dreier wieder fair | Niedrige Hindernisse zählen nur 12 px breit (mittig), Doppel und Dreier rücken zusammen; neuer Test mit echter Physik und normalem Tippen (mindestens 50 ms Zeitfenster). Aussehen unverändert | 2.79 |
 | Mehr Straßenlaternen | Drei zusätzliche Laternen nach 02-01, 03 und 09 (leuchten nachts) | 2.78 |
 | Hase zurück | Neu gezeichneter Hase (ChatGPT-Vorlage) gefiel nicht, frühere Fassung 21 × 26 wieder eingesetzt | 2.77 |
