@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 13.12.2026 · Version 2.77 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 13.12.2026 · Version 2.79 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -10,10 +10,10 @@ Stand: 13.12.2026 · Version 2.77 · Projektbeschreibung in `README.md`, Aufgabe
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
 6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an.
-7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
+7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 39/39) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 13.12.2026, Spiel 2.77 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 13.12.2026, Spiel 2.79 auf dem Arbeits-Branch, `main` auf 2.77)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -25,7 +25,11 @@ Stand: 13.12.2026 · Version 2.77 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Erledigt am 13.12.2026: Hindernisse einheitlich (2.74–2.76).** Nach ChatGPT-Vorlagen von Hand nachgezeichnet: Kübel, Gießkanne, Laubhaufen (2.74), Hahn und Milchkanne (2.75), Hase (2.76, in 2.77 wieder verworfen: der frühere Hase 21 × 26 bleibt). Erdsäcke, Grill und Ei bleiben in eigener Fassung (Wunsch des Nutzers; die ChatGPT-Erdsäcke gefielen nicht), nur größer. Größen: hoch etwa 28 px, niedrig 16 bis 18 px, flach (Pfütze, Eisplatte, Treibholz) unverändert. Testgrenze niedrig jetzt 20 px statt 14,4 (`LOW_MAX` in `tests/tests.js`), hoch mindestens 8 px höher als das niedrige derselben Welt. **Breite hoher Hindernisse höchstens etwa 27 px:** Bei Spaziergang (Tempo ≈ 91, wenn die ersten hohen kommen) reicht sonst normales Tippen nicht mehr (nachgerechnet mit Simulation aus `game.js`).
 
-**Nächstes Thema: Halloween-Friedhof mit Kirche und Gruft** (Bilder fehlen noch).
+**Laternen (2.78):** drei zusätzliche Laternen `L` in den Lücken nach 02-01, 03 und 09 (nachts leuchtend, tagsüber nicht).
+
+**Doppel und Dreier fair (2.79):** Nach 2.76 waren breite niedrige Hindernisse (Kürbis 19, Geschenk 18, Hahn 18, Gießkanne 22) als Doppel mit normalem Tippen nicht mehr zu schaffen (Zeitfenster 0 ms). Lösung (Weg 2, Entscheidung des Nutzers): Aussehen bleibt, niedrige Hindernisse zählen nur `LOW_HIT_W = 12` px breit in der Mitte (`lowTrim` in `js/game.js`), und bei Doppel und Dreier gilt `PAIR_GAP` zwischen den Trefferzonen (Hindernisse rücken zusammen). Neuer Test simuliert mit echter Physik und normalem Tippen (0,1 s) jedes Doppel und Dreier jeder Welt und verlangt mindestens 50 ms Zeitfenster (heute 54 bis 142 ms; knappstes: Hahn-Dreier beim Sprint). Zwei hohe Hindernisse stehen nie nebeneinander (Kombinationen sind nur Doppel, Dreier und Biene-dann-hoch).
+
+**Nächstes Thema: Halloween-Friedhof mit Kirche und Gruft.** Prompts wurden gegeben, Bilder liegen in `halloweenwelt/gruft.png` und `halloweenwelt/friedhof.png` (noch nicht angesehen). Gruft ersetzt den Friedhof an der Bushaltestelle (`makeGraveyard`, Lücke 08), Friedhof mit Kirche ersetzt `makeGraveyard2` am Straßenende (rechts vom Schild etwa 110 px Platz; das Schild bleibt).
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 
@@ -41,7 +45,7 @@ Stand: 13.12.2026 · Version 2.77 · Projektbeschreibung in `README.md`, Aufgabe
 | Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente |
 | Geburtstag | Hahn `HAHN` 18 × 18 | Milchkanne `MILCHKANNE` 17 × 28 | Schwalben |
 
-**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit (Doppel und Dreier mit einem hohen Sprung) und höchstens 20 hoch; hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden.
+**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit und höchstens 20 hoch, Doppel und Dreier mit normalem Tippen mindestens 50 ms Zeitfenster (Trefferzone niedriger Hindernisse nur 12 px breit); hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden.
 
 **Bewährtes Vorgehen mit ChatGPT-Bildern:**
 
