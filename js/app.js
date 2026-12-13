@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.81';
+  var VERSION = '2.82';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -720,6 +720,21 @@
   // (Originalfarben wären 0 / 1 / 1; nachts dämpft schon die Dunkelheit, dort wird nichts verändert)
   var BG_HAZE = 0.12, BG_SAT = 0.75, BG_CONTRAST = 0.9;
   function hexRgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  // Halloween-Kulissen (Gruft, Friedhof) für die Nacht etwas abdunkeln; warmes Licht (Kerze, Glocke) bleibt hell
+  var HW_DARK = 0.25;
+  function nightLook(src, amount) {
+    var c = document.createElement('canvas'); c.width = src.width; c.height = src.height; var x = c.getContext('2d');
+    x.drawImage(src, 0, 0);
+    try {
+      var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+      for (var i = 0; i < p.length; i += 4) {
+        if (p[i] > 150 && p[i + 1] > 90 && p[i + 2] < 110 && p[i] - p[i + 2] > 80) continue;   // warmes Licht
+        p[i] += (16 - p[i]) * amount; p[i + 1] += (18 - p[i + 1]) * amount; p[i + 2] += (48 - p[i + 2]) * amount;
+      }
+      x.putImageData(d, 0, 0);
+    } catch (e) {}
+    return c;
+  }
   function hazeFor(w) { var L = WORLD_LOOK[w]; return L.night >= 0.4 ? null : hexRgb(L.sky[2]); } // nachts dämpft schon die Dunkelheit
   function pale(src, haze) {
     var c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
@@ -793,7 +808,7 @@
         E: paleW(makeGarage(L.tree.snow)),
         Z: w === 'weihnachten' ? paleW(rowsCanvas(S.SANTA, { K: '#141018', R: '#d8282c', W: '#f4f4f4', S: '#ffbe86', Y: '#ffd23c' }))
           : w === 'halloween' ? paleW(rowsCanvas(S.VAMPIRE, { K: '#141018', R: '#b8182c', W: '#f4f4f4', S: '#e8e4f0' })) : paleW(makeGnome()), K: paleW(makeCatBins(L.tree.snow)), F: paleW(makeBike()),
-        P: w === 'weihnachten' ? makeMarketImg() : w === 'halloween' ? paleW(HW_IMG.gruft) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree, treeSet(L), nightOf(L), L.lawn)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree, treeSet(L), nightOf(L))), Ql: gardenSrc.lights,
+        P: w === 'weihnachten' ? makeMarketImg() : w === 'halloween' ? nightLook(HW_IMG.gruft, HW_DARK) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree, treeSet(L), nightOf(L), L.lawn)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree, treeSet(L), nightOf(L))), Ql: gardenSrc.lights,
         G: makeYellowBin(L.tree.snow), fences: {}, trees: {} };
       propCache[w].ready = housesReady;
       propCache[w].X.night = propCache[w].Q.night = !!nightOf(L);
@@ -1258,7 +1273,7 @@
         }
         if ((w === 'weihnachten' || w === 'halloween') && gapRange['11']) {
           // Weihnachten: Buden und Karussell rechts in der Lücke; Halloween: Friedhof links, die Kirche steht links vom Schild
-          var alt = w === 'weihnachten' ? (ps.alt = ps.alt || makeMarket2Img()) : (ps.alt = ps.alt || pale(HW_IMG.friedhof, hazeFor(w)));
+          var alt = w === 'weihnachten' ? (ps.alt = ps.alt || makeMarket2Img()) : (ps.alt = ps.alt || nightLook(HW_IMG.friedhof, HW_DARK));
           var ax = (w === 'weihnachten' ? gapRange['11'][1] - alt.width - 4 : gapRange['11'][0] + 4) - off + rep2 * streetW;
           if (ax < C.WORLD_W && ax + alt.width > 0) { bctx.drawImage(alt, ax, top - alt.height); glowAt.push([alt, ax, top - alt.height]); }
         }
