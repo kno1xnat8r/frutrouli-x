@@ -22,6 +22,7 @@
     FLY_BOTTOM: 46,      // Unterkante der Biene über dem Boden (Ulli ist 38 px hoch: drunter durchlaufen geht)
     SCORE_DIV: 8,        // Punkte = Strecke / 8
     PAIR_GAP: 14,        // Abstand zwischen dicht folgenden niedrigen Hindernissen
+    LOW_HIT_W: 12,       // niedrige Hindernisse zählen höchstens 12 px breit (mittig), sonst werden Doppel und Dreier unfair
     OVER_LOCK: 1.0,      // so lange nach dem Treffer wird Tippen ignoriert
     COUNTDOWN: 1.5       // Countdown nach der Pause
   };
@@ -144,11 +145,15 @@
     var H = s.hit || C.HIT;   // s.hit: eigene Trefferzone je Figur (sonst die von Ulli)
     return { x: C.ULLI_X + H.x, y: s.y + (C.ULLI_H - H.y - H.h), w: H.w, h: H.h };
   }
+  function lowTrim(w) { return w > C.LOW_HIT_W ? (w - C.LOW_HIT_W) / 2 : 0; }
   function obstacleBox(o, level) {
     var k = lv(level).inset;
     // Die Trefferzone wird oben gnädig gekürzt, aber nie flacher als 4 px – sonst läuft Ulli
     // über flache Hindernisse wie Eisplatte oder Pfütze einfach hinweg (Ulli schwebt 2 px über dem Boden)
-    return { x: o.x + k, y: o.y, w: o.w - 2 * k, h: Math.max(o.h - k, Math.min(o.h, 4)) };
+    // Breite niedrige Hindernisse (Gießkanne mit Ausguss, Hahn mit Schwanz, Pfütze …) zählen nur in der Mitte:
+    // Sie sehen groß aus, Doppel und Dreier bleiben mit normalem Tippen lösbar (Entscheidung 13.12.2026)
+    var t = o.kind === 'low' ? lowTrim(o.w) : 0;
+    return { x: o.x + k + t, y: o.y, w: o.w - 2 * k - 2 * t, h: Math.max(o.h - k, Math.min(o.h, 4)) };
   }
 
   // sizes: { low: [w,h], high: [w,h], fly: [w,h] } kommt aus den Grafiken
@@ -241,7 +246,9 @@
         kind: kind, x: x, w: size[0], h: size[1],
         y: kind === 'fly' ? C.FLY_BOTTOM : 0, age: 0
       });
-      x += size[0];
+      // bei Doppel und Dreier rücken breite niedrige Hindernisse zusammen: Der Abstand PAIR_GAP gilt zwischen
+      // den Trefferzonen (siehe LOW_HIT_W), sonst zählte der gekürzte Rand als zusätzliche Strecke
+      x += size[0] - (kind === 'low' && i < parts.length - 1 ? lowTrim(size[0]) * 2 : 0);
     }
     s.sinceSpawn = 0;
     var rr = s.rand();
@@ -309,7 +316,7 @@
   var api = {
     C: C, WORLDS: WORLDS, worldFor: worldFor, daysUntilNextWorld: daysUntilNextWorld, easterSunday: easterSunday,
     maxJumpHeight: maxJumpHeight, gapMin: gapMin, patternChance: patternChance, minJumpHeight: minJumpHeight, speedAt: speedAt,
-    overlap: overlap, ulliBox: ulliBox, obstacleBox: obstacleBox,
+    overlap: overlap, ulliBox: ulliBox, obstacleBox: obstacleBox, lowTrim: lowTrim,
     LEVELS: LEVELS, LEVEL_ORDER: LEVEL_ORDER, DEFAULT_LEVEL: DEFAULT_LEVEL, curve: curve,
     newState: newState, start: start, press: press, release: release, pause: pause, step: step
   };

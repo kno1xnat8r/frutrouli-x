@@ -179,6 +179,39 @@
     });
   });
 
+  // Echte Physik, normales Tippen (0,1 s): Wie lang ist das Zeitfenster für den Absprung über Doppel und Dreier
+  // jeder Welt, wenn sie zum ersten Mal kommen? (2.76 machte Kürbis, Geschenk, Gießkanne breiter: Doppel fast
+  // unschaffbar, der alte Test merkte es nicht. Seitdem zählen niedrige Hindernisse nur LOW_HIT_W breit.)
+  test('Doppel und Dreier jeder Welt: mit normalem Tippen mindestens 50 ms Zeitfenster', function () {
+    function window_(r, n, lvName, t0) {
+      var w = r[0].length, h = r.length, okT = 0, dt = 1 / 240;
+      for (var start = 0; start < 1.5; start += 0.002) {
+        var s = G.newState({ level: lvName, sizes: { low: [w, h], high: [20, 28], fly: [18, 10] } });
+        s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9;
+        var me = G.ulliBox(s), x = me.x + me.w + start * s.speed;
+        for (var i = 0; i < n; i++) { s.obstacles.push({ kind: 'low', x: x, w: w, h: h, y: 0, age: 0 }); x += w - 2 * G.lowTrim(w) + C.PAIR_GAP; }
+        G.press(s); var hit = false;
+        for (var k = 0; k < 400 && !hit; k++) {
+          if (k === 24) G.release(s);
+          G.step(s, dt); if (s.mode === 'over') hit = true;
+        }
+        if (!hit) okT += 0.002;
+      }
+      return okT * 1000;
+    }
+    Object.keys(S.WORLD_OBSTACLES).forEach(function (w) {
+      var r = S.WORLD_OBSTACLES[w].low && S.WORLD_OBSTACLES[w].low[0]; if (!r) return;
+      G.LEVEL_ORDER.forEach(function (lvName) {
+        var cb = G.LEVELS[lvName].combos;
+        [['doppel', 2], ['dreier', 3]].forEach(function (c) {
+          if (cb[c[0]] === undefined) return;
+          var ms = window_(r, c[1], lvName, cb[c[0]]);
+          ok(ms >= 50, w + ' ' + c[0] + ' ' + lvName + ': nur ' + ms.toFixed(0) + ' ms');
+        });
+      });
+    });
+  });
+
   // ---------- Tempo und Stufen (für jede Stufe) ----------
   G.LEVEL_ORDER.forEach(function (name) {
     var L = G.LEVELS[name];
