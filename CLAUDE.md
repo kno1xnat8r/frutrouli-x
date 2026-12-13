@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 12.12.2026 · Version 2.68 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 13.12.2026 · Version 2.69 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,13 +13,15 @@ Stand: 12.12.2026 · Version 2.68 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 12.12.2026, Spiel 2.68 auf dem Arbeits-Branch, `main` auf 2.67)
+## Übergabe (Stand 13.12.2026, Spiel 2.69 auf dem Arbeits-Branch und auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
-**Sprung: Versuch 2.67 verworfen, 2.68 = Sprung von 2.66.** In 2.67 begann jeder Sprung als kleiner Sprung (18 px) mit Nachschub beim Halten (0,12–0,3 s). Der Nutzer empfand das als komisch (drei spürbare Stufen) und mochte den alten Sprung lieber. **Wichtig für später:** Beim alten Sprung ergibt normales Tippen (ca. 0,1 s) schon rund 45 von 53 px und überwindet damit jedes Hindernis; der in den Tests angenommene „kurze Sprung“ (14,4 px) wird in der Praxis nie erreicht. Das ist bewusst so gewollt (Entscheidung 12.12.2026), nicht noch einmal „reparieren“. Offen: 2.68 nach `main` (braucht „verschiebe auf main“).
+**Sprung: Versuch 2.67 verworfen, 2.68 = Sprung von 2.66.** In 2.67 begann jeder Sprung als kleiner Sprung (18 px) mit Nachschub beim Halten (0,12–0,3 s). Der Nutzer empfand das als komisch (drei spürbare Stufen) und mochte den alten Sprung lieber. **Wichtig für später:** Beim alten Sprung ergibt normales Tippen (ca. 0,1 s) schon rund 45 von 53 px und überwindet damit jedes Hindernis; der in den Tests angenommene „kurze Sprung“ (14,4 px) wird in der Praxis nie erreicht. Das ist bewusst so gewollt (Entscheidung 12.12.2026), nicht noch einmal „reparieren“.
 
-**Danach: Bäume und Büsche** aus `baeume/` (siehe Merkliste, Entscheidungen vom 12.12.2026 dort eingetragen). Übrige Hindernisse dieser Welten (Eisplatte, Schneeball, Christbaumkugel, Fledermaus) unverändert. Parallel arbeitet der Nutzer an Bäumen von ChatGPT (Prompts gegeben, Ablage `baeume/art_jahreszeit.png`, Linde/Ulme/Eiche und ein Magnolienstrauch (`magnolie_…`) × fruehling/sommer/herbst/winter/weihnachten/halloween).
+**Erledigt am 13.12.2026: Bäume und Büsche (2.69)** aus `baeume/`, erzeugt mit `python3 tools/baeume.py` (ohne `-I`, danach `tools/__pycache__` löschen) nach `img/baeume/` (54 Bilder, alle in `sw.js`). Große Bäume Linde/Ulme/Eiche im Wechsel, neben Haus 06 fest eine Linde (`BIG_AT` in `js/app.js`), kleiner Baum Magnolie, Busch. Garten mit Ulmen, Linden, Magnolie, Büschen; Treppe mit Ulmen bis an die Treppe und Büschen am Hang. Nachts werden die Bäume wie die Häuser nach der Abdunklung gezeichnet. Geburtstagswelt unverändert.
+
+**Nächstes Thema: Größe der Hindernisse** (noch nicht besprochen, erst diskutieren, dann bauen). Wunsch des Nutzers: alle hohen Hindernisse etwa gleich groß, niedrige etwas größer; der Hahn der Geburtstagswelt (14 × 14) wirkt viel zu klein. Dafür müsste die Testgrenze für niedrige Hindernisse (rechnerisch 14,4 px) neu festgelegt werden.
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 

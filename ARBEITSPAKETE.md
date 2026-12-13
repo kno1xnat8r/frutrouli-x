@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 12.12.2026 · aktuelle Version: 2.68 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.69 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Bäume und Büsche nach ChatGPT-Vorlagen | Bilder aus `baeume/` mit `tools/baeume.py` freigestellt und verkleinert (`img/baeume/`, 54 Bilder). Straße: Linde, Ulme, Eiche im Wechsel (neben Haus 06 Linde), Magnolie, Busch. Garten (Q): Ulmen und Linden hinten, Magnolie und Büsche vorn. Treppe (X): Ulmen bis an die Treppe, Büsche am Hang, Hang in Rasenfarbe. Ostern = Frühling, Hochwasser = Herbst; keine aufgesetzten Lichterketten mehr. Geburtstagswelt unverändert. Bildtest-Referenzen erneuert | 2.69 |
 | Sprung: zurück zu 2.66 | Versuch 2.67 (Tippen 18 px, Halten mit Nachschub bis 53 px) fühlte sich komisch an, drei spürbare Stufen. Entscheidung 12.12.2026: alter Sprung (Tippen ≈ 45 px, überwindet alles; Halten 53 px). Tests wieder 38 | 2.68 |
 | Sprung: Tippen kurz, Halten hoch (verworfen) | Jeder Sprung begann als kleiner Sprung (18 px); ab 0,12 s Halten Nachschub, ab 0,3 s hoher Sprung (53 px). In 2.68 zurückgenommen | 2.67 |
 | Hindernisse Halloween nach ChatGPT-Vorlagen | Von Hand nachgezeichnet (Vorlagen in `halloweenwelt/`). Kürbis 15 × 12 statt 14 × 11 (Stiel, Dreieck-Augen und -Nase, Grinsen mit Zähnen; Ranke weggelassen). Geist 26 × 24 statt 16 × 22, wie die Vorlage, aber gespiegelt (schaut zu Ulli, Schwanz weht nach hinten). Leere Fläche unten vorn im Trefferrahmen ist unschädlich, weil Ulli dort immer zugleich die Hand des Geistes berührt (Hinweis des Nutzers 12.12.2026); hinten füllt der Geist den Rahmen aus | 2.66 |
@@ -72,7 +73,6 @@ Verworfen: Querformat auf dem Handy.
 | **Geburtstagswelt (Spezial-Welt)**, aktiv **17.–19.04.**, **Vorrang vor allen Welten**. **Eingebaut in 2.58–2.63** (siehe Erledigt): Lindenstraße mit Häusern A–J, Bäumen und Büschen, Heuwagen, Fahrrad, eigener Hintergrund, Asphalt ohne Gehweg, Sepiaton (mittel); Hahn, Milchkanne, drei Schwalben; der kleine Ulli fällt nach vorn und weint; Happy Birthday; eigene Rekorde; Titel „ALLES GUTE ULLI“ | – | gering (bestehende Welten per Bildtest abgesichert) | auf dem Handy prüfen (Schwalben gut erkennbar? Schluchzen? Sepia?), Feinheiten und Abstände der Häuser, danach in den Bildtest aufnehmen (hinten an `WELTEN`) |
 | **Hindernisse der Spielwelten anpassen** (vorgemerkt am 10.12.2026) | je Welt klein bis mittel | gering (Fairness-Tests prüfen Größen automatisch, Bildtest sichert das Aussehen) | Welche Welten und welche Hindernisse? Neue Motive oder nur überarbeiten? Vorlagen von ChatGPT (wie Hahn und Milchkanne) oder selbst gezeichnet? Größen müssen in den Fairness-Grenzen bleiben (niedrig höchstens 22 breit, hoch über dem kurzen Sprung) |
 | **Halloween: neuer Friedhof mit Kirche und Gruft von ChatGPT** (vorgemerkt am 10.12.2026), ersetzt die selbst gezeichneten Friedhöfe (an der Bushaltestelle: Gruft, Grabsteine, Eiche, Zaun; am Straßenende: Kirche mit Turm) | klein bis mittel (wie Weihnachtsmarkt 2.64) | gering | Ein Gesamtbild oder Einzelteile (Kirche, Gruft, Grabsteine, Bäume, Zaun)? Beide Stellen neu oder nur eine? Nachtbild mit leuchtendem Kirchenfenster, Hintergrund knallgrün (nicht im Motiv) |
-| **Bäume und Büsche von ChatGPT** (vorgemerkt am 11.12.2026, **Bilder da** in `baeume/`: linde, ulme, eiche, magnolie, busch × fruehling/sommer/herbst/winter/weihnachten/halloween; Hintergrund Magenta, `magnolie_fruehling` grün). **Entscheidungen 12.12.2026:** großer Baum = abwechselnd Linde, Ulme, Eiche (je Stelle fest); kleiner Baum = Magnolie; Busch = Busch. Ostern nimmt Frühling, Hochwasser Herbst. Die vom Spiel aufgesetzten Lichterketten an Weihnachten entfallen (Bilder haben eigene). Bäume dürfen eng stehen und sich überschneiden, Magnolie auch vor einem großen Baum. Garten (Q): Magnolie, Ulme oder Linde. Treppe (X): Büsche und Ulmen. Geburtstagswelt bleibt unberührt. **Nächstes Thema** | mittel | gering (Bildtest zeigt jede Abweichung) | Größe im Verhältnis zu den Häusern (Vorschau); Hang am Garten (Baumkronen) mit oder ohne neue Bäume? |
 
 ## Offene Prüfungen durch dich
 
