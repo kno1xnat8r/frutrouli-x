@@ -48,7 +48,9 @@
     X: '#8a3412', // Pulli dunkel
     b: '#e0b47a', // kurze Hose
     d: '#a87c4a', // Hose dunkel
-    m: '#4a2c18'  // Schuhe braun
+    m: '#4a2c18', // Schuhe braun
+    a: '#8a4ac8', // Krokus lila (Blumenkübel)
+    l: '#9ad860'  // Gießkanne hell
   };
 
   // Kopf und Oberkörper sind in allen Lauf-Frames gleich, nur die Beine wechseln.
@@ -287,26 +289,28 @@
 
   // ---------- Hindernisse Herbst ----------
   var LEAFPILE = [
-    '.........KKKK.........',
-    '........KFFfFK........',
-    '.......KrfrfFfK.......',
-    '......KFffFFrffK......',
-    '......KFFfFFFFfK......',
-    '.....KfFFffFfffrK.....',
-    '.....KFFFrFFFrFFK.....',
-    '....KfFFFFfFFfrfFK....',
-    '....KrrffFFFFffffK....',
-    '...KFrFFFrFfFFffffK...',
-    '...KFrffFFfFFFFfFfK...',
-    '..KFrrFrFFFFfFrrrrfK..',
-    '..KfFffFrFFFfFrfFFfK..',
-    '..KFFFFFFFffFFFFFfFK..',
-    '.KFFrfFffFFFFFrFFfFFK.',
-    '.KfFFFfFFFfFFrFFfFFfK.',
-    '.KrFFFfrfFffFffFfFFfK.',
-    'KFfrfFFrFrffrrfrFFFFfK',
-    'KffFfFFfFfFFfffFfffFrK',
-    'KKKKKKKKKKKKKKKKKKKKKK'
+    '..........KKKKKKK..........',
+    '........KKfFfffYYKK........',
+    '.......KFYfFffFfFFYK.......',
+    '......KfFfoYfFfFoFffK......',
+    '......KfofFfFfFfYFYoK......',
+    '.....KYooffffFoFYoYoFK.....',
+    '.....KFYfofYYffFFoooFK.....',
+    '....KYffoYffoFYoYofYofK....',
+    '....KrFFUfFcFrrUrFFrroK....',
+    '...KUrUofcrfcrFFFFFFcFFK...',
+    '...KoFffFFrofoofFcUooccK...',
+    '...KrUUUcUorrrrFrcrFFFFK...',
+    '..KFfoFFFoFoFfoFFUForFcfK..',
+    '..KfrFFUrrrrfFFFcfcfrUcFK..',
+    '..KFofFcoFUofcUFcUfofFfUK..',
+    '.KoUofcFoUUUUFUFUrcUFForfK.',
+    '.KFUXUUxXxxrUrUXUxUXFXxrrK.',
+    '.KXrcxrcXcrrrrFrXrXxrrFFrK.',
+    '.KUUFUUUUxUcrFxXcrrFXrFrrK.',
+    'KrFxXrFUUUFrXFrXxUUXXUUUXrK',
+    'KcXxrUcrUUrrxrUrXUrcXrUrccK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKK'
   ];
 
   // Flach, aber breit: ein kleiner Sprung reicht von der Höhe, man muss nur rechtzeitig abspringen
@@ -516,17 +520,19 @@
 
   // ---------- Hindernisse Frühling: Blumenkübel, gestapelte Säcke Pflanzenerde, Storch ----------
   var FLOWERPOT = [
-    '...R....Y.....',
-    '..RYR..YRY.R..',
-    '...R.q..Y.RYR.',
-    '..q.qq.qq..R..',
-    '.qqqqqqqqqqqq.',
+    '...Y..R..R....',
+    '..YYY.R.RRR.Y.',
+    '...Yq.Ra.Rq.YY',
+    '.wqqa.qaagq.Yq',
+    'wwwqqgqaqqgqqg',
+    '.qgqqqeqegqqq.',
     'KKKKKKKKKKKKKK',
-    'KBOBBBBBBBBBBK',
-    '.KBOBBBBBBBBK.',
-    '.KBOBBBBBBBBK.',
-    '..KBOBBBBBBK..',
-    '..KBBBBBBBBK..',
+    'KNANNNANNNANNK',
+    'KDGDDDGDDDGDDK',
+    '.KNANNNANNNNK.',
+    '.KNANNNANNNNK.',
+    '.KDGDDDGDDDDK.',
+    '..KNNANNNNNK..',
     '...KKKKKKKK...'
   ];
   var SOILSACKS = [
@@ -877,19 +883,20 @@
 
   // Gießkanne (Sommer, niedrig): grün, mit Brause, schaut Ulli entgegen
   var CAN = [
-    '.........KKKK.....',
-    '........KggggK....',
-    '..KK...KgKKKKgK...',
-    '.KiiK..KgK...KgK..',
-    'KiKiKK..KKKKKKgK..',
-    '.KiiKgK.KgggggKgK.',
-    '..KKKggKggqqqqqKgK',
-    '.....KggggqqqqqqKK',
-    '......KgggqqqqqqK.',
-    '.......KggqqqqvqK.',
-    '.......KgqqqqvvqK.',
-    '.......KqqqqvvvqK.',
-    '........KKKKKKKK..'
+    '.........KKKKKKK....',
+    '........KlggggggK...',
+    '.KK.....KgKKKKKggK..',
+    'KlgK...KKKKKKKKKgK..',
+    'KglKK..KlgggggggKgK.',
+    '.KKggK.KlggggggqKgK.',
+    '...KggKKlggggggqKKgK',
+    '....KgglgggggggqqKgK',
+    '.....KKlggggggqqqKK.',
+    '.......KlgggggqqqK..',
+    '.......KlggggggqqK..',
+    '.......KvvvvvvvvvK..',
+    '.......KvvvvvvvvvK..',
+    '........KKKKKKKKK...'
   ];
 
 
