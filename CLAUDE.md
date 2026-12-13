@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 13.12.2026 · Version 2.73 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 13.12.2026 · Version 2.76 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 13.12.2026 · Version 2.73 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 13.12.2026, Spiel 2.73 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 13.12.2026, Spiel 2.76 auf dem Arbeits-Branch, `main` auf 2.73)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -23,17 +23,25 @@ Stand: 13.12.2026 · Version 2.73 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Straßenende (2.70–2.73):** Lücke nach Haus 11 von 170 auf 200 px verbreitert (`'BbhSZB'`): direkt neben Haus 11 eine Eiche (`BIG_AT['11'] = ['eiche']`, gilt je großem Baum der Lücke), Magnolie daneben, hinter dem Schild wieder die Ulme. Weihnachten: links neben dem großen Baum eine rote Bude (`bude1`) und links davon ein kleiner geschmückter Baum (`baum_klein`). Halloween: dort weiter keine großen Bäume (Kirche). Bildtest-Referenzen erneuert (alle 160, weil alles nach dem Schild um 30 px rückt).
 
-**Nächstes Thema: Größe der Hindernisse** (noch nicht besprochen, erst diskutieren, dann bauen). Wunsch des Nutzers: alle hohen Hindernisse etwa gleich groß, niedrige etwas größer; der Hahn der Geburtstagswelt (14 × 14) wirkt viel zu klein. Neue Hindernisbilder liegen in `fruehlingswelt/` (Blumenerde, Frühlingskübel), `sommerwelt/` (Gießkanne), `herbstwelt/` (Laubhaufen). Danach: Halloween-Friedhof mit Kirche und Gruft (Bilder fehlen noch). Dafür müsste die Testgrenze für niedrige Hindernisse (rechnerisch 14,4 px) neu festgelegt werden.
+**Erledigt am 13.12.2026: Hindernisse einheitlich (2.74–2.76).** Nach ChatGPT-Vorlagen von Hand nachgezeichnet: Kübel, Gießkanne, Laubhaufen (2.74), Hahn und Milchkanne (2.75), Hase (2.76, Vorlage `osterwelt/`, gespiegelt). Erdsäcke, Grill und Ei bleiben in eigener Fassung (Wunsch des Nutzers; die ChatGPT-Erdsäcke gefielen nicht), nur größer. Größen: hoch etwa 28 px, niedrig 16 bis 18 px, flach (Pfütze, Eisplatte, Treibholz) unverändert. Testgrenze niedrig jetzt 20 px statt 14,4 (`LOW_MAX` in `tests/tests.js`), hoch mindestens 8 px höher als das niedrige derselben Welt. **Breite hoher Hindernisse höchstens etwa 27 px:** Bei Spaziergang (Tempo ≈ 91, wenn die ersten hohen kommen) reicht sonst normales Tippen nicht mehr (nachgerechnet mit Simulation aus `game.js`). Offen: 2.74–2.76 nach `main` (braucht „verschiebe auf main“).
+
+**Nächstes Thema: Halloween-Friedhof mit Kirche und Gruft** (Bilder fehlen noch).
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 
 | Welt | niedrig | hoch | fliegend |
 |---|---|---|---|
-| Winter | Eisplatte `ICE` 22 × 5 (Sturz: Ulli rutscht, `fall.kind = 'ice'`) | Schneemann `SNOWMAN` 22 × 30 | Schneeball `SNOWBALL` 8 × 8 |
-| Weihnachten | Geschenk `GIFT` 15 × 12 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel `BAUBLE` 9 × 10 |
-| Halloween | Kürbis `PUMPKIN` 15 × 12 | Geist `GHOST` 26 × 24 | Fledermaus `BAT1`/`BAT2` 18 × 10 |
+| Frühling | Kübel `FLOWERPOT` 16 × 17 | Erdsäcke `SOILSACKS` 26 × 28 | Storch |
+| Ostern | Ei `EGG` 14 × 17 | Hase `BUNNY` 23 × 28 | Schmetterling |
+| Sommer | Gießkanne `CAN` 22 × 16 | Grill `GRILL` 20 × 28 | – |
+| Herbst | Pfütze `PUDDLE` 22 × 6 (flach) | Laubhaufen `LEAFPILE` 27 × 26 | Krähe |
+| Halloween | Kürbis `PUMPKIN` 19 × 16 | Geist `GHOST` 26 × 28 | Fledermaus 18 × 10 |
+| Winter | Eisplatte `ICE` 22 × 5 (flach, Ulli rutscht) | Schneemann `SNOWMAN` 22 × 30 | Schneeball 8 × 8 |
+| Weihnachten | Geschenk `GIFT` 18 × 16 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel 9 × 10 |
+| Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente |
+| Geburtstag | Hahn `HAHN` 18 × 18 | Milchkanne `MILCHKANNE` 17 × 28 | Schwalben |
 
-**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit (Doppel und Dreier mit einem hohen Sprung) und niedriger als der rechnerische kurze Sprung (14,4 px); hoch höher als 14,4 und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. (Der kurze Sprung ist nur rechnerisch, siehe Übergabe zum Sprung.) Fliegende Hindernisse schweben 46 px über dem Boden.
+**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit (Doppel und Dreier mit einem hohen Sprung) und höchstens 20 hoch; hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden.
 
 **Bewährtes Vorgehen mit ChatGPT-Bildern:**
 

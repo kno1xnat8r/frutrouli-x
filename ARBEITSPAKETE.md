@@ -1,11 +1,14 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.73 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.76 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Hindernisse einheitlich groß | Hoch etwa 28 px (Erdsäcke 26 × 28, Grill 20 × 28, Laubhaufen 27 × 26, Geist 26 × 28, Hase 23 × 28 neu nach ChatGPT), niedrig 16–18 px (Kübel, Gießkanne, Ei, Kürbis, Geschenk). Flache bleiben flach | 2.76 |
+| Hahn und Milchkanne größer, Testgrenze | Hahn 18 × 18, Milchkanne 17 × 28 nach ChatGPT-Vorlagen; Test: niedrig höchstens 20 px, hoch mindestens 8 px höher | 2.75 |
+| Kübel, Gießkanne, Laubhaufen nach ChatGPT | Von Hand nachgezeichnet; ChatGPT-Erdsäcke verworfen | 2.74 |
 | Straßenende nach Haus 11 | Lücke 200 statt 170 px: Eiche direkt neben Haus 11, Magnolie daneben, Ulme hinter dem Schild. Weihnachten: rote Bude und kleiner geschmückter Baum links vom großen Baum. Bildtest-Referenzen erneuert | 2.70–2.73 |
 | Bäume und Büsche nach ChatGPT-Vorlagen | Bilder aus `baeume/` mit `tools/baeume.py` freigestellt und verkleinert (`img/baeume/`, 54 Bilder). Straße: Linde, Ulme, Eiche im Wechsel (neben Haus 06 Linde), Magnolie, Busch. Garten (Q): Ulmen und Linden hinten, Magnolie und Büsche vorn. Treppe (X): Ulmen bis an die Treppe, Büsche am Hang, Hang in Rasenfarbe. Ostern = Frühling, Hochwasser = Herbst; keine aufgesetzten Lichterketten mehr. Geburtstagswelt unverändert. Bildtest-Referenzen erneuert | 2.69 |
 | Sprung: zurück zu 2.66 | Versuch 2.67 (Tippen 18 px, Halten mit Nachschub bis 53 px) fühlte sich komisch an, drei spürbare Stufen. Entscheidung 12.12.2026: alter Sprung (Tippen ≈ 45 px, überwindet alles; Halten 53 px). Tests wieder 38 | 2.68 |
