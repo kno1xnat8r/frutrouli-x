@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.77';
+  var VERSION = '2.78';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -108,13 +108,13 @@
   // sets = welche Versionen es als Bild gibt (fehlt die Angabe: alle); für fehlende nimmt das Spiel Sommer.
   var STREET = [
     { id: '01', gap: [70, 'BhT'] }, { id: '01-01', gap: [60, 'bhL'] },
-    { id: '02', gap: [50, 'bZh'] }, { id: '02-01', gap: [56, 'hYb'] },
-    { id: '03', gap: [104, 'Wh'] }, { id: '04', gap: [98, 'XYh'] },
+    { id: '02', gap: [50, 'bZh'] }, { id: '02-01', gap: [56, 'hYLb'] },
+    { id: '03', gap: [104, 'WhL'] }, { id: '04', gap: [98, 'XYh'] },
     { id: '05', gap: [62, 'BhL'] }, { id: '05-01', gap: [0, ''] },
     { id: '06', vor: [76, 'Q'], gap: [78, 'BKL'] }, { id: '06-01', gap: [54, 'hTb'] },   // Garten mit Einfahrt gehört zu 06
     { id: '07', gap: [60, 'bFh'] }, { id: '08', gap: [92, 'bPL'] },
     { id: '08-01', gap: [48, 'bh'] }, { id: '08-02', gap: [64, 'LhB'] },
-    { id: '09', gap: [50, 'hZ'] },
+    { id: '09', gap: [50, 'hLZ'] },
     { id: '10-E', gap: [66, 'LbB'] },   // Ensemble aus 10 und 10-01 in einem Bild (die Häuser teilen sich eine Wand)
     { id: '11', gap: [200, 'BbhSZB'] }  // größte Lücke: Straßenende mit Schild „Buschmühlenweg“, danach beginnt die Straße neu
   ];
