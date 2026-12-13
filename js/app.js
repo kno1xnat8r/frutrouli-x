@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.69';
+  var VERSION = '2.70';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -137,7 +137,7 @@
   // kleiner Baum b = Magnolie; Busch h = Busch. Je Jahreszeit ein Bild (Ostern nimmt Frühling, Hochwasser Herbst).
   var TREE_ARTS = ['linde', 'ulme', 'eiche', 'magnolie', 'busch', 'linde_m', 'ulme_m', 'ulme_s', 'busch_s'], TREE_SETS = ['fruehling', 'sommer', 'herbst', 'winter', 'weihnachten', 'halloween'];
   var BIG_TREES = ['linde', 'ulme', 'eiche'], TREE_IMG = {};
-  var BIG_AT = { '06': 'linde' };   // feste Wahl für einzelne Lücken (neben Haus 06 passt keine Eiche)
+  var BIG_AT = { '06': 'linde', '11': 'eiche' };   // feste Wahl für einzelne Lücken (neben 06 Linde, neben 11 eine zweite Eiche)
   (function loadHouses() {
     var left = XMAS_NAMES.length + TREE_ARTS.length * TREE_SETS.length;
     TREE_ARTS.forEach(function (a) { TREE_SETS.forEach(function (z) {
