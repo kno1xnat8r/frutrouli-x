@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 13.12.2026 · Version 2.69 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 13.12.2026 · Version 2.73 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 13.12.2026 · Version 2.69 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 13.12.2026, Spiel 2.69 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 13.12.2026, Spiel 2.73 auf dem Arbeits-Branch und auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -21,7 +21,9 @@ Stand: 13.12.2026 · Version 2.69 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Erledigt am 13.12.2026: Bäume und Büsche (2.69)** aus `baeume/`, erzeugt mit `python3 tools/baeume.py` (ohne `-I`, danach `tools/__pycache__` löschen) nach `img/baeume/` (54 Bilder, alle in `sw.js`). Große Bäume Linde/Ulme/Eiche im Wechsel, neben Haus 06 fest eine Linde (`BIG_AT` in `js/app.js`), kleiner Baum Magnolie, Busch. Garten mit Ulmen, Linden, Magnolie, Büschen; Treppe mit Ulmen bis an die Treppe und Büschen am Hang. Nachts werden die Bäume wie die Häuser nach der Abdunklung gezeichnet. Geburtstagswelt unverändert.
 
-**Nächstes Thema: Größe der Hindernisse** (noch nicht besprochen, erst diskutieren, dann bauen). Wunsch des Nutzers: alle hohen Hindernisse etwa gleich groß, niedrige etwas größer; der Hahn der Geburtstagswelt (14 × 14) wirkt viel zu klein. Dafür müsste die Testgrenze für niedrige Hindernisse (rechnerisch 14,4 px) neu festgelegt werden.
+**Straßenende (2.70–2.73):** Lücke nach Haus 11 von 170 auf 200 px verbreitert (`'BbhSZB'`): direkt neben Haus 11 eine Eiche (`BIG_AT['11'] = ['eiche']`, gilt je großem Baum der Lücke), Magnolie daneben, hinter dem Schild wieder die Ulme. Weihnachten: links neben dem großen Baum eine rote Bude (`bude1`) und links davon ein kleiner geschmückter Baum (`baum_klein`). Halloween: dort weiter keine großen Bäume (Kirche). Bildtest-Referenzen erneuert (alle 160, weil alles nach dem Schild um 30 px rückt).
+
+**Nächstes Thema: Größe der Hindernisse** (noch nicht besprochen, erst diskutieren, dann bauen). Wunsch des Nutzers: alle hohen Hindernisse etwa gleich groß, niedrige etwas größer; der Hahn der Geburtstagswelt (14 × 14) wirkt viel zu klein. Neue Hindernisbilder liegen in `fruehlingswelt/` (Blumenerde, Frühlingskübel), `sommerwelt/` (Gießkanne), `herbstwelt/` (Laubhaufen). Danach: Halloween-Friedhof mit Kirche und Gruft (Bilder fehlen noch). Dafür müsste die Testgrenze für niedrige Hindernisse (rechnerisch 14,4 px) neu festgelegt werden.
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 
