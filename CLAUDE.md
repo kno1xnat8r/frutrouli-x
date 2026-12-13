@@ -13,7 +13,7 @@ Stand: 13.12.2026 · Version 2.77 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 38/38) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 13.12.2026, Spiel 2.77 auf dem Arbeits-Branch, `main` auf 2.73)
+## Übergabe (Stand 13.12.2026, Spiel 2.77 auf dem Arbeits-Branch und auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -23,7 +23,7 @@ Stand: 13.12.2026 · Version 2.77 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Straßenende (2.70–2.73):** Lücke nach Haus 11 von 170 auf 200 px verbreitert (`'BbhSZB'`): direkt neben Haus 11 eine Eiche (`BIG_AT['11'] = ['eiche']`, gilt je großem Baum der Lücke), Magnolie daneben, hinter dem Schild wieder die Ulme. Weihnachten: links neben dem großen Baum eine rote Bude (`bude1`) und links davon ein kleiner geschmückter Baum (`baum_klein`). Halloween: dort weiter keine großen Bäume (Kirche). Bildtest-Referenzen erneuert (alle 160, weil alles nach dem Schild um 30 px rückt).
 
-**Erledigt am 13.12.2026: Hindernisse einheitlich (2.74–2.76).** Nach ChatGPT-Vorlagen von Hand nachgezeichnet: Kübel, Gießkanne, Laubhaufen (2.74), Hahn und Milchkanne (2.75), Hase (2.76, in 2.77 wieder verworfen: der frühere Hase 21 × 26 bleibt). Erdsäcke, Grill und Ei bleiben in eigener Fassung (Wunsch des Nutzers; die ChatGPT-Erdsäcke gefielen nicht), nur größer. Größen: hoch etwa 28 px, niedrig 16 bis 18 px, flach (Pfütze, Eisplatte, Treibholz) unverändert. Testgrenze niedrig jetzt 20 px statt 14,4 (`LOW_MAX` in `tests/tests.js`), hoch mindestens 8 px höher als das niedrige derselben Welt. **Breite hoher Hindernisse höchstens etwa 27 px:** Bei Spaziergang (Tempo ≈ 91, wenn die ersten hohen kommen) reicht sonst normales Tippen nicht mehr (nachgerechnet mit Simulation aus `game.js`). Offen: 2.74–2.77 nach `main` (braucht „verschiebe auf main“).
+**Erledigt am 13.12.2026: Hindernisse einheitlich (2.74–2.76).** Nach ChatGPT-Vorlagen von Hand nachgezeichnet: Kübel, Gießkanne, Laubhaufen (2.74), Hahn und Milchkanne (2.75), Hase (2.76, in 2.77 wieder verworfen: der frühere Hase 21 × 26 bleibt). Erdsäcke, Grill und Ei bleiben in eigener Fassung (Wunsch des Nutzers; die ChatGPT-Erdsäcke gefielen nicht), nur größer. Größen: hoch etwa 28 px, niedrig 16 bis 18 px, flach (Pfütze, Eisplatte, Treibholz) unverändert. Testgrenze niedrig jetzt 20 px statt 14,4 (`LOW_MAX` in `tests/tests.js`), hoch mindestens 8 px höher als das niedrige derselben Welt. **Breite hoher Hindernisse höchstens etwa 27 px:** Bei Spaziergang (Tempo ≈ 91, wenn die ersten hohen kommen) reicht sonst normales Tippen nicht mehr (nachgerechnet mit Simulation aus `game.js`).
 
 **Nächstes Thema: Halloween-Friedhof mit Kirche und Gruft** (Bilder fehlen noch).
 
