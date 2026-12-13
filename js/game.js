@@ -22,6 +22,7 @@
     FLY_BOTTOM: 46,      // Unterkante der Biene über dem Boden (Ulli ist 38 px hoch: drunter durchlaufen geht)
     SCORE_DIV: 8,        // Punkte = Strecke / 8
     PAIR_GAP: 14,        // Abstand zwischen dicht folgenden niedrigen Hindernissen
+    TWIN_GAP: 0.65,      // Zweisprung: Lücke zwischen zwei hohen Hindernissen in Sekunden (landen, sofort wieder springen)
     LOW_HIT_W: 12,       // niedrige Hindernisse zählen höchstens 12 px breit (mittig), sonst werden Doppel und Dreier unfair
     OVER_LOCK: 1.0,      // so lange nach dem Treffer wird Tippen ignoriert
     COUNTDOWN: 1.5       // Countdown nach der Pause
@@ -39,7 +40,7 @@
       gapRand: [[0, 1.0], [120, 0.6]],
       pattern: [[40, 0.08], [90, 0.2], [150, 0.3]],
       onlyLowUntil: 10, flyFrom: 25, flyShare: 0.15,
-      combos: { doppel: 40 },
+      combos: { doppel: 40, zweisprung: 90 },
       inset: 3
     },
     joggen: {
@@ -49,7 +50,7 @@
       gapRand: [[0, 0.5], [45, 0.4], [105, 0.2]],          // kleinere Spanne: gleichmäßiger, keine Leerlaufphasen
       pattern: [[15, 0.15], [45, 0.3], [100, 0.65]],
       onlyLowUntil: 6, flyFrom: 12, flyShare: 0.2,
-      combos: { doppel: 15, 'biene-stumpf': 30, dreier: 45 },
+      combos: { doppel: 15, zweisprung: 30, 'biene-stumpf': 30, dreier: 45 },
       capLong: true,                                        // nach zwei langen Abständen kommt ein kurzer
       inset: 2
     },
@@ -60,7 +61,7 @@
       gapRand: [[0, 0.7], [60, 0.2]],
       pattern: [[3, 0.35], [25, 0.55], [60, 0.75]],          // Kombinationen früher und häufiger
       onlyLowUntil: 3, flyFrom: 5, flyShare: 0.22,
-      combos: { doppel: 3, 'biene-stumpf': 8, dreier: 25 },
+      combos: { doppel: 3, 'biene-stumpf': 8, zweisprung: 15, dreier: 25 },
       capLong: true,
       inset: 2
     }
@@ -218,7 +219,8 @@
   }
 
   // Kombinationen: doppel/dreier = niedrige Hindernisse dicht hintereinander (nur ein hoher Sprung kommt drüber),
-  // biene-stumpf = erst unter der Biene durch, dann sofort hoch springen
+  // biene-stumpf = erst unter der Biene durch, dann sofort hoch springen,
+  // zweisprung = zwei hohe kurz hintereinander: landen und sofort wieder springen (Wunsch 13.12.2026)
   function choosePattern(s) {
     var L = lv(s.level), t = s.t, r = s.rand();
     if (t < L.onlyLowUntil) return [['low', 0]];
@@ -229,6 +231,7 @@
         var p = list[Math.floor(s.rand() * list.length)];
         if (p === 'doppel') return [['low', 0], ['low', C.PAIR_GAP]];
         if (p === 'dreier') return [['low', 0], ['low', C.PAIR_GAP], ['low', C.PAIR_GAP]];
+        if (p === 'zweisprung') return [['high', 0], ['high', Math.round(s.speed * C.TWIN_GAP)]];
         return [['fly', 0], ['high', Math.round(s.speed * 0.55)]];
       }
     }

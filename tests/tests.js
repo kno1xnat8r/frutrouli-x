@@ -212,6 +212,42 @@
     });
   });
 
+  // Zweisprung: zwei hohe Hindernisse mit TWIN_GAP Lücke. Wer normal tippt (0,1 s), landet und erst nach 0,4 s
+  // wieder tippt (langsame Reaktion, 0,4 s), muss es auf jeder Stufe schaffen: beim ersten Auftreten und bei Höchsttempo.
+  test('Zweisprung jeder Welt: mit 0,4 s Reaktion nach dem Landen schaffbar', function () {
+    var dt = 1 / 240;
+    function geht(r, lvName, t0) {
+      var w = r[0].length, h = r.length;
+      for (var start = 0; start < 1.2; start += 0.004) {
+        var s = G.newState({ level: lvName, sizes: { low: [14, 12], high: [w, h], fly: [18, 10] } });
+        s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9;
+        var me = G.ulliBox(s), x = me.x + me.w + start * s.speed;
+        s.obstacles.push({ kind: 'high', x: x, w: w, h: h, y: 0, age: 0 });
+        s.obstacles.push({ kind: 'high', x: x + w + Math.round(s.speed * C.TWIN_GAP), w: w, h: h, y: 0, age: 0 });
+        G.press(s); var tPress = 0, tLand = null, second = false, tt = 0, hit = false;
+        for (var k = 0; k < 1200 && !hit; k++) {
+          tt += dt;
+          if (s.holding && tt - tPress >= 0.1) G.release(s);
+          var wasAir = !s.grounded;
+          G.step(s, dt); if (s.mode === 'over') hit = true;
+          if (wasAir && s.grounded && tLand === null) tLand = tt;
+          if (!second && tLand !== null && tt - tLand >= 0.4) { second = true; G.press(s); tPress = tt; }
+          if (s.obstacles.length === 0) break;
+        }
+        if (!hit && second) return true;
+      }
+      return false;
+    }
+    Object.keys(S.WORLD_OBSTACLES).forEach(function (w) {
+      var r = S.WORLD_OBSTACLES[w].high && S.WORLD_OBSTACLES[w].high[0]; if (!r) return;
+      G.LEVEL_ORDER.forEach(function (lvName) {
+        var t0 = G.LEVELS[lvName].combos.zweisprung;
+        ok(t0 !== undefined, lvName + ': Zweisprung fehlt');
+        [t0, 1000].forEach(function (t) { ok(geht(r, lvName, t), w + ' ' + lvName + ' bei ' + t + ' s nicht schaffbar'); });
+      });
+    });
+  });
+
   // ---------- Tempo und Stufen (für jede Stufe) ----------
   G.LEVEL_ORDER.forEach(function (name) {
     var L = G.LEVELS[name];
