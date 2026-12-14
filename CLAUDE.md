@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 13.12.2026 · Version 2.82 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 14.12.2026 · Version 2.83 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 13.12.2026 · Version 2.82 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 13.12.2026, Spiel 2.82 auf dem Arbeits-Branch, 2.81 auf `main`)
+## Übergabe (Stand 14.12.2026, Spiel 2.83 auf dem Arbeits-Branch, 2.81 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -31,7 +31,9 @@ Stand: 13.12.2026 · Version 2.82 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Zweisprung (2.80):** neue Kombination: zwei hohe Hindernisse mit `TWIN_GAP = 0,65` s Lücke (landen, sofort wieder springen). Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s (`combos` in `js/game.js`). Test: mit normalem Tippen und 0,4 s Reaktion nach dem Landen in jeder Welt schaffbar (bei 0,45 s Reaktion nicht mehr überall). Zum Vergleich: normaler Mindestabstand anfangs 0,66 bis 0,8 s, beim Joggen später 0,52 s. Ein Sprung über zwei direkt nebeneinander stehende hohe Hindernisse wurde nachgerechnet und verworfen: anfangs für breite (Geist, Erdsäcke, Laubhaufen) auch mit Halten praktisch unschaffbar, bei hohem Tempo kaum schwerer als ein einzelnes.
 
-**Gruft und Friedhof (2.81):** Halloween-Kulissen von ChatGPT statt der selbst gezeichneten (`makeGraveyard`/`makeGraveyard2` entfernt). Vorlagen ohne Rasenfläche (`halloweenwelt/gruft_2.png`, `friedhof_2.png`; die ersten Fassungen mit grünem Bodenstreifen wirkten wie daraufgestellt), erzeugt mit `python3 tools/halloween.py` nach `img/halloween/` (Gruft 92 × 39, Friedhof 165 × 52), in 2.82 auf Wunsch etwas dunkler: `nightLook` mit `HW_DARK = 0.25` in `js/app.js` (Kerze und Glocke bleiben hell; 0,3 wirkte in der Vorschau trüb). Gruft an der Bushaltestelle (P, Lücke 08). Friedhof am Straßenende **links** in Lücke 11 (rechts vom Schild sind nur etwa 48 px frei, nicht 110): Kirche links vom Schild, das Schild steht vor dem Kirchenschiff; dafür fallen in Halloween Eiche, Magnolie, Busch und Vampir der Lücke weg, nur der Baum rechts vom Schild bleibt. Beide werden nach der Abdunkelung gezeichnet (`glowAt`), Kerze und Glocke leuchten. Bildtest: nur halloween_01, 13, 19, 20 neu.
+**Gruft und Friedhof (2.81):** Halloween-Kulissen von ChatGPT statt der selbst gezeichneten (`makeGraveyard`/`makeGraveyard2` entfernt). Vorlagen ohne Rasenfläche (`halloweenwelt/gruft_2.png`, `friedhof_2.png`; die ersten Fassungen mit grünem Bodenstreifen wirkten wie daraufgestellt), erzeugt mit `python3 tools/halloween.py` nach `img/halloween/` (Gruft 92 × 39, Friedhof 165 × 52), auf Wunsch dunkler: `nightLook` mit `HW_DARK` in `js/app.js` (2.82: 0,25, 2.83: 0,4; Kerze und Glocke bleiben hell). Gruft an der Bushaltestelle (P, Lücke 08). Friedhof am Straßenende **links** in Lücke 11 (rechts vom Schild sind nur etwa 48 px frei, nicht 110): Kirche links vom Schild, das Schild steht vor dem Kirchenschiff; dafür fallen in Halloween Eiche, Magnolie, Busch und Vampir der Lücke weg, nur der Baum rechts vom Schild bleibt. Beide werden nach der Abdunkelung gezeichnet (`glowAt`), Kerze und Glocke leuchten. Bildtest: nur halloween_01, 13, 19, 20 neu. **Fledermaus (2.83)** größer neu gezeichnet, 26 × 14 (zum Vergleich Storch 28 × 12, Schwalben 32 × 12); Unterkante bleibt 46 px über dem Boden, Stehen bleibt sicher.
+
+**Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab.
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
 
@@ -41,7 +43,7 @@ Stand: 13.12.2026 · Version 2.82 · Projektbeschreibung in `README.md`, Aufgabe
 | Ostern | Ei `EGG` 14 × 17 | Hase `BUNNY` 21 × 26 (frühere Fassung) | Schmetterling |
 | Sommer | Gießkanne `CAN` 22 × 16 | Grill `GRILL` 20 × 28 | – |
 | Herbst | Pfütze `PUDDLE` 22 × 6 (flach) | Laubhaufen `LEAFPILE` 27 × 26 | Krähe |
-| Halloween | Kürbis `PUMPKIN` 19 × 16 | Geist `GHOST` 26 × 28 | Fledermaus 18 × 10 |
+| Halloween | Kürbis `PUMPKIN` 19 × 16 | Geist `GHOST` 26 × 28 | Fledermaus 26 × 14 (2.83, vorher 18 × 10) |
 | Winter | Eisplatte `ICE` 22 × 5 (flach, Ulli rutscht) | Schneemann `SNOWMAN` 22 × 30 | Schneeball 8 × 8 |
 | Weihnachten | Geschenk `GIFT` 18 × 16 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel 9 × 10 |
 | Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente |
