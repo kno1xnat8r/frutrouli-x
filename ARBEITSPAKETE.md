@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.87 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.88 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -8,7 +8,7 @@ Stand: 13.12.2026 · aktuelle Version: 2.87 · kein Zeitdruck, Übergabe zurück
 |---|---|---|
 | Gruft und Friedhof | Halloween: Gruft an der Bushaltestelle, Friedhof mit verlassener Kirche am Straßenende (links vom Schild), Vorlagen von ChatGPT ohne Rasenfläche, `tools/halloween.py`; in 2.82 und 2.83 dunkler | 2.81–2.83 |
 | Trefferzone niedrig Mittelweg | Niedrige Hindernisse zählen 12 px breit nach dem Rand (vorher 6 bis 8), Doppel und Dreier enger (PAIR_GAP 8), knappstes Zeitfenster 64 ms | 2.87 |
-| Christbaumkugel geworfen | Weihnachten: Kugel 14 × 16 statt 9 × 10, mit Wurfstrichen und ohne Schweben | 2.86 |
+| Christbaumkugel geworfen | Weihnachten: Kugel 14 × 16 statt 9 × 10, mit Wurfstrichen und ohne Schweben; in 2.88 leichtes Wackeln wie die Schneebälle | 2.86, 2.88 |
 | Schneeball-Schwall | Winter: drei große Schneebälle wie mit Schwung geworfen (28 × 14, zwei Bilder) statt eines kleinen Schneeballs; in 2.85 Wurfstriche dahinter und kein Schweben | 2.84, 2.85 |
 | Fledermaus größer | Halloween-Fledermaus neu gezeichnet, 26 × 14 statt 18 × 10 | 2.83 |
 | Zweisprung | Zwei hohe Hindernisse mit 0,65 s Lücke; Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s; Test mit 0,4 s Reaktion | 2.80 |
