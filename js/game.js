@@ -21,9 +21,9 @@
     FLY_EXTRA: 25,       // fliegende Hindernisse sind etwas schneller als der Boden
     FLY_BOTTOM: 46,      // Unterkante der Biene über dem Boden (Ulli ist 38 px hoch: drunter durchlaufen geht)
     SCORE_DIV: 8,        // Punkte = Strecke / 8
-    PAIR_GAP: 14,        // Abstand zwischen dicht folgenden niedrigen Hindernissen
+    PAIR_GAP: 8,         // Abstand zwischen dicht folgenden niedrigen Hindernissen
     TWIN_GAP: 0.65,      // Zweisprung: Lücke zwischen zwei hohen Hindernissen in Sekunden (landen, sofort wieder springen)
-    LOW_HIT_W: 12,       // niedrige Hindernisse zählen höchstens 12 px breit (mittig), sonst werden Doppel und Dreier unfair
+    LOW_HIT_W: 12,       // niedrige Hindernisse zählen höchstens 12 px breit (mittig, nach dem Rand), sonst werden Doppel und Dreier unfair
     OVER_LOCK: 1.0,      // so lange nach dem Treffer wird Tippen ignoriert
     COUNTDOWN: 1.5       // Countdown nach der Pause
   };
@@ -146,14 +146,15 @@
     var H = s.hit || C.HIT;   // s.hit: eigene Trefferzone je Figur (sonst die von Ulli)
     return { x: C.ULLI_X + H.x, y: s.y + (C.ULLI_H - H.y - H.h), w: H.w, h: H.h };
   }
-  function lowTrim(w) { return w > C.LOW_HIT_W ? (w - C.LOW_HIT_W) / 2 : 0; }
+  // so viel wird links und rechts zusätzlich abgeschnitten, damit die Trefferzone nach dem Rand k höchstens LOW_HIT_W breit ist
+  function lowTrim(w, k) { return Math.max(0, (w - 2 * (k || 0) - C.LOW_HIT_W) / 2); }
   function obstacleBox(o, level) {
     var k = lv(level).inset;
     // Die Trefferzone wird oben gnädig gekürzt, aber nie flacher als 4 px – sonst läuft Ulli
     // über flache Hindernisse wie Eisplatte oder Pfütze einfach hinweg (Ulli schwebt 2 px über dem Boden)
     // Breite niedrige Hindernisse (Gießkanne mit Ausguss, Hahn mit Schwanz, Pfütze …) zählen nur in der Mitte:
     // Sie sehen groß aus, Doppel und Dreier bleiben mit normalem Tippen lösbar (Entscheidung 13.12.2026)
-    var t = o.kind === 'low' ? lowTrim(o.w) : 0;
+    var t = o.kind === 'low' ? lowTrim(o.w, k) : 0;
     return { x: o.x + k + t, y: o.y, w: o.w - 2 * k - 2 * t, h: Math.max(o.h - k, Math.min(o.h, 4)) };
   }
 
@@ -251,7 +252,7 @@
       });
       // bei Doppel und Dreier rücken breite niedrige Hindernisse zusammen: Der Abstand PAIR_GAP gilt zwischen
       // den Trefferzonen (siehe LOW_HIT_W), sonst zählte der gekürzte Rand als zusätzliche Strecke
-      x += size[0] - (kind === 'low' && i < parts.length - 1 ? lowTrim(size[0]) * 2 : 0);
+      x += size[0] - (kind === 'low' && i < parts.length - 1 ? lowTrim(size[0], lv(s.level).inset) * 2 : 0);
     }
     s.sinceSpawn = 0;
     var rr = s.rand();

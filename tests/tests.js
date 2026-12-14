@@ -189,7 +189,7 @@
         var s = G.newState({ level: lvName, sizes: { low: [w, h], high: [20, 28], fly: [18, 10] } });
         s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9;
         var me = G.ulliBox(s), x = me.x + me.w + start * s.speed;
-        for (var i = 0; i < n; i++) { s.obstacles.push({ kind: 'low', x: x, w: w, h: h, y: 0, age: 0 }); x += w - 2 * G.lowTrim(w) + C.PAIR_GAP; }
+        for (var i = 0; i < n; i++) { s.obstacles.push({ kind: 'low', x: x, w: w, h: h, y: 0, age: 0 }); x += w - 2 * G.lowTrim(w, G.LEVELS[lvName].inset) + C.PAIR_GAP; }
         G.press(s); var hit = false;
         for (var k = 0; k < 400 && !hit; k++) {
           if (k === 24) G.release(s);
