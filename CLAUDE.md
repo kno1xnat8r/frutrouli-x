@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 14.12.2026 · Version 2.85 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 14.12.2026 · Version 2.86 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 14.12.2026 · Version 2.85 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 14.12.2026, Spiel 2.85 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 14.12.2026, Spiel 2.86 auf dem Arbeits-Branch, 2.85 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -45,7 +45,7 @@ Stand: 14.12.2026 · Version 2.85 · Projektbeschreibung in `README.md`, Aufgabe
 | Herbst | Pfütze `PUDDLE` 22 × 6 (flach) | Laubhaufen `LEAFPILE` 27 × 26 | Krähe |
 | Halloween | Kürbis `PUMPKIN` 19 × 16 | Geist `GHOST` 26 × 28 | Fledermaus 26 × 14 (2.83, vorher 18 × 10) |
 | Winter | Eisplatte `ICE` 22 × 5 (flach, Ulli rutscht) | Schneemann `SNOWMAN` 22 × 30 | Schneeball-Schwall `SNOWBALLS1/2` 28 × 14 (2.84: drei große Schneebälle, vorher ein Schneeball 8 × 8; 2.85: Wurfstriche in `drawObstacles`, nur Optik, und kein Wippen) |
-| Weihnachten | Geschenk `GIFT` 18 × 16 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel 9 × 10 |
+| Weihnachten | Geschenk `GIFT` 18 × 16 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel `BAUBLE` 14 × 16 (2.86, vorher 9 × 10; geworfen mit Wurfstrichen wie die Schneebälle, Liste `thrown` in `drawObstacles`) |
 | Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente |
 | Geburtstag | Hahn `HAHN` 18 × 18 | Milchkanne `MILCHKANNE` 17 × 28 | Schwalben |
 
