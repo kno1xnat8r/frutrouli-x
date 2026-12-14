@@ -368,15 +368,38 @@
     '...KKiiiiWWWWWWWWLKK..',
     '.....KKKKKKKKKKKKKK...'
   ];
-  var SNOWBALL = [
-    '..KKKK..',
-    '.KWWWWK.',
-    'KWWWWLWK',
-    'KWWWWWLK',
-    'KWWWWWLK',
-    'KWWWLLLK',
-    '.KLLLLK.',
-    '..KKKK..'
+  // Schneeball-Schwall: drei große Schneebälle, wie mit Schwung geworfen, dahinter Schneekrümel (zwei Bilder: wackeln im Flug)
+  var SNOWBALLS1 = [
+    '...........KKKKKK.............',
+    '..........KWWWWWWK............',
+    '.........KWWWWWWWLK.........L.',
+    '.........KWWWWWWWLK...........',
+    '.........KWWWWWWWLK.KKKKKK....',
+    '..KKKKKK.KWWWWWWLLKKWWWWWWK...',
+    '.KWWWWWWKKLWWWWLLLKWWWWWWWLK.W',
+    'KWWWWWWWLKKLLLLLLKKWWWWWWWLK..',
+    'KWWWWWWWLK.KKKKKK.KWWWWWWWLK..',
+    'KWWWWWWWLK........KWWWWWWLLKL.',
+    'KWWWWWWLLK........KLWWWWLLLK..',
+    'KLWWWWLLLK.........KLLLLLLK...',
+    '.KLLLLLLK...........KKKKKK...W',
+    '..KKKKKK......................'
+  ];
+  var SNOWBALLS2 = [
+    '..............................',
+    '...........KKKKKK............W',
+    '..........KWWWWWWK............',
+    '.........KWWWWWWWLK...........',
+    '..KKKKKK.KWWWWWWWLK.........L.',
+    '.KWWWWWWKKWWWWWWWLK.KKKKKK....',
+    'KWWWWWWWLKWWWWWWLLKKWWWWWWK...',
+    'KWWWWWWWLKLWWWWLLLKWWWWWWWLK..',
+    'KWWWWWWWLKKLLLLLLKKWWWWWWWLK.L',
+    'KWWWWWWLLK.KKKKKK.KWWWWWWWLK..',
+    'KLWWWWLLLK........KWWWWWWLLK..',
+    '.KLLLLLLK.........KLWWWWLLLKL.',
+    '..KKKKKK...........KLLLLLLK...',
+    '....................KKKKKK....'
   ];
   var GIFT = [
     '..KKKK......KKKK..',
@@ -1284,7 +1307,7 @@
       ostern: { low: [EGG], high: [BUNNY], fly: [BFLY1, BFLY2] },
       sommer: { low: [CAN], high: [GRILL] },
       halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
-      winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALL] },
+      winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALLS1, SNOWBALLS2] },
       weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] },
       hochwasser: { low: [DRIFTLOG], high: [BETZI_RING], fly: [DUCK1, DUCK2] },
       geburtstag: { low: [HAHN], high: [MILCHKANNE], fly: [SWALLOWS1, SWALLOWS2] }
