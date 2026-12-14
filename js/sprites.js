@@ -267,24 +267,32 @@
     return rows;
   })();
   var BEE1 = [
-    '....KK..KK....',
-    '...KWWKKWWK...',
-    '...KWWKKWWK...',
-    '.KKKKKKKKKKK..',
-    'KKWKYYKYYKYYK.',
-    'KKKKYYKYYKYYKK',
-    'KKKKYYKYYKYYK.',
-    '.KKKKKKKKKKK..'
+    '......KKK...KKK.....',
+    '.....KWWWK.KWWWK....',
+    '.....KWWWWKWWWWK....',
+    '......KWWWKWWWK.....',
+    '...KKKKKKKKKKKKKK...',
+    '..KKKYYYKKYYYKKYYK..',
+    '.KWKKYYYKKYYYKKYYYK.',
+    'KKKKKYYYKKYYYKKYYYKK',
+    '.KKKKYYYKKYYYKKYYYK.',
+    '..KKKYYYKKYYYKKYYK..',
+    '...KKKKKKKKKKKKKK...',
+    '....K..K....K..K....'
   ];
   var BEE2 = [
-    '..............',
-    '..............',
-    '..KKKKKKKKK...',
-    '.KKWWKKKWWKK..',
-    'KKWKYYKYYKYYK.',
-    'KKKKYYKYYKYYKK',
-    'KKKKYYKYYKYYK.',
-    '.KKKKKKKKKKK..'
+    '....................',
+    '....................',
+    '....KKKKKK.KKKKKK...',
+    '...KWWWWWWKWWWWWWK..',
+    '...KKKKKKKKKKKKKK...',
+    '..KKKYYYKKYYYKKYYK..',
+    '.KWKKYYYKKYYYKKYYYK.',
+    'KKKKKYYYKKYYYKKYYYKK',
+    '.KKKKYYYKKYYYKKYYYK.',
+    '..KKKYYYKKYYYKKYYK..',
+    '...KKKKKKKKKKKKKK...',
+    '....K..K....K..K....'
   ];
 
   // ---------- Hindernisse Herbst ----------
@@ -627,32 +635,40 @@
     '....KKKKKKKKKKKKKKKKKK....'
   ];
   var STORK1 = [
-    '...............KKK..........',
-    '..............KDDDK.........',
-    '.............KDDDDK.........',
-    '............KDDDWWK.........',
-    '...........KDDWWWWK.........',
-    '..KKKKKKKKKWWWWWWWWKKKK.....',
-    'ccKWKWWWWWWWWWWWWWWWWWWKcccc',
-    '..KKKKKKKKKKWWWWWWWWWWK.....',
-    '............KKKKKKKKKK......',
-    '............................',
-    '............................',
-    '............................'
+    '.....................KKK............',
+    '....................KDDK............',
+    '...................KDDDK............',
+    '..................KDDDDK............',
+    '.................KDDDDDK............',
+    '................KDDDWWWK............',
+    '...............KDDWWWWWK............',
+    '...KKK........KDWWWWWWWK............',
+    '..KWWWK......KWWWWWWWWWWKKK.........',
+    'ccKWKWWKKKKKKWWWWWWWWWWWWWWKK.......',
+    '..KKWWWWWWWWWWWWWWWWWWWWWWWWWKcccccc',
+    '....KKKKKKKKWWWWWWWWWWWWWWWWKK......',
+    '............KKKKKKKKKKKKKKKK........',
+    '....................................',
+    '....................................',
+    '....................................'
   ];
   var STORK2 = [
-    '............................',
-    '............................',
-    '............................',
-    '............................',
-    '............................',
-    '..KKKKKKKKKKKKKKKKKKKKK.....',
-    'ccKWKWWWWWWWWWWWWWWWWWWKcccc',
-    '..KKKKKKKKKKWWWWWWWWWWK.....',
-    '...........KDDWWWWK.........',
-    '............KDDDWWK.........',
-    '.............KDDDDK.........',
-    '..............KDDDK.........'
+    '....................................',
+    '....................................',
+    '....................................',
+    '....................................',
+    '....................................',
+    '...KKK..............................',
+    '..KWWWK.....KKKKKKKKKKKKKKK.........',
+    'ccKWKWWKKKKKKWWWWWWWWWWWWWWKK.......',
+    '..KKWWWWWWWWWWWWWWWWWWWWWWWWWKcccccc',
+    '....KKKKKKKKWWWWWWWWWWWWWWWWKK......',
+    '............KDWWWWWWWWWKKKK.........',
+    '.............KDDWWWWWWK.............',
+    '..............KDDDWWWK..............',
+    '...............KDDDDDK..............',
+    '................KDDDDK..............',
+    '.................KKKK...............'
   ];
 
   // ---------- Hindernisse Ostern, Sommer, Herbst (Krähe), Halloween ----------
@@ -700,24 +716,34 @@
     '..KKKKKKKKKKKKKK..'
   ];
   var BFLY1 = [
-    '.KK.......KK.',
-    'KYYK.K.K.KYYK',
-    'KYRYKK.KKYRYK',
-    'KYYYYKKKYYYYK',
-    '.KYYYKKKYYYK.',
-    '..KYRKKKRYK..',
-    '...KKKKKKK...',
-    '.....K.K.....'
+    '.KKKK..........KKKK.',
+    'KYYYYK..K..K..KYYYYK',
+    'KYRRYYK.K..K.KYYRRYK',
+    'KYRRYYYKKKKKKYYYRRYK',
+    'KYYYYYYKKKKKKYYYYYYK',
+    '.KYYYYYYKKKKYYYYYYK.',
+    '..KKYYYYKKKKYYYYKK..',
+    '...KYRYKKKKKKYRYK...',
+    '...KYYYKKKKKKYYYK...',
+    '....KKKK.KK.KKKK....',
+    '.........KK.........',
+    '........K..K........',
+    '....................'
   ];
   var BFLY2 = [
-    '.............',
-    '.....K.K.....',
-    '......K......',
-    '...KKKKKKK...',
-    '..KYYYKYYYK..',
-    '..KYRYKYRYK..',
-    '...KKKKKKK...',
-    '.....K.K.....'
+    '....................',
+    '....................',
+    '........K..K........',
+    '.........KK.........',
+    '......KKKKKKKK......',
+    '.....KYYYKKYYYK.....',
+    '....KYRRYKKYRRYK....',
+    '....KYYYYKKYYYYK....',
+    '.....KYYYKKYYYK.....',
+    '.....KYRYKKYRYK.....',
+    '......KKKKKKKK......',
+    '.........KK.........',
+    '........K..K........'
   ];
   var BALL = [
     '...KKKKKK...',
@@ -757,24 +783,34 @@
     '..KKKKKKKKKKKKKK..'
   ];
   var CROW1 = [
-    '.......KKK....',
-    '......KDDK....',
-    '.....KDDK.....',
-    '.KKKKDDKKK....',
-    'cKWKKKKKKKKKKK',
-    '.KKKKKKKKKKKK.',
-    '...KKKKKKK....',
-    '..............'
+    '..........KKKK........',
+    '.........KDDDK........',
+    '........KDDDK.........',
+    '.......KDDDK..........',
+    '......KDDDKK..........',
+    '..KKKKDDDKKKK.........',
+    '.KKKKKKKKKKKKKKK......',
+    'cKWKKKKKKKKKKKKKKKK...',
+    'ccKKKKKKKKKKKKKKKKKKKK',
+    '..KKKKKKKKKKKKKKKKKKK.',
+    '.....KKKKKKKKKKKK.KKK.',
+    '........KKKKK.........',
+    '......................'
   ];
   var CROW2 = [
-    '..............',
-    '..............',
-    '..............',
-    '.KKKKKKKKK....',
-    'cKWKKKKKKKKKKK',
-    '.KKKKKKKKKKKK.',
-    '....KDDK......',
-    '.....KDDK.....'
+    '......................',
+    '......................',
+    '......................',
+    '......................',
+    '......................',
+    '..KKKKKKKKKKK.........',
+    '.KKKKKKKKKKKKKKK......',
+    'cKWKKKKKKKKKKKKKKKK...',
+    'ccKKKKKKKKKKKKKKKKKKKK',
+    '..KKKKKDDDKKKKKKKKKKK.',
+    '.......KDDDK.....KKK..',
+    '........KDDDK.........',
+    '.........KKKK.........'
   ];
   var PUMPKIN = [
     '.........KKKK......',
@@ -1278,35 +1314,45 @@
     '.KKKKKKKKKKKKKKK.',
     '..KDDDDDDDDDDDK..'
   ];
-  // drei Schwalben (fliegend, 32 × 12), zwei Bilder mit wechselndem Flügelschlag
+  // drei Schwalben (fliegend, 41 × 17), zwei Bilder mit wechselndem Flügelschlag
   var SWALLOWS1 = [
-    '................................',
-    '................................',
-    '...........KKKKKKKKK.K..........',
-    '..........KRWWWKKKKKK...........',
-    '.....KK.....WWnKK....K..........',
-    '....KnK.......KnK........KK.....',
-    '...KnK.........K........KnK.....',
-    '.KKKKKKKKK.K...........KnK......',
-    'KRWWWKKKKKK..........KKKKKKKKK.K',
-    '..WWW......K........KRWWWKKKKKK.',
-    '......................WWW......K',
-    '................................'
+    '.........................................',
+    '.........................................',
+    '.........................................',
+    '.........................................',
+    '.............KKKKKKKKKKKK..KK............',
+    '............KRWWnnnnnnnnnKKK.............',
+    '......KKK....KWWWnnKKKK...KK.............',
+    '.....KnnK.....KKKKnnK.........KKK........',
+    '....KnnK..........KnnK.......KnnK........',
+    '...KnnK............KKK......KnnK.........',
+    '.KKKKKKKKKKKK..KK..........KnnK..........',
+    'KRWWnnnnnnnnnKKK.........KKKKKKKKKKKK..KK',
+    '.KWWWWWKKKK...KK........KRWWnnnnnnnnnKKK.',
+    '..KKKKK..................KWWWWWKKKK...KK.',
+    '..........................KKKKK..........',
+    '.........................................',
+    '.........................................'
   ];
   // zweites Bild: jede Schwalbe mit dem anderen Flügel
   var SWALLOWS2 = [
-    '...............KK...............',
-    '..............KnK...............',
-    '.............KnK................',
-    '...........KKKKKKKKK.K..........',
-    '..........KRWWWKKKKKK...........',
-    '............WWW......K..........',
-    '.KKKKKKKKK.K....................',
-    'KRWWWKKKKKK..........KKKKKKKKK.K',
-    '..WWnKK....K........KRWWWKKKKKK.',
-    '....KnK...............WWnKK....K',
-    '.....K..................KnK.....',
-    '.........................K......'
+    '..................KKK....................',
+    '.................KnnK....................',
+    '................KnnK.....................',
+    '...............KnnK......................',
+    '.............KKKKKKKKKKKK..KK............',
+    '............KRWWnnnnnnnnnKKK.............',
+    '.............KWWWWWKKKK...KK.............',
+    '..............KKKKK......................',
+    '.........................................',
+    '.........................................',
+    '.KKKKKKKKKKKK..KK........................',
+    'KRWWnnnnnnnnnKKK.........KKKKKKKKKKKK..KK',
+    '.KWWWnnKKKK...KK........KRWWnnnnnnnnnKKK.',
+    '..KKKKnnK................KWWWnnKKKK...KK.',
+    '......KnnK................KKKKnnK........',
+    '.......KKK....................KnnK.......',
+    '...............................KKK.......'
   ];
 
   var api = {
