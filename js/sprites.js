@@ -769,28 +769,36 @@
   ];
   // Fledermaus: Flügelhaut hellgrau, sonst verschwindet sie vor dem dunklen Halloween-Rasen
   var BAT1 = [
-    'KK..............KK',
-    'KGK.....KK.....KGK',
-    'KGGK...KKKK...KGGK',
-    'KGGGK.KKRKRK.KGGGK',
-    'KGGGGKKKKKKKKGGGGK',
-    '.KGGGGKKKKKKGGGGK.',
-    '..KGGGKKKKKKGGGK..',
-    '...KKGGKKKKGGKK...',
-    '.....KK.KK.KK.....',
-    '..................'
+    'KK......................KK',
+    'KGK....................KGK',
+    'KGGK.......K..K.......KGGK',
+    'KGGGK.....KKKKKK.....KGGGK',
+    'KGGGGK...KKRKKRKK...KGGGGK',
+    'KGGGGGK.KKKKKKKKKK.KGGGGGK',
+    'KGGGGGGKKKKKKKKKKKKGGGGGGK',
+    '.KGGGGGGKKKKKKKKKKGGGGGGK.',
+    '..KGGGGGGKKKKKKKKGGGGGGK..',
+    '...KGGGGGKKKKKKKKGGGGGK...',
+    '....KKGGGGKKKKKKGGGGKK....',
+    '......KKGK.KKKK.KGKK......',
+    '........KK..KK..KK........',
+    '..........................'
   ];
   var BAT2 = [
-    '..................',
-    '........KK........',
-    '.......KKKK.......',
-    '...KKKKKRKRKKKK...',
-    '..KGGGGKKKKGGGGK..',
-    '.KGGGGKKKKKKGGGGK.',
-    'KGGGK..KKKK..KGGGK',
-    'KGGK....KK....KGGK',
-    'KGK............KGK',
-    'KK..............KK'
+    '..........................',
+    '...........K..K...........',
+    '..........KKKKKK..........',
+    '.........KKRKKRKK.........',
+    '....KKKKKKKKKKKKKKKKKK....',
+    '...KGGGGGKKKKKKKKGGGGGK...',
+    '..KGGGGGGKKKKKKKKGGGGGGK..',
+    '.KGGGGGGK.KKKKKK.KGGGGGGK.',
+    'KGGGGGGK...KKKK...KGGGGGGK',
+    'KGGGGGK.....KK.....KGGGGGK',
+    'KGGGGK..............KGGGGK',
+    'KGGGK................KGGGK',
+    'KGGK..................KGGK',
+    'KK......................KK'
   ];
 
   var GHOST = [
