@@ -1,12 +1,13 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.88 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.89 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
 | Gruft und Friedhof | Halloween: Gruft an der Bushaltestelle, Friedhof mit verlassener Kirche am Straßenende (links vom Schild), Vorlagen von ChatGPT ohne Rasenfläche, `tools/halloween.py`; in 2.82 und 2.83 dunkler | 2.81–2.83 |
+| Fliegende Tiere größer | Storch 36 × 16, Schmetterling 20 × 13, Biene 20 × 12, Krähe 22 × 13, Schwalben 41 × 17 | 2.89 |
 | Trefferzone niedrig Mittelweg | Niedrige Hindernisse zählen 12 px breit nach dem Rand (vorher 6 bis 8), Doppel und Dreier enger (PAIR_GAP 8), knappstes Zeitfenster 64 ms | 2.87 |
 | Christbaumkugel geworfen | Weihnachten: Kugel 14 × 16 statt 9 × 10, mit Wurfstrichen und ohne Schweben; in 2.88 leichtes Wackeln wie die Schneebälle | 2.86, 2.88 |
 | Schneeball-Schwall | Winter: drei große Schneebälle wie mit Schwung geworfen (28 × 14, zwei Bilder) statt eines kleinen Schneeballs; in 2.85 Wurfstriche dahinter und kein Schweben | 2.84, 2.85 |

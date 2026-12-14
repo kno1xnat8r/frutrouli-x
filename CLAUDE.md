@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 14.12.2026 · Version 2.88 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 14.12.2026 · Version 2.89 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 14.12.2026 · Version 2.88 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 14.12.2026, Spiel 2.88 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 14.12.2026, Spiel 2.89 auf dem Arbeits-Branch, 2.88 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -39,17 +39,17 @@ Stand: 14.12.2026 · Version 2.88 · Projektbeschreibung in `README.md`, Aufgabe
 
 | Welt | niedrig | hoch | fliegend |
 |---|---|---|---|
-| Frühling | Kübel `FLOWERPOT` 16 × 17 | Erdsäcke `SOILSACKS` 26 × 28 | Storch |
-| Ostern | Ei `EGG` 14 × 17 | Hase `BUNNY` 21 × 26 (frühere Fassung) | Schmetterling |
-| Sommer | Gießkanne `CAN` 22 × 16 | Grill `GRILL` 20 × 28 | – |
-| Herbst | Pfütze `PUDDLE` 22 × 6 (flach) | Laubhaufen `LEAFPILE` 27 × 26 | Krähe |
+| Frühling | Kübel `FLOWERPOT` 16 × 17 | Erdsäcke `SOILSACKS` 26 × 28 | Storch 36 × 16 (2.89, vorher 28 × 12) |
+| Ostern | Ei `EGG` 14 × 17 | Hase `BUNNY` 21 × 26 (frühere Fassung) | Schmetterling 20 × 13 (2.89, vorher 13 × 8) |
+| Sommer | Gießkanne `CAN` 22 × 16 | Grill `GRILL` 20 × 28 | Biene (Grundhindernis `BEE1/2`, kein eigenes) 20 × 12 (2.89, vorher 14 × 8) |
+| Herbst | Pfütze `PUDDLE` 22 × 6 (flach) | Laubhaufen `LEAFPILE` 27 × 26 | Krähe 22 × 13 (2.89, vorher 14 × 8) |
 | Halloween | Kürbis `PUMPKIN` 19 × 16 | Geist `GHOST` 26 × 28 | Fledermaus 26 × 14 (2.83, vorher 18 × 10) |
 | Winter | Eisplatte `ICE` 22 × 5 (flach, Ulli rutscht) | Schneemann `SNOWMAN` 22 × 30 | Schneeball-Schwall `SNOWBALLS1/2` 28 × 14 (2.84: drei große Schneebälle, vorher ein Schneeball 8 × 8; 2.85: Wurfstriche in `drawObstacles`, nur Optik, und kein Wippen) |
 | Weihnachten | Geschenk `GIFT` 18 × 16 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel `BAUBLE1/2` 14 × 17 (2.86, vorher 9 × 10; 2.88: zwei Bilder, wackelt 1 px wie die Schneebälle; geworfen mit Wurfstrichen wie die Schneebälle, Liste `thrown` in `drawObstacles`) |
-| Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente |
-| Geburtstag | Hahn `HAHN` 18 × 18 | Milchkanne `MILCHKANNE` 17 × 28 | Schwalben |
+| Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente 20 × 13 |
+| Geburtstag | Hahn `HAHN` 18 × 18 | Milchkanne `MILCHKANNE` 17 × 28 | Schwalben 41 × 17 (2.89, vorher 32 × 12) |
 
-**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit und höchstens 20 hoch, Doppel und Dreier mit normalem Tippen mindestens 50 ms Zeitfenster (Trefferzone niedriger Hindernisse höchstens 12 px breit); hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden.
+**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit und höchstens 20 hoch, Doppel und Dreier mit normalem Tippen mindestens 50 ms Zeitfenster (Trefferzone niedriger Hindernisse höchstens 12 px breit); hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden. Breite fliegender Hindernisse ist für die Kombination fliegend + hoch unkritisch (nachgerechnet 14 bis 40 px: gleiches Zeitfenster, weil sie schneller sind und vorbei sind, wenn das hohe kommt).
 
 **Bewährtes Vorgehen mit ChatGPT-Bildern:**
 
