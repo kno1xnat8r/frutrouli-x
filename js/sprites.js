@@ -471,17 +471,24 @@
   ];
 
   // Rote Christbaumkugel (fliegt an Weihnachten; rot, damit sie sich von den gelben Fenstern abhebt)
+  // Christbaumkugel, geworfen (Wurfstriche zeichnet js/app.js)
   var BAUBLE = [
-    '....K....',
-    '...KLK...',
-    '..KKKKK..',
-    '.KRRRRRK.',
-    'KRWWRRRRK',
-    'KRWRRRRRK',
-    'KRRRRRRrK',
-    'KRRRRRrrK',
-    '.KRRrrrK.',
-    '..KKKKK..'
+    '......KK......',
+    '.....K..K.....',
+    '.....KKKK.....',
+    '....KYYYYK....',
+    '....KYfYYK....',
+    '...KKKKKKKK...',
+    '..KRRRRRRRRK..',
+    '.KRWWRRRRRRRK.',
+    'KRWWRRRRRRRRrK',
+    'KRWRRRRRRRRRrK',
+    'KYYYYfYYYYfYYK',
+    'KRRRRRRRRRRrrK',
+    'KRRRRRRRRRrrrK',
+    '.KRRRRRRRrrrK.',
+    '..KrrRrrrrrK..',
+    '...KKKKKKKK...'
   ];
 
   // Winkende Frau vor Haus 3 (zwei Bilder: Arm oben, Arm leicht nach außen), nach ChatGPT-Vorlage nachgezeichnet

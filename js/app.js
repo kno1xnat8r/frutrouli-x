@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.85';
+  var VERSION = '2.86';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1702,13 +1702,16 @@
         }
       }
       var bobY = o.kind === 'fly' ? Math.round(Math.sin(o.age * 8)) : 0;
-      // Winter: Schneebälle fliegen geworfen (kein Schweben), dahinter Wurfstriche (nur Optik, keine Trefferzone)
-      if (o.kind === 'fly' && currentWorld() === 'winter') {
+      // Winter: Schneebälle fliegen geworfen (kein Schweben), dahinter Wurfstriche (nur Optik, keine Trefferzone).
+      // Weihnachten ebenso die Christbaumkugel. Je Kugel: links, oben, Breite, Versatz im zweiten Bild
+      var thrown = o.kind === 'fly' && (currentWorld() === 'winter' ? [[0, 5, 10, -1], [9, 0, 10, 1], [18, 4, 10, 1]]
+        : currentWorld() === 'weihnachten' ? [[0, 6, 14, 0]] : null);
+      if (thrown) {
         bobY = 0;
         var fr = Math.floor(o.age * 10) % 2, top0 = GROUND - o.y - o.h;
-        [[0, 5], [9, 0], [18, 4]].forEach(function (bl, bi) {
+        thrown.forEach(function (bl, bi) {
           for (var k = 0; k < 3; k++) {
-            var len = 9 + ((k + bi + fr) % 3) * 3 + (k === 1 ? 4 : 0), sx = Math.round(o.x) + bl[0] + 8, sy = top0 + bl[1] + (fr ? [-1, 1, 1][bi] : 0) + 2 + k * 2;
+            var len = 9 + ((k + bi + fr) % 3) * 3 + (k === 1 ? 4 : 0), sx = Math.round(o.x) + bl[0] + bl[2] - 2, sy = top0 + bl[1] + (fr ? bl[3] : 0) + 2 + k * 2;
             for (var q = 0; q < len; q++) {
               bctx.fillStyle = 'rgba(64, 88, 132, ' + (1 - 0.8 * q / len).toFixed(2) + ')';
               bctx.fillRect(sx + q, sy, 1, 1);
