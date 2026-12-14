@@ -368,38 +368,38 @@
     '...KKiiiiWWWWWWWWLKK..',
     '.....KKKKKKKKKKKKKK...'
   ];
-  // Schneeball-Schwall: drei große Schneebälle, wie mit Schwung geworfen, dahinter Schneekrümel (zwei Bilder: wackeln im Flug)
+  // Schneeball-Schwall: drei große Schneebälle, wie mit Schwung geworfen (zwei Bilder: wackeln im Flug; Wurfstriche zeichnet js/app.js)
   var SNOWBALLS1 = [
-    '...........KKKKKK.............',
-    '..........KWWWWWWK............',
-    '.........KWWWWWWWLK.........L.',
-    '.........KWWWWWWWLK...........',
-    '.........KWWWWWWWLK.KKKKKK....',
-    '..KKKKKK.KWWWWWWLLKKWWWWWWK...',
-    '.KWWWWWWKKLWWWWLLLKWWWWWWWLK.W',
-    'KWWWWWWWLKKLLLLLLKKWWWWWWWLK..',
-    'KWWWWWWWLK.KKKKKK.KWWWWWWWLK..',
-    'KWWWWWWWLK........KWWWWWWLLKL.',
-    'KWWWWWWLLK........KLWWWWLLLK..',
-    'KLWWWWLLLK.........KLLLLLLK...',
-    '.KLLLLLLK...........KKKKKK...W',
-    '..KKKKKK......................'
+    '...........KKKKKK...........',
+    '..........KWWWWWWK..........',
+    '.........KWWWWWWWLK.........',
+    '.........KWWWWWWWLK.........',
+    '.........KWWWWWWWLK.KKKKKK..',
+    '..KKKKKK.KWWWWWWLLKKWWWWWWK.',
+    '.KWWWWWWKKLWWWWLLLKWWWWWWWLK',
+    'KWWWWWWWLKKLLLLLLKKWWWWWWWLK',
+    'KWWWWWWWLK.KKKKKK.KWWWWWWWLK',
+    'KWWWWWWWLK........KWWWWWWLLK',
+    'KWWWWWWLLK........KLWWWWLLLK',
+    'KLWWWWLLLK.........KLLLLLLK.',
+    '.KLLLLLLK...........KKKKKK..',
+    '..KKKKKK....................'
   ];
   var SNOWBALLS2 = [
-    '..............................',
-    '...........KKKKKK............W',
-    '..........KWWWWWWK............',
-    '.........KWWWWWWWLK...........',
-    '..KKKKKK.KWWWWWWWLK.........L.',
-    '.KWWWWWWKKWWWWWWWLK.KKKKKK....',
-    'KWWWWWWWLKWWWWWWLLKKWWWWWWK...',
-    'KWWWWWWWLKLWWWWLLLKWWWWWWWLK..',
-    'KWWWWWWWLKKLLLLLLKKWWWWWWWLK.L',
-    'KWWWWWWLLK.KKKKKK.KWWWWWWWLK..',
-    'KLWWWWLLLK........KWWWWWWLLK..',
-    '.KLLLLLLK.........KLWWWWLLLKL.',
-    '..KKKKKK...........KLLLLLLK...',
-    '....................KKKKKK....'
+    '............................',
+    '...........KKKKKK...........',
+    '..........KWWWWWWK..........',
+    '.........KWWWWWWWLK.........',
+    '..KKKKKK.KWWWWWWWLK.........',
+    '.KWWWWWWKKWWWWWWWLK.KKKKKK..',
+    'KWWWWWWWLKWWWWWWLLKKWWWWWWK.',
+    'KWWWWWWWLKLWWWWLLLKWWWWWWWLK',
+    'KWWWWWWWLKKLLLLLLKKWWWWWWWLK',
+    'KWWWWWWLLK.KKKKKK.KWWWWWWWLK',
+    'KLWWWWLLLK........KWWWWWWLLK',
+    '.KLLLLLLK.........KLWWWWLLLK',
+    '..KKKKKK...........KLLLLLLK.',
+    '....................KKKKKK..'
   ];
   var GIFT = [
     '..KKKK......KKKK..',

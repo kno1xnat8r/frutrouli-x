@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.84';
+  var VERSION = '2.85';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1702,6 +1702,20 @@
         }
       }
       var bobY = o.kind === 'fly' ? Math.round(Math.sin(o.age * 8)) : 0;
+      // Winter: Schneebälle fliegen geworfen (kein Schweben), dahinter Wurfstriche (nur Optik, keine Trefferzone)
+      if (o.kind === 'fly' && currentWorld() === 'winter') {
+        bobY = 0;
+        var fr = Math.floor(o.age * 10) % 2, top0 = GROUND - o.y - o.h;
+        [[0, 5], [9, 0], [18, 4]].forEach(function (bl, bi) {
+          for (var k = 0; k < 3; k++) {
+            var len = 9 + ((k + bi + fr) % 3) * 3 + (k === 1 ? 4 : 0), sx = Math.round(o.x) + bl[0] + 8, sy = top0 + bl[1] + (fr ? [-1, 1, 1][bi] : 0) + 2 + k * 2;
+            for (var q = 0; q < len; q++) {
+              bctx.fillStyle = 'rgba(64, 88, 132, ' + (1 - 0.8 * q / len).toFixed(2) + ')';
+              bctx.fillRect(sx + q, sy, 1, 1);
+            }
+          }
+        });
+      }
       bctx.drawImage(img, Math.round(o.x), GROUND - o.y - o.h + bobY);
     }
   }
