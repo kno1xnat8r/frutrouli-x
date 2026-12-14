@@ -471,8 +471,28 @@
   ];
 
   // Rote Christbaumkugel (fliegt an Weihnachten; rot, damit sie sich von den gelben Fenstern abhebt)
-  // Christbaumkugel, geworfen (Wurfstriche zeichnet js/app.js)
-  var BAUBLE = [
+  // Christbaumkugel, geworfen (zwei Bilder: im Flug leicht hoch und runter wie die Schneebälle; Wurfstriche zeichnet js/app.js)
+  var BAUBLE1 = [
+    '......KK......',
+    '.....K..K.....',
+    '.....KKKK.....',
+    '....KYYYYK....',
+    '....KYfYYK....',
+    '...KKKKKKKK...',
+    '..KRRRRRRRRK..',
+    '.KRWWRRRRRRRK.',
+    'KRWWRRRRRRRRrK',
+    'KRWRRRRRRRRRrK',
+    'KYYYYfYYYYfYYK',
+    'KRRRRRRRRRRrrK',
+    'KRRRRRRRRRrrrK',
+    '.KRRRRRRRrrrK.',
+    '..KrrRrrrrrK..',
+    '...KKKKKKKK...',
+    '..............'
+  ];
+  var BAUBLE2 = [
+    '..............',
     '......KK......',
     '.....K..K.....',
     '.....KKKK.....',
@@ -1315,7 +1335,7 @@
       sommer: { low: [CAN], high: [GRILL] },
       halloween: { low: [PUMPKIN], high: [GHOST], fly: [BAT1, BAT2] },
       winter: { low: [ICE], high: [SNOWMAN], fly: [SNOWBALLS1, SNOWBALLS2] },
-      weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE] },
+      weihnachten: { low: [GIFT], high: [XMASTREE], fly: [BAUBLE1, BAUBLE2] },
       hochwasser: { low: [DRIFTLOG], high: [BETZI_RING], fly: [DUCK1, DUCK2] },
       geburtstag: { low: [HAHN], high: [MILCHKANNE], fly: [SWALLOWS1, SWALLOWS2] }
     }

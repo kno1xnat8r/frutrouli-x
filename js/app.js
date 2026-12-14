@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.87';
+  var VERSION = '2.88';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1705,7 +1705,7 @@
       // Winter: Schneebälle fliegen geworfen (kein Schweben), dahinter Wurfstriche (nur Optik, keine Trefferzone).
       // Weihnachten ebenso die Christbaumkugel. Je Kugel: links, oben, Breite, Versatz im zweiten Bild
       var thrown = o.kind === 'fly' && (currentWorld() === 'winter' ? [[0, 5, 10, -1], [9, 0, 10, 1], [18, 4, 10, 1]]
-        : currentWorld() === 'weihnachten' ? [[0, 6, 14, 0]] : null);
+        : currentWorld() === 'weihnachten' ? [[0, 6, 14, 1]] : null);
       if (thrown) {
         bobY = 0;
         var fr = Math.floor(o.age * 10) % 2, top0 = GROUND - o.y - o.h;
