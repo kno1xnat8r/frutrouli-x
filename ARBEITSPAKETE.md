@@ -1,12 +1,13 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.90 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 13.12.2026 · aktuelle Version: 2.91 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
 | Gruft und Friedhof | Halloween: Gruft an der Bushaltestelle, Friedhof mit verlassener Kirche am Straßenende (links vom Schild), Vorlagen von ChatGPT ohne Rasenfläche, `tools/halloween.py`; in 2.82 und 2.83 dunkler | 2.81–2.83 |
+| Hahn größer | Geburtstag: 20 × 19 statt 18 × 18 (20 × 20 wäre beim Doppel im Sprint unfair) | 2.91 |
 | Milchkanne neu | Geburtstag: 25 × 28 mit breitem Bauch, kurzem Hals, flachem Deckel und sichtbaren Henkelringen | 2.90 |
 | Fliegende Tiere größer | Storch 36 × 16, Schmetterling 20 × 13, Biene 20 × 12, Krähe 22 × 13, Schwalben 41 × 17 | 2.89 |
 | Trefferzone niedrig Mittelweg | Niedrige Hindernisse zählen 12 px breit nach dem Rand (vorher 6 bis 8), Doppel und Dreier enger (PAIR_GAP 8), knappstes Zeitfenster 64 ms | 2.87 |

@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 14.12.2026 · Version 2.90 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 15.12.2026 · Version 2.91 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 14.12.2026 · Version 2.90 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 14.12.2026, Spiel 2.90 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 15.12.2026, Spiel 2.91 auf dem Arbeits-Branch, 2.90 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -27,7 +27,7 @@ Stand: 14.12.2026 · Version 2.90 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Laternen (2.78):** drei zusätzliche Laternen `L` in den Lücken nach 02-01, 03 und 09 (nachts leuchtend, tagsüber nicht).
 
-**Doppel und Dreier fair (2.79):** Nach 2.76 waren breite niedrige Hindernisse (Kürbis 19, Geschenk 18, Hahn 18, Gießkanne 22) als Doppel mit normalem Tippen nicht mehr zu schaffen (Zeitfenster 0 ms). Lösung (Weg 2, Entscheidung des Nutzers): Aussehen bleibt, niedrige Hindernisse zählen nur `LOW_HIT_W = 12` px breit in der Mitte (`lowTrim` in `js/game.js`), und bei Doppel und Dreier gilt `PAIR_GAP` zwischen den Trefferzonen (Hindernisse rücken zusammen). Neuer Test simuliert mit echter Physik und normalem Tippen (0,1 s) jedes Doppel und Dreier jeder Welt und verlangt mindestens 50 ms Zeitfenster (heute 54 bis 142 ms; knappstes: Hahn-Dreier beim Sprint). **Mittelweg (2.87):** Die Trefferzone war nach Abzug des Randes nur 6 bis 8 px breit (Kürbis sichtbar berührt ohne Treffer, fiel in Halloween auf). Jetzt gilt `LOW_HIT_W = 12` **nach** dem Rand (`lowTrim(w, k)`), schmale Hindernisse (Ei, Kübel) bleiben wie sie sind; dafür `PAIR_GAP` 14 → 8. Knappstes Zeitfenster jetzt 64 ms (Geburtstag-Doppel beim Sprint). Nachgerechnet: 14 px Trefferzone ginge nur mit fast aneinanderstoßenden Hindernissen.
+**Doppel und Dreier fair (2.79):** Nach 2.76 waren breite niedrige Hindernisse (Kürbis 19, Geschenk 18, Hahn 18, Gießkanne 22) als Doppel mit normalem Tippen nicht mehr zu schaffen (Zeitfenster 0 ms). Lösung (Weg 2, Entscheidung des Nutzers): Aussehen bleibt, niedrige Hindernisse zählen nur `LOW_HIT_W = 12` px breit in der Mitte (`lowTrim` in `js/game.js`), und bei Doppel und Dreier gilt `PAIR_GAP` zwischen den Trefferzonen (Hindernisse rücken zusammen). Neuer Test simuliert mit echter Physik und normalem Tippen (0,1 s) jedes Doppel und Dreier jeder Welt und verlangt mindestens 50 ms Zeitfenster (heute 54 bis 142 ms; knappstes: Hahn-Dreier beim Sprint). **Mittelweg (2.87):** Die Trefferzone war nach Abzug des Randes nur 6 bis 8 px breit (Kürbis sichtbar berührt ohne Treffer, fiel in Halloween auf). Jetzt gilt `LOW_HIT_W = 12` **nach** dem Rand (`lowTrim(w, k)`), schmale Hindernisse (Ei, Kübel) bleiben wie sie sind; dafür `PAIR_GAP` 14 → 8. Knappstes Zeitfenster jetzt 64 ms (Geburtstag-Doppel beim Sprint), seit dem größeren Hahn (2.91) 56 ms. Mehr Höhe beim Hahn ginge nur mit `PAIR_GAP` 6 für alle Welten. Nachgerechnet: 14 px Trefferzone ginge nur mit fast aneinanderstoßenden Hindernissen.
 
 **Zweisprung (2.80):** neue Kombination: zwei hohe Hindernisse mit `TWIN_GAP = 0,65` s Lücke (landen, sofort wieder springen). Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s (`combos` in `js/game.js`). Test: mit normalem Tippen und 0,4 s Reaktion nach dem Landen in jeder Welt schaffbar (bei 0,45 s Reaktion nicht mehr überall). Zum Vergleich: normaler Mindestabstand anfangs 0,66 bis 0,8 s, beim Joggen später 0,52 s. Ein Sprung über zwei direkt nebeneinander stehende hohe Hindernisse wurde nachgerechnet und verworfen: anfangs für breite (Geist, Erdsäcke, Laubhaufen) auch mit Halten praktisch unschaffbar, bei hohem Tempo kaum schwerer als ein einzelnes.
 
@@ -47,7 +47,7 @@ Stand: 14.12.2026 · Version 2.90 · Projektbeschreibung in `README.md`, Aufgabe
 | Winter | Eisplatte `ICE` 22 × 5 (flach, Ulli rutscht) | Schneemann `SNOWMAN` 22 × 30 | Schneeball-Schwall `SNOWBALLS1/2` 28 × 14 (2.84: drei große Schneebälle, vorher ein Schneeball 8 × 8; 2.85: Wurfstriche in `drawObstacles`, nur Optik, und kein Wippen) |
 | Weihnachten | Geschenk `GIFT` 18 × 16 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel `BAUBLE1/2` 14 × 17 (2.86, vorher 9 × 10; 2.88: zwei Bilder, wackelt 1 px wie die Schneebälle; geworfen mit Wurfstrichen wie die Schneebälle, Liste `thrown` in `drawObstacles`) |
 | Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente 20 × 13 |
-| Geburtstag | Hahn `HAHN` 18 × 18 | Milchkanne `MILCHKANNE` 25 × 28 (2.90 neu gezeichnet: breiter Bauch, Henkelringe; die schmale Fassung 17 × 28 wirkte zweideutig) | Schwalben 41 × 17 (2.89, vorher 32 × 12) |
+| Geburtstag | Hahn `HAHN` 20 × 19 (2.91, vorher 18 × 18; 20 × 20 scheitert am Doppel-Test beim Sprint, 46 ms) | Milchkanne `MILCHKANNE` 25 × 28 (2.90 neu gezeichnet: breiter Bauch, Henkelringe; die schmale Fassung 17 × 28 wirkte zweideutig) | Schwalben 41 × 17 (2.89, vorher 32 × 12) |
 
 **Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit und höchstens 20 hoch, Doppel und Dreier mit normalem Tippen mindestens 50 ms Zeitfenster (Trefferzone niedriger Hindernisse höchstens 12 px breit); hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden. Breite fliegender Hindernisse ist für die Kombination fliegend + hoch unkritisch (nachgerechnet 14 bis 40 px: gleiches Zeitfenster, weil sie schneller sind und vorbei sind, wenn das hohe kommt).
 
