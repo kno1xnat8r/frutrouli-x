@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.96';
+  var VERSION = '2.97';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1455,8 +1455,12 @@
   // Eigene Straße mit den Häusern A bis J (Kirche J am Ende) und dicht gedrängten Bäumen und Büschen dazwischen.
   // [Bild, Lücke danach]; Lücke kleiner 0 = Bäume stehen dicht am Haus. S = Schild, Rad = Fahrrad,
   // g1 bis g5 = Baumgruppen aus Linden, Fichten und Büschen (zusammengesetzt von tools/geburtstag.py).
-  var LIND = [['S', 6], ['g5', 4], ['A', -4], ['g1', -4], ['B', 2], ['g3', 4], ['C', -6], ['g2', 4], ['D', 6], ['Rad', 2], ['g5', 4], ['E', -2],
-    ['g4', 0], ['F', 6], ['heuwagen', 2], ['g3', 2], ['G', -4], ['g2', 2], ['H', 0], ['g1', 2], ['I', 4], ['g5', 6], ['J', -2], ['g4', 10]];
+  // Zwischen den Häusern stehen meist zwei Baumgruppen, die sich und die Häuser etwas überlappen (2.97: dichter).
+  // Der Heuwagen steht vor einer Baumgruppe (stark negativer Abstand davor). Das Fahrrad steht frei zwischen Haus D und
+  // den Bäumen: vor Bäumen oder dem Zaun von D ist es kaum zu erkennen.
+  var LIND = [['S', 4], ['g4', -10], ['g5', -6], ['A', -6], ['g1', -10], ['g3', -6], ['B', -4], ['g3', -8], ['g2', -6], ['C', -8], ['g2', -8], ['g1', -6],
+    ['D', 2], ['Rad', 2], ['g4', -8], ['g3', -6], ['E', -4], ['g4', -8], ['g1', -6], ['F', -2], ['g2', -26], ['heuwagen', 0], ['g3', -6], ['g1', -6],
+    ['G', -4], ['g2', -6], ['g1', -6], ['H', -2], ['g1', -8], ['g4', -6], ['I', -2], ['g4', -8], ['g5', -4], ['J', -2], ['g4', -6], ['g1', 10]];
   var lindImgs = {}, lindLayout = null;
   LIND.forEach(function (it) {
     var k = it[0];
