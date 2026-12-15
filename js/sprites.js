@@ -1262,26 +1262,27 @@
     hit: KID_CRY.concat(KID_BODY, KID_LEGS2), lie: KID_LIE };
 
   // ---------- Geburtstag (Lindenstraße, 60er Jahre) ----------
-  // Hahn (niedrig, 14 × 14): schaut nach links zu Ulli, roter Kamm, gelber Schnabel und Füße, dunkler Schwanz
+  // Hahn (niedrig, 20 × 19): schaut nach links zu Ulli, roter Kamm, gelber Schnabel und Füße, dunkler Schwanz
   var HAHN = [
-    '...K.KK...........',
-    '..KRKRRK..........',
-    '..KRRRRRK.........',
-    '.KKWWWWWK.....KK..',
-    'YYKWKWWWK....KktK.',
-    '.YYRWWWWK...KtkttK',
-    '..KRRWWWwK..KtktkK',
-    '..KRKWWWwK.KtkttK.',
-    '...KKWWwwKKKtkkK..',
-    '....KwccFFFKktK...',
-    '...KcFFFFFFxKkK...',
-    '...KFFccFFxxXK....',
-    '...KFFFFFxxXK.....',
-    '....KxxxxXXK......',
-    '.....KKKKKK.......',
-    '......Y...Y.......',
-    '......Y...Y.......',
-    '....YYYY.YYYY.....'
+    '...K.KKK............',
+    '..KRKRRRK...........',
+    '..KRRRRRRK..........',
+    '.KKWWWWWWK......KK..',
+    'YYKWKWWWWK.....KktK.',
+    '.YYRWWWWWK....KtkttK',
+    '..KRRWWWWwwK..KtktkK',
+    '..KRRWWWWwwK..KtktkK',
+    '..KRKWWWWwwK.KtkttK.',
+    '...KKWWWwwwKKKtkkK..',
+    '....KwcccFFFFKktK...',
+    '...KcFFFFFFFFxKkK...',
+    '...KFFcccFFFxxXK....',
+    '...KFFFFFFxxxXK.....',
+    '....KxxxxxXXXK......',
+    '.....KKKKKKKK.......',
+    '.......Y...Y........',
+    '.......Y...Y........',
+    '.....YYYY.YYYY......'
   ];
   // Milchkanne aus Blech (hoch, 25 × 28): breiter Bauch, kurzer Hals, flacher Deckel, Henkelringe an der Schulter
   var MILCHKANNE = [
