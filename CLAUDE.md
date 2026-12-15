@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 15.12.2026 · Version 2.91 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 15.12.2026 · Version 2.92 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -32,6 +32,8 @@ Stand: 15.12.2026 · Version 2.91 · Projektbeschreibung in `README.md`, Aufgabe
 **Zweisprung (2.80):** neue Kombination: zwei hohe Hindernisse mit `TWIN_GAP = 0,65` s Lücke (landen, sofort wieder springen). Spaziergang ab 90 s, Joggen ab 30 s, Sprint ab 15 s (`combos` in `js/game.js`). Test: mit normalem Tippen und 0,4 s Reaktion nach dem Landen in jeder Welt schaffbar (bei 0,45 s Reaktion nicht mehr überall). Zum Vergleich: normaler Mindestabstand anfangs 0,66 bis 0,8 s, beim Joggen später 0,52 s. Ein Sprung über zwei direkt nebeneinander stehende hohe Hindernisse wurde nachgerechnet und verworfen: anfangs für breite (Geist, Erdsäcke, Laubhaufen) auch mit Halten praktisch unschaffbar, bei hohem Tempo kaum schwerer als ein einzelnes.
 
 **Gruft und Friedhof (2.81):** Halloween-Kulissen von ChatGPT statt der selbst gezeichneten (`makeGraveyard`/`makeGraveyard2` entfernt). Vorlagen ohne Rasenfläche (`halloweenwelt/gruft_2.png`, `friedhof_2.png`; die ersten Fassungen mit grünem Bodenstreifen wirkten wie daraufgestellt), erzeugt mit `python3 tools/halloween.py` nach `img/halloween/` (Gruft 92 × 39, Friedhof 165 × 52), auf Wunsch dunkler: `nightLook` mit `HW_DARK` in `js/app.js` (2.82: 0,25, 2.83: 0,4; Kerze und Glocke bleiben hell). Gruft an der Bushaltestelle (P, Lücke 08). Friedhof am Straßenende **links** in Lücke 11 (rechts vom Schild sind nur etwa 48 px frei, nicht 110): Kirche links vom Schild, das Schild steht vor dem Kirchenschiff; dafür fallen in Halloween Eiche, Magnolie, Busch und Vampir der Lücke weg, nur der Baum rechts vom Schild bleibt. Beide werden nach der Abdunkelung gezeichnet (`glowAt`), Kerze und Glocke leuchten. Bildtest: nur halloween_01, 13, 19, 20 neu. **Fledermaus (2.83)** größer neu gezeichnet, 26 × 14 (zum Vergleich Storch 28 × 12, Schwalben 32 × 12); Unterkante bleibt 46 px über dem Boden, Stehen bleibt sicher.
+
+**Himmel als Verlauf (2.92):** statt drei flacher Farbbänder ein weicher Verlauf durch die drei Farben `sky` (`drawBackground` in `js/app.js`); der Mond in Halloween wird mit demselben Verlauf ausgeschnitten. Geburtstag bleibt einfarbig (drei gleiche Farben). Bildtest: alle 160 Referenzen neu.
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 

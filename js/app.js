@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.91';
+  var VERSION = '2.92';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1195,11 +1195,12 @@
   // ---------- Zeichnen ----------
   function drawBackground(w) {
     var L = WORLD_LOOK[w], ly = worldLayers(w);
-    // Himmel in drei flachen Bändern
+    // Himmel als weicher Verlauf durch die drei Farben (2.92, vorher drei flache Bänder)
     var bandH = Math.ceil(GROUND / 3);
-    for (var i = 0; i < 3; i++) { bctx.fillStyle = L.sky[i]; bctx.fillRect(0, i * bandH, C.WORLD_W, bandH); }
+    var sg = bctx.createLinearGradient(0, 0, 0, GROUND); sg.addColorStop(0, L.sky[0]); sg.addColorStop(0.5, L.sky[1]); sg.addColorStop(1, L.sky[2]);
+    bctx.fillStyle = sg; bctx.fillRect(0, 0, C.WORLD_W, 3 * bandH);
     if (L.fx === 'sun') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(150, safeTop + 40, 18, 18); bctx.fillRect(148, safeTop + 42, 22, 14); bctx.fillRect(152, safeTop + 38, 14, 22); }
-    if (L.fx === 'moon') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(152, safeTop + 40, 16, 16); bctx.fillRect(150, safeTop + 42, 20, 12); bctx.fillStyle = L.sky[0]; bctx.fillRect(160, safeTop + 38, 12, 14); }
+    if (L.fx === 'moon') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(152, safeTop + 40, 16, 16); bctx.fillRect(150, safeTop + 42, 20, 12); bctx.fillStyle = sg; bctx.fillRect(160, safeTop + 38, 12, 14); }
     drawFarLand(w);
     if (L.water) { bctx.fillStyle = 'rgba(150, 158, 162, 0.55)'; bctx.fillRect(0, 0, C.WORLD_W, GROUND - 56); }   // Regenwetter: Himmel und Ferne grau verhangen (gleiche Farben wie Herbst darunter)
     if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; for (var s = 0; s < 18; s++) bctx.fillRect((s * 53) % C.WORLD_W, safeTop + 20 + (s * 37) % 120, 1, 1); }
