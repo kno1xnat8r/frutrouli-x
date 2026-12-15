@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 15.12.2026 · Version 2.92 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 15.12.2026 · Version 2.93 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -34,6 +34,8 @@ Stand: 15.12.2026 · Version 2.92 · Projektbeschreibung in `README.md`, Aufgabe
 **Gruft und Friedhof (2.81):** Halloween-Kulissen von ChatGPT statt der selbst gezeichneten (`makeGraveyard`/`makeGraveyard2` entfernt). Vorlagen ohne Rasenfläche (`halloweenwelt/gruft_2.png`, `friedhof_2.png`; die ersten Fassungen mit grünem Bodenstreifen wirkten wie daraufgestellt), erzeugt mit `python3 tools/halloween.py` nach `img/halloween/` (Gruft 92 × 39, Friedhof 165 × 52), auf Wunsch dunkler: `nightLook` mit `HW_DARK` in `js/app.js` (2.82: 0,25, 2.83: 0,4; Kerze und Glocke bleiben hell). Gruft an der Bushaltestelle (P, Lücke 08). Friedhof am Straßenende **links** in Lücke 11 (rechts vom Schild sind nur etwa 48 px frei, nicht 110): Kirche links vom Schild, das Schild steht vor dem Kirchenschiff; dafür fallen in Halloween Eiche, Magnolie, Busch und Vampir der Lücke weg, nur der Baum rechts vom Schild bleibt. Beide werden nach der Abdunkelung gezeichnet (`glowAt`), Kerze und Glocke leuchten. Bildtest: nur halloween_01, 13, 19, 20 neu. **Fledermaus (2.83)** größer neu gezeichnet, 26 × 14 (zum Vergleich Storch 28 × 12, Schwalben 32 × 12); Unterkante bleibt 46 px über dem Boden, Stehen bleibt sicher.
 
 **Himmel als Verlauf (2.92):** statt drei flacher Farbbänder ein weicher Verlauf durch die drei Farben `sky` (`drawBackground` in `js/app.js`); der Mond in Halloween wird mit demselben Verlauf ausgeschnitten. Geburtstag bleibt einfarbig (drei gleiche Farben). Bildtest: alle 160 Referenzen neu.
+
+**Fahrzeuge Hochwasser (2.93):** Zwei Fahrzeuge (140 px) sind breiter als Haus 02 (91 px). Sie wurden nur vorgemerkt, solange das Haus im Bild war; ging es links hinaus, verschwand der überstehende Teil plötzlich (nur bei zwei Fahrzeugen, daher „nicht immer“). Jetzt mit 80 px Spielraum vorgemerkt, ebenso die Sandhaufen.
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 

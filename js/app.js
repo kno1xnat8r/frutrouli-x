@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.92';
+  var VERSION = '2.93';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1230,6 +1230,12 @@
         }
         for (var h = 0; h < houses.length; h++) {
           var hs = houses[h], hx = hs.x - off + rep2 * streetW;
+          // Fahrzeuge und Sandhaufen sind breiter als manches Haus (zwei Fahrzeuge 140 px): schon vormerken, bevor das Haus
+          // aus dem Bild ist, sonst verschwindet ihr überstehender Teil plötzlich (2.93)
+          if (L.water && hx < C.WORLD_W + 80 && hx + hs.img.width > -80) {
+            if (VEH_SPOT[hs.id] !== undefined) vehAt.push([hx + Math.round(hs.img.width / 2), VEH_SPOT[hs.id]]);
+            if (SAND_SPOT[hs.id]) sandAt.push(hx + Math.round(hs.img.width * SAND_SPOT[hs.id]));
+          }
           if (hx > C.WORLD_W || hx + hs.img.width < 0) continue;
           var set = L.set || 'sommer', nativeNight = !!(NIGHT_SETS[set] && hs.native && hs.native[set]);
           var hp = housePale(hs, set, w);
@@ -1245,8 +1251,6 @@
           if (nativeNight) nightHouses.push([hp, hx, hy]); // nachher, nicht abgedunkelt
           else bctx.drawImage(hp, hx, hy);
           if (L.lit && !nativeNight) { var lc = lightsCanvas(hs.lights[set], L.lit); if (lc) glowAt.push([lc, hx, hy]); }
-          if (L.water && VEH_SPOT[hs.id] !== undefined) vehAt.push([hx + Math.round(hs.img.width / 2), VEH_SPOT[hs.id]]);
-          if (L.water && SAND_SPOT[hs.id]) sandAt.push(hx + Math.round(hs.img.width * SAND_SPOT[hs.id]));
           var ex = HOUSE_EXTRA[hs.id];
           if (ex && ex.waver) wavers.push(hx + Math.round(hs.img.width * ex.waver));
           if (ex && ex.fence) {
