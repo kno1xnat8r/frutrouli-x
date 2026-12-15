@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 15.12.2026 · Version 2.96 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 15.12.2026 · Version 2.97 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 15.12.2026 · Version 2.96 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 15.12.2026, Spiel 2.96 auf dem Arbeits-Branch, 2.95 auf `main`)
+## Übergabe (Stand 15.12.2026, Spiel 2.97 auf dem Arbeits-Branch, 2.95 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -41,7 +41,9 @@ Stand: 15.12.2026 · Version 2.96 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Geburtstag: Hintergrund so hoch wie in den anderen Welten (2.95):** Vorher war die ganze Vorlage (mit viel Himmel) auf 216 × 144 verkleinert und gespiegelt, sichtbar nur 38 px Landschaft, die Straße wirkte leer. Jetzt mit `tools/hintergrund.py` wie die anderen Welten (gleicher Maßstab 1536 → 659, Himmel freigestellt, Ränder angeglichen): 659 × 132. `tools/geburtstag.py` erzeugt den Hintergrund nicht mehr. In der Runde geprüft: Hahn, Milchkanne und Schwalben heben sich weiter gut ab (stehen vor Asphalt und Rasen).
 
-**Geburtstag: neuer Hintergrund, gedämpft (2.96):** Die Kirche mit dem spitzen Turm zog den Blick auf sich. Neue ChatGPT-Vorlage `geburtstagswelt/hintergrund_geburtstag.png` (Prompt: alter Hintergrund als Grundlage, Elemente aus einem Gemini-Bild klein und fern ergänzt, einfarbiger Himmel, Ränder nahtlos): Höfe, niedrige Feldsteinkirche, Stall, Teich, Strommasten, Strohhocken; 659 × 109. Dazu `farFade` in `WORLD_LOOK` (nur Geburtstag): Farbe 0,6, Kontrast 0,75, Dunst zur Himmelsfarbe 0,3 (`fade` in `js/app.js`; in der Vorschau gewählt aus leicht / mittel / stark). **Noch offen:** Lücken zwischen den Häusern dichter mit Bäumen (Vorschau gezeigt: zwei Baumgruppen je Lücke, `LIND` mit negativen Abständen).
+**Geburtstag: neuer Hintergrund, gedämpft (2.96):** Die Kirche mit dem spitzen Turm zog den Blick auf sich. Neue ChatGPT-Vorlage `geburtstagswelt/hintergrund_geburtstag.png` (Prompt: alter Hintergrund als Grundlage, Elemente aus einem Gemini-Bild klein und fern ergänzt, einfarbiger Himmel, Ränder nahtlos): Höfe, niedrige Feldsteinkirche, Stall, Teich, Strommasten, Strohhocken; 659 × 109. Dazu `farFade` in `WORLD_LOOK` (nur Geburtstag): Farbe 0,6, Kontrast 0,75, Dunst zur Himmelsfarbe 0,3 (`fade` in `js/app.js`; in der Vorschau gewählt aus leicht / mittel / stark).
+
+**Geburtstag: Bäume dichter (2.97):** meist zwei Baumgruppen je Lücke, leicht überlappend (`LIND` mit negativen Abständen). Der Heuwagen steht vor einer Baumgruppe. **Das Fahrrad** (22 × 14, blass) ist vor Bäumen und vor dem Zaun von Haus D nicht zu erkennen (sieht aus wie ein Rosenbusch), deshalb steht es frei zwischen Haus D und den Bäumen. Bildtest: In diesem Container wechseln sich zwei Listen ab (48 oder 58 Abweichungen), beide auch ohne Änderung; die Geburtstagswelt ist ohnehin nicht im Bildtest.
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 
