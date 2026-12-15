@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.95';
+  var VERSION = '2.96';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -89,7 +89,7 @@
     winter:      { name: 'WINTER',      sky: ['#d0deec', '#bccfe2', '#a8c0d8'], far: '#c4d4e6', near: '#b0c4da', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#8e98a8', mark: '#eef3f8', night: 0.15 , tree: { kind: 'bare', c: ['#5a4030'], snow: '#eef3f8' }, set: 'winter' , lawn: ['#e6eef6', '#c8d4e2'] },
     weihnachten: { name: 'WEIHNACHTEN', sky: ['#2e436a', '#24365a', '#1c2a4a'], far: '#3a5078', near: '#c8d6e6', grass: '#dde7f1', dirt: '#9fb2c8', dirt2: '#8ea2ba', fx: 'snow', fxCol: ['#ffffff'] , walk: '#dde7f1', joint: '#c4d0de', road: '#6e7888', mark: '#eef3f8', night: 0.45 , tree: { kind: 'bare', c: ['#4a3428'], snow: '#eef3f8', lights: true }, set: 'weihnachten', lit: ['#ffe08a', '#f0b040'] , lawn: ['#e6eef6', '#c8d4e2'] },
     // Geburtstag: Lindenstraße, ein Dorf in den 60er Jahren, eigene Häuser (LIND) und Asphalt ohne Gehweg (lind)
-    geburtstag:  { name: 'GEBURTSTAG',  sky: ['#b3f9fa', '#b3f9fa', '#b3f9fa'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'none', fxCol: ['#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a60', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#6ea646', '#548234'] , set: 'sommer', lind: true, sepia: [0.5, 0.6], kid: true }
+    geburtstag:  { name: 'GEBURTSTAG',  sky: ['#b3f9fa', '#b3f9fa', '#b3f9fa'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'none', fxCol: ['#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a60', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#6ea646', '#548234'] , set: 'sommer', lind: true, sepia: [0.5, 0.6], kid: true, farFade: [0.6, 0.75, 0.3] }
   };
   // ---------- Häuser ----------
   var HOUSE_PARALLAX = 0.7;
@@ -677,12 +677,36 @@
     var f = FAR_FOR[w];
     if (!f) return null;
     if (!farImgs[f]) { farImgs[f] = new Image(); farImgs[f].src = 'img/hintergrund/' + f + '.png'; }
-    return farImgs[f].naturalWidth ? farImgs[f] : null;
+    if (!farImgs[f].naturalWidth) return null;
+    var fd = WORLD_LOOK[w].farFade;
+    if (!fd) return farImgs[f];
+    if (!farFaded[f]) farFaded[f] = fade(farImgs[f], fd, hexRgb(WORLD_LOOK[w].sky[2]));
+    return farFaded[f];
+  }
+  // Hintergrund dämpfen (farFade = [Farbe, Kontrast, Dunst]): Farben ausbleichen, Kontrast senken und
+  // in die Himmelsfarbe mischen, damit die Landschaft ferner wirkt und nicht vom Vordergrund ablenkt
+  var farFaded = {};
+  function fade(src, fd, sky) {
+    var c = document.createElement('canvas'); c.width = src.naturalWidth; c.height = src.naturalHeight;
+    var x = c.getContext('2d'); x.drawImage(src, 0, 0);
+    try {
+      var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+      for (var i = 0; i < p.length; i += 4) {
+        var g = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2];
+        for (var k = 0; k < 3; k++) {
+          var v = g + (p[i + k] - g) * fd[0];
+          v = 128 + (v - 128) * fd[1];
+          p[i + k] = Math.max(0, Math.min(255, v + (sky[k] - v) * fd[2]));
+        }
+      }
+      x.putImageData(d, 0, 0);
+    } catch (e) { /* lokal als Datei geöffnet: Bild bleibt unverändert */ }
+    return c;
   }
   function drawFarLand(w) {
     var im = farImage(w);
     if (!im) return;
-    var bw = im.naturalWidth, y = GROUND - 28 - 28 - im.naturalHeight + 4;
+    var bw = im.width, y = GROUND - 28 - 28 - im.height + 4;
     var o = ((Math.floor(scrollX * FAR_PARALLAX)) % bw + bw) % bw;
     for (var x = -o; x < C.WORLD_W; x += bw) bctx.drawImage(im, x, y);
   }
