@@ -5,7 +5,7 @@
 Hintergrund der Vorlagen wird von den Ecken aus freigestellt, dazu eingeschlossene Reste der Hintergrundfarbe
 (Torbogen, Vordach, Lücken im Laub). Bei den Häusern wird der Bordstein-Streifen unten abgeschnitten (UNTEN),
 damit sie direkt auf dem Rasen stehen. Baumgruppen (GRUPPEN) werden dicht gedrängt zu einem Bild zusammengesetzt.
-Ergebnis: img/geburtstag/<name>.png und img/hintergrund/geburtstag.png (lädt das Spiel).
+Ergebnis: img/geburtstag/<name>.png. Den Hintergrund erzeugt tools/hintergrund.py (siehe unten).
 """
 import os
 from PIL import Image
@@ -76,9 +76,6 @@ if __name__ == '__main__':
         for s, dx in sp: im.alpha_composite(s, (dx, im.height - s.height))
         im.save(os.path.join(ZIEL, name + '.png'))
     klein(vorlage('heuwagen.png'), 20).save(os.path.join(ZIEL, 'heuwagen.png'))
-    # Hintergrund: 216 breit, daneben gespiegelt, damit er ohne Naht weiterläuft
-    hg = Image.open(os.path.join(QUELLE, 'hintergrund_geburtstag.png')).convert('RGB').resize((216, 144), Image.LANCZOS)
-    tile = Image.new('RGB', (432, 144)); tile.paste(hg, (0, 0)); tile.paste(hg.transpose(Image.FLIP_LEFT_RIGHT), (216, 0))
-    tile.save(os.path.join(ROOT, 'img', 'hintergrund', 'geburtstag.png'))
-    print('Himmel oben:', '#%02x%02x%02x' % hg.getpixel((5, 5)))
+    # Hintergrund wie in den anderen Welten (gleicher Maßstab, Ränder angeglichen):
+    #   python3 tools/hintergrund.py geburtstagswelt/hintergrund_geburtstag.png img/hintergrund/geburtstag.png
     for f in sorted(os.listdir(ZIEL)): print(f, Image.open(os.path.join(ZIEL, f)).size)
