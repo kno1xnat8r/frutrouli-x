@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 15.12.2026 · Version 2.94 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 15.12.2026 · Version 2.95 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 15.12.2026 · Version 2.94 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 15.12.2026, Spiel 2.94 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 15.12.2026, Spiel 2.95 auf dem Arbeits-Branch, 2.94 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -38,6 +38,8 @@ Stand: 15.12.2026 · Version 2.94 · Projektbeschreibung in `README.md`, Aufgabe
 **Fahrzeuge Hochwasser (2.93):** Zwei Fahrzeuge (140 px) sind breiter als Haus 02 (91 px). Sie wurden nur vorgemerkt, solange das Haus im Bild war; ging es links hinaus, verschwand der überstehende Teil plötzlich (nur bei zwei Fahrzeugen, daher „nicht immer“). Jetzt mit 80 px Spielraum vorgemerkt, ebenso die Sandhaufen.
 
 **Pfütze und Eisplatte breiter (2.94):** Bild 30 statt 22 px breit, Trefferzone 14 statt 12 px (`FLAT_HIT_W` für Hindernisse bis `FLAT_H = 6` hoch, `lowTrim(w, k, h)` in `js/game.js`). Nachgerechnet: 14 px ist das Höchste mit Doppeln (knappstes Fenster 52 ms, Sprint-Doppel), 16 px nur noch 28 ms. „Nur Joggen und Sprint“ hilft nicht, der Sprint ist am knappsten. Bei Doppeln berühren sich die Bilder (wirken wie eine lange Pfütze), gewollt. Der alte Test „Doppel mit hohem Sprung lösbar“ zählt jetzt die Trefferzone statt der Bildbreite. Treibholz unverändert.
+
+**Geburtstag: Hintergrund so hoch wie in den anderen Welten (2.95):** Vorher war die ganze Vorlage (mit viel Himmel) auf 216 × 144 verkleinert und gespiegelt, sichtbar nur 38 px Landschaft, die Straße wirkte leer. Jetzt mit `tools/hintergrund.py` wie die anderen Welten (gleicher Maßstab 1536 → 659, Himmel freigestellt, Ränder angeglichen): 659 × 132. `tools/geburtstag.py` erzeugt den Hintergrund nicht mehr. In der Runde geprüft: Hahn, Milchkanne und Schwalben heben sich weiter gut ab (stehen vor Asphalt und Rasen).
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 

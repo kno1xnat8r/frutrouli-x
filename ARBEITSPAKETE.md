@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 13.12.2026 · aktuelle Version: 2.94 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 15.12.2026 · aktuelle Version: 2.95 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Geburtstag: Hintergrund höher | Vorlage mit `tools/hintergrund.py` aufbereitet wie die anderen Welten (gleicher Maßstab, Ränder angeglichen statt gespiegelt): 659 × 132 statt nur 38 px Landschaft; Dorfkirche nur noch einmal je Durchlauf | 2.95 |
 | Gruft und Friedhof | Halloween: Gruft an der Bushaltestelle, Friedhof mit verlassener Kirche am Straßenende (links vom Schild), Vorlagen von ChatGPT ohne Rasenfläche, `tools/halloween.py`; in 2.82 und 2.83 dunkler | 2.81–2.83 |
 | Hahn größer | Geburtstag: 20 × 19 statt 18 × 18 (20 × 20 wäre beim Doppel im Sprint unfair) | 2.91 |
 | Milchkanne neu | Geburtstag: 25 × 28 mit breitem Bauch, kurzem Hals, flachem Deckel und sichtbaren Henkelringen | 2.90 |
