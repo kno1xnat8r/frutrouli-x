@@ -189,7 +189,7 @@
         var s = G.newState({ level: lvName, sizes: { low: [w, h], high: [20, 28], fly: [18, 10] } });
         s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9;
         var me = G.ulliBox(s), x = me.x + me.w + start * s.speed;
-        for (var i = 0; i < n; i++) { s.obstacles.push({ kind: 'low', x: x, w: w, h: h, y: 0, age: 0 }); x += w - 2 * G.lowTrim(w, G.LEVELS[lvName].inset) + C.PAIR_GAP; }
+        for (var i = 0; i < n; i++) { s.obstacles.push({ kind: 'low', x: x, w: w, h: h, y: 0, age: 0 }); x += w - 2 * G.lowTrim(w, G.LEVELS[lvName].inset, h) + C.PAIR_GAP; }
         G.press(s); var hit = false;
         for (var k = 0; k < 400 && !hit; k++) {
           if (k === 24) G.release(s);
@@ -267,7 +267,8 @@
       Object.keys(S.WORLD_OBSTACLES).forEach(function (w) { if (S.WORLD_OBSTACLES[w].low) lows.push(S.WORLD_OBSTACLES[w].low[0]); });
       lows.forEach(function (r) {
         var lw = r[0].length;
-        function need(n) { return n * (lw - 2 * L.inset) + (n - 1) * (C.PAIR_GAP + 2 * L.inset) + C.HIT.w; }
+        var hw = lw - 2 * L.inset - 2 * G.lowTrim(lw, L.inset, r.length);   // zählende Breite (Trefferzone), nicht die Bildbreite
+        function need(n) { return n * hw + (n - 1) * (C.PAIR_GAP + 2 * L.inset) + C.HIT.w; }
         if (L.combos.doppel !== undefined) ok(air * G.speedAt(L.combos.doppel, name) > need(2) + 4, 'Doppel, Breite ' + lw);
         if (L.combos.dreier !== undefined) ok(air * G.speedAt(L.combos.dreier, name) > need(3) + 4, 'Dreier, Breite ' + lw);
       });

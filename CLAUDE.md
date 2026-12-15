@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 15.12.2026 · Version 2.93 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 15.12.2026 · Version 2.94 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 15.12.2026 · Version 2.93 · Projektbeschreibung in `README.md`, Aufgabe
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 15.12.2026, Spiel 2.92 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 15.12.2026, Spiel 2.94 auf dem Arbeits-Branch und auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -37,6 +37,8 @@ Stand: 15.12.2026 · Version 2.93 · Projektbeschreibung in `README.md`, Aufgabe
 
 **Fahrzeuge Hochwasser (2.93):** Zwei Fahrzeuge (140 px) sind breiter als Haus 02 (91 px). Sie wurden nur vorgemerkt, solange das Haus im Bild war; ging es links hinaus, verschwand der überstehende Teil plötzlich (nur bei zwei Fahrzeugen, daher „nicht immer“). Jetzt mit 80 px Spielraum vorgemerkt, ebenso die Sandhaufen.
 
+**Pfütze und Eisplatte breiter (2.94):** Bild 30 statt 22 px breit, Trefferzone 14 statt 12 px (`FLAT_HIT_W` für Hindernisse bis `FLAT_H = 6` hoch, `lowTrim(w, k, h)` in `js/game.js`). Nachgerechnet: 14 px ist das Höchste mit Doppeln (knappstes Fenster 52 ms, Sprint-Doppel), 16 px nur noch 28 ms. „Nur Joggen und Sprint“ hilft nicht, der Sprint ist am knappsten. Bei Doppeln berühren sich die Bilder (wirken wie eine lange Pfütze), gewollt. Der alte Test „Doppel mit hohem Sprung lösbar“ zählt jetzt die Trefferzone statt der Bildbreite. Treibholz unverändert.
+
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 
 **Heutige Hindernisse** (Raster in `js/sprites.js`, `WORLD_OBSTACLES`, Breite × Höhe in Spielpixeln):
@@ -46,14 +48,14 @@ Stand: 15.12.2026 · Version 2.93 · Projektbeschreibung in `README.md`, Aufgabe
 | Frühling | Kübel `FLOWERPOT` 16 × 17 | Erdsäcke `SOILSACKS` 26 × 28 | Storch 36 × 16 (2.89, vorher 28 × 12) |
 | Ostern | Ei `EGG` 14 × 17 | Hase `BUNNY` 21 × 26 (frühere Fassung) | Schmetterling 20 × 13 (2.89, vorher 13 × 8) |
 | Sommer | Gießkanne `CAN` 22 × 16 | Grill `GRILL` 20 × 28 | Biene (Grundhindernis `BEE1/2`, kein eigenes) 20 × 12 (2.89, vorher 14 × 8) |
-| Herbst | Pfütze `PUDDLE` 22 × 6 (flach) | Laubhaufen `LEAFPILE` 27 × 26 | Krähe 22 × 13 (2.89, vorher 14 × 8) |
+| Herbst | Pfütze `PUDDLE` 30 × 6 (flach, 2.94, Trefferzone 14) | Laubhaufen `LEAFPILE` 27 × 26 | Krähe 22 × 13 (2.89, vorher 14 × 8) |
 | Halloween | Kürbis `PUMPKIN` 19 × 16 | Geist `GHOST` 26 × 28 | Fledermaus 26 × 14 (2.83, vorher 18 × 10) |
-| Winter | Eisplatte `ICE` 22 × 5 (flach, Ulli rutscht) | Schneemann `SNOWMAN` 22 × 30 | Schneeball-Schwall `SNOWBALLS1/2` 28 × 14 (2.84: drei große Schneebälle, vorher ein Schneeball 8 × 8; 2.85: Wurfstriche in `drawObstacles`, nur Optik, und kein Wippen) |
+| Winter | Eisplatte `ICE` 30 × 5 (flach, Ulli rutscht, 2.94, Trefferzone 14) | Schneemann `SNOWMAN` 22 × 30 | Schneeball-Schwall `SNOWBALLS1/2` 28 × 14 (2.84: drei große Schneebälle, vorher ein Schneeball 8 × 8; 2.85: Wurfstriche in `drawObstacles`, nur Optik, und kein Wippen) |
 | Weihnachten | Geschenk `GIFT` 18 × 16 | Tannenbaum `XMASTREE` 19 × 28 | Christbaumkugel `BAUBLE1/2` 14 × 17 (2.86, vorher 9 × 10; 2.88: zwei Bilder, wackelt 1 px wie die Schneebälle; geworfen mit Wurfstrichen wie die Schneebälle, Liste `thrown` in `drawObstacles`) |
 | Hochwasser | Treibholz `DRIFTLOG` 20 × 8 (flach) | Schwimmring `BETZI_RING` 26 × 27 | Ente 20 × 13 |
 | Geburtstag | Hahn `HAHN` 20 × 19 (2.91, vorher 18 × 18; 20 × 20 scheitert am Doppel-Test beim Sprint, 46 ms) | Milchkanne `MILCHKANNE` 25 × 28 (2.90 neu gezeichnet: breiter Bauch, Henkelringe; die schmale Fassung 17 × 28 wirkte zweideutig) | Schwalben 41 × 17 (2.89, vorher 32 × 12) |
 
-**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 22 breit und höchstens 20 hoch, Doppel und Dreier mit normalem Tippen mindestens 50 ms Zeitfenster (Trefferzone niedriger Hindernisse höchstens 12 px breit); hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden. Breite fliegender Hindernisse ist für die Kombination fliegend + hoch unkritisch (nachgerechnet 14 bis 40 px: gleiches Zeitfenster, weil sie schneller sind und vorbei sind, wenn das hohe kommt).
+**Fairness-Grenzen** (prüfen die Tests automatisch): niedrig höchstens 20 hoch (Breite egal, es zählt die Trefferzone: 12 px, flache 14 px), Doppel und Dreier mit normalem Tippen mindestens 50 ms Zeitfenster (Trefferzone niedriger Hindernisse höchstens 12 px breit); hoch mindestens 8 px höher als das niedrige der Welt und mindestens 20 px unter dem hohen Sprung (53,3), also höchstens 33 hoch. Breite hoher Hindernisse prüft kein Test: höchstens etwa 27 halten (siehe oben). Fliegende Hindernisse schweben 46 px über dem Boden. Breite fliegender Hindernisse ist für die Kombination fliegend + hoch unkritisch (nachgerechnet 14 bis 40 px: gleiches Zeitfenster, weil sie schneller sind und vorbei sind, wenn das hohe kommt).
 
 **Bewährtes Vorgehen mit ChatGPT-Bildern:**
 

@@ -327,20 +327,20 @@
 
   // Flach, aber breit: ein kleiner Sprung reicht von der Höhe, man muss nur rechtzeitig abspringen
   var PUDDLE = [
-    '....KKKKKKKKKKKKKK....',
-    '..KKPPPPPPpppPPPPPKK..',
-    '.KPPPppPPPPPPPPPPPPPK.',
-    'KPPPPPPPPPPPPPPpppPPPK',
-    '.KKKPPPPPPPPPPPPPPKKK.',
-    '....KKKKKKKKKKKKKK....'
+    '....KKKKKKKKKKKKKKKKKKKKKK....',
+    '..KKPPPPPPpPPPpppPPppPPPPPKK..',
+    '.KPPPppPPPPPPPPPPPPPPPPPPPPPK.',
+    'KPPPPPPPPPPPPPPPPPPPPPPpppPPPK',
+    '.KKKPPPPPPPPPPPPPPPPPPPPPPKKK.',
+    '....KKKKKKKKKKKKKKKKKKKKKK....'
   ];
   // ---------- Hindernisse Winter ----------
   var ICE = [
-    '...KKKKKKKKKKKKKKKK...',
-    '.KKIiiIIIIIIIIiIIIIKK.',
-    'KIIIIIIIiiIIIIIIIIiIIK',
-    'KIiIIIIIIIIIIIiiIIIIIK',
-    '.KKKKKKKKKKKKKKKKKKKK.'
+    '...KKKKKKKKKKKKKKKKKKKKKKKK...',
+    '.KKIiiIIIIIIIIIIIIiIIIiIIIIKK.',
+    'KIIIIIIIiiIIiiIIIIIIIIIIIIiIIK',
+    'KIiIIIIIIIIIIIIIIIiIIIiiIIIIIK',
+    '.KKKKKKKKKKKKKKKKKKKKKKKKKKKK.'
   ];
 
   // ---------- Hindernisse Winter (hoch, fliegend) und Weihnachten ----------
