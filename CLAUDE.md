@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 15.12.2026 · Version 2.97 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 16.12.2026 · Version 2.97 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -73,31 +73,9 @@ Stand: 15.12.2026 · Version 2.97 · Projektbeschreibung in `README.md`, Aufgabe
 - **Bildtest:** Beim ersten Lauf nach einer Änderung weichen oft rund 48 Bilder nur wegen Blüten, Schnee oder Nebel ab; zweiter Lauf ist dann grün. Bei gewollten Änderungen `--neu`, danach mit `git status` prüfen, dass nur die erwarteten Bilder geändert sind.
 - **Bilder in `sw.js`** in die Liste aufnehmen (fehlt eine Datei, kommen keine Updates mehr aufs Handy); prüfbar mit einem kurzen Node-Aufruf, der `ASSETS` gegen die Dateien abgleicht.
 
-## Vorhaben: Panorama-Druck (Weihnachten)
+## Panorama-Druck (Weihnachten): gestrichen
 
-**Ziel:** Die ganze Straße Buschmühlenweg an Weihnachten als ein durchgehender Fotostreifen, etwa 5 bis 8 cm hoch. Keine Einzelteile.
-
-**Letzter Stand:**
-
-- Panorama-Datei erstellt: alle 11 Häuser in der Weihnachts-Nachtversion (Original-ChatGPT-Bilder, unskaliert), mit Lücken, Märkten, Bäumen und Schild wie im Spiel, aber ohne Ulli und ohne Hindernisse. Die Straße ist unten abgeschnitten.
-- Größe: 16.056 × 1.296 Pixel, Seitenverhältnis etwa 12,4 : 1 (gerendert im Spiel mit Faktor 6).
-- Druckmaße bei voller Breite: 5 cm hoch ≈ 62 cm breit, 8 cm ≈ 99 cm, 11 cm ≈ 136 cm.
-- Die Datei liegt nur im temporären Arbeitsordner des alten Chats (`Weihnachten_Buschmuehlenweg.png`, `Weihnachten_Druck.zip`), **nicht im Repo**. Ein neuer Chat müsste sie aus `haeuser-weihnachten/` und dem Spiel neu erzeugen.
-- Recherche: Ein Standardformat 8 × 99 cm gibt es bei den großen Anbietern nicht. Möglichkeiten: Wunschmaß bei myposter (Mindesthöhe unbestätigt), Fotolabor mit Rollenpapier (z. B. fotografenlabor.de, Anfrage nötig) oder **Weg 3**.
-- **Entscheidung: Weg 3.** Ein Standard-Panoramaformat bestellen, die Streifen darauf platzieren und selbst zuschneiden.
-
-| Bestellformat | Streifen (Breite × Höhe) | empfohlen |
-|---|---|---|
-| 20 × 60 cm | 58 × 4,7 cm | bis 3 Streifen |
-| 30 × 90 cm | 88 × 7,1 cm | bis 3 Streifen |
-
-  4 Streifen passen nur rechnerisch. Weil Labore am Rand oft 2 bis 3 mm abschneiden, sind 3 empfohlen.
-
-**Offen:**
-
-- Format (20 × 60 oder 30 × 90) und Anzahl der Streifen (1 bis 3) wählen.
-- Danach die Druckdatei erzeugen: Blatt im gewählten Format mit Sicherheitsrand, Streifen mittig untereinander, feine Schnittmarken, als JPG (über 300 dpi möglich).
-- **Die Druckdatei wird im alten Chat erzeugt**, sobald die Entscheidung steht.
+Am 16.12.2026 gestrichen: Der Nutzer hat statt des Panorama-Drucks einen Kalender gefertigt.
 
 ## Automatischer Bildtest (eingerichtet am 05.12.2026)
 

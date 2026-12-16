@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 15.12.2026 · aktuelle Version: 2.97 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 16.12.2026 · aktuelle Version: 2.97 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -89,8 +89,10 @@ Verworfen: Querformat auf dem Handy.
 
 | Idee | Aufwand | Risiko | Offene Fragen |
 |---|---|---|---|
-| **Geburtstagswelt (Spezial-Welt)**, aktiv **17.–19.04.**, **Vorrang vor allen Welten**. **Eingebaut in 2.58–2.63** (siehe Erledigt): Lindenstraße mit Häusern A–J, Bäumen und Büschen, Heuwagen, Fahrrad, eigener Hintergrund, Asphalt ohne Gehweg, Sepiaton (mittel); Hahn, Milchkanne, drei Schwalben; der kleine Ulli fällt nach vorn und weint; Happy Birthday; eigene Rekorde; Titel „ALLES GUTE ULLI“ | – | gering (bestehende Welten per Bildtest abgesichert) | auf dem Handy prüfen (Schwalben gut erkennbar? Schluchzen? Sepia?), Feinheiten und Abstände der Häuser, danach in den Bildtest aufnehmen (hinten an `WELTEN`) |
+| **Geburtstagswelt (Spezial-Welt)**, aktiv **17.–19.04.**, **Vorrang vor allen Welten**. **Eingebaut in 2.58–2.63** (siehe Erledigt): Lindenstraße mit Häusern A–J, Bäumen und Büschen, Heuwagen, Fahrrad, eigener Hintergrund, Asphalt ohne Gehweg, Sepiaton (mittel); Hahn, Milchkanne, drei Schwalben; der kleine Ulli fällt nach vorn und weint; Happy Birthday; eigene Rekorde; Titel „ALLES GUTE ULLI“ | – | gering (bestehende Welten per Bildtest abgesichert) | auf dem Handy geprüft (16.12.2026, passt, mit Hintergrund 2.96 und Bäumen 2.97); noch offen: in den Bildtest aufnehmen (hinten an `WELTEN`) |
 | **Hindernisse der Spielwelten anpassen** (vorgemerkt am 10.12.2026) | je Welt klein bis mittel | gering (Fairness-Tests prüfen Größen automatisch, Bildtest sichert das Aussehen) | Welche Welten und welche Hindernisse? Neue Motive oder nur überarbeiten? Vorlagen von ChatGPT (wie Hahn und Milchkanne) oder selbst gezeichnet? Größen müssen in den Fairness-Grenzen bleiben (niedrig höchstens 22 breit, hoch über dem kurzen Sprung) |
+| **(neu 16.12.2026) Trefferzonen bei Joggen und Sprint größer**, Spaziergang bleibt wie heute | klein (Werte je Stufe in `LEVELS`) | mittel: Doppel und Dreier beim Sprint sind schon am knappsten (Pfütze 52 ms, Hahn 56 ms, Grenze 50 ms) | Was soll es bewirken: schwerer, oder „sichtbar berührt = Treffer“? Breitere niedrige Trefferzonen gehen beim Sprint nur mit größerem `PAIR_GAP` (Hindernisse weiter auseinander). Bei einzelnen Hindernissen ändert es wenig: normales Tippen springt 45 von 53 px hoch. Heute schon Unterschied: Rand 3 px (Spaziergang) gegen 2 px (Joggen, Sprint) |
+| **(neu 16.12.2026) Trefferzone am Anfang des Hindernisses** (zur Ulli zeigenden Seite) statt in der Mitte | klein bis mittel (`obstacleBox`, Aufstellung von Doppeln in `spawn`) | gering für die Fairness (Zeitfenster gleich, nur verschoben), aber Optik beim Landen | Betrifft nur breite niedrige Hindernisse (Gießkanne, Kürbis, Geschenk, Hahn, Treibholz, Pfütze, Eisplatte). Vorn ehrlicher beim Absprung (zu spät = sichtbar dagegen), dafür landet Ulli auf der hinteren Hälfte ohne Treffer. Doppel müssten neu aufgestellt werden, sonst überlappen sich die Bilder. Welche Situation stört: Absprung oder Landung? |
 
 ## Offene Prüfungen durch dich
 
