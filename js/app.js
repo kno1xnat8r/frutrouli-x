@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.107';
+  var VERSION = '2.108';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1870,11 +1870,8 @@
     var all = parts.map(function (p) { return p[0]; }).join(''), x = Math.round((C.WORLD_W - textWidth(all, sc, '#141018')) / 2);
     parts.forEach(function (p) { drawText(bctx, p[0], x, y, sc, p[1], '#141018'); x += p[0].length * adv(sc, '#141018'); });
   }
-  // Testfassung: Knopf BEISPIEL zeigt das Laufbuch mit erfundenen Werten (nur Anzeige, das echte Laufbuch bleibt unberührt)
-  var logDemo = false, LOG_DEMO = { spaziergang: 520000, joggen: 320000, sprint: 150000 };
-  function logShown() { return logDemo ? LOG_DEMO : logbook(); }
   function drawLogbookPage() {
-    var b = logShown(), total = 0;
+    var b = logbook(), total = 0;
     G.LEVEL_ORDER.forEach(function (l) { total += b[l] || 0; });
     bctx.fillStyle = 'rgba(20, 16, 24, 0.88)'; bctx.fillRect(0, 0, C.WORLD_W, VIEW_H);
     var y = safeTop + 30, light = '#ffd23c';
@@ -2067,7 +2064,7 @@
   function lift(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } if (logOpen) { logTurn(e); return; } G.release(state); }
   function logTurn(e) {   // Laufbuch: wischen oder Pfeil antippen
     var d = logDrag; logDrag = null;
-    if (!d || !e || !wreathsOpen(logShown())) return;
+    if (!d || !e || !wreathsOpen(logbook())) return;
     var dx = e.clientX - d.x, gx = (e.clientX - canvas.getBoundingClientRect().left) * C.WORLD_W / gameW;
     var to = logPage;
     if (dx < -40) to = 1; else if (dx > 40) to = 0;
@@ -2102,8 +2099,6 @@
   var menuRow = document.getElementById('menu-row');
   var btnExplore = document.getElementById('btn-explore');
   var btnBack = document.getElementById('btn-back');
-  var btnDemo = document.getElementById('btn-demo');
-  var backRow = document.getElementById('back-row');
   var btnLog = document.getElementById('btn-log');
   var updateMsg = '', updateMsgUntil = 0;
   function setUpdateMsg(t, ms) { updateMsg = t; updateMsgUntil = ms ? Date.now() + ms : 0; updateButtons(true); }
@@ -2128,8 +2123,7 @@
   });
   guard(btnUpdate, function () { SFX.click(); checkForUpdate(true); });
   guard(btnExplore, function () { SFX.click(); startExplore(); });
-  guard(btnBack, function () { SFX.click(); if (logOpen) { logOpen = false; logDemo = false; updateButtons(true); } else stopExplore(); });
-  guard(btnDemo, function () { SFX.click(); logDemo = !logDemo; logPage = 0; updateButtons(true); });
+  guard(btnBack, function () { SFX.click(); if (logOpen) { logOpen = false; updateButtons(true); } else stopExplore(); });
   guard(btnLog, function () { SFX.click(); logOpen = true; logPage = 0; updateButtons(true); });
   if (DEV) {
     guard(btnWorld, function () {
@@ -2141,7 +2135,7 @@
 
   var lastUi = '';
   function updateButtons(force) {
-    var key = state.mode + exploring + logOpen + logDemo + muted + worldPick + level + updateMsg + !!swReg + (updateMsgUntil && Date.now() > updateMsgUntil);
+    var key = state.mode + exploring + logOpen + muted + worldPick + level + updateMsg + !!swReg + (updateMsgUntil && Date.now() > updateMsgUntil);
     if (!force && key === lastUi) return;
     lastUi = key;
     btnPause.hidden = !(state.mode === 'running' || state.mode === 'countdown' || state.mode === 'paused');
@@ -2154,10 +2148,6 @@
     btnExplore.hidden = !menu;
     menuRow.hidden = !menu;
     btnBack.hidden = !(exploring || logOpen);
-    btnDemo.hidden = !(DEV && logOpen);
-    btnDemo.textContent = logDemo ? 'BEISPIEL AUS' : 'BEISPIEL';
-    btnBack.style.minWidth = btnDemo.hidden ? '220px' : '';   // allein so breit wie die anderen Knöpfe, neben BEISPIEL halb so breit
-    backRow.hidden = btnBack.hidden;
     btnSound.hidden = exploring;
     btnLevel.hidden = !menu;
     btnLevel.textContent = 'STUFE: ' + G.LEVELS[level].name;
