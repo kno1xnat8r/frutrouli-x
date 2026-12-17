@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 17.12.2026 · aktuelle Version: 2.107 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 17.12.2026 · aktuelle Version: 2.108 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -10,7 +10,7 @@ Stand: 17.12.2026 · aktuelle Version: 2.107 · kein Zeitdruck, Übergabe zurüc
 | Laufbuch | Eigener Knopf LAUFBUCH (weiß, neben ERKUNDEN in einer Zeile). Seite: „Ulli ist schon **xx km** gelaufen“ (km gelb), je Stufe km und fünf Medaillen 10/25/50/100/150 km (Bronze, Silber, Gold, Platin hellblau, Rubin rosarot). Keine Läufe-Zahl, keine Welten-, Geburtstags- oder Rekordmedaille (Rekord würdigt den neuesten nicht; Rekord steht schon als HI und Fähnchen). Zählt ab 2.101 in `ulli.laufbuch` (Meter je Stufe) | 2.101 |
 | Siegerkränze | Zweite Laufbuch-Seite ab 150 km in einer Stufe: Kränze 200/300/400/500 km (grün, Schleife Bronze/Silber/Gold/Gold, 500er mit goldenem Stern, 2.104), wischen oder Pfeil antippen, Hinweis „NEU IM LAUFBUCH: SIEGERKRÄNZE!“ nach der Runde | 2.103 |
 | Sterne Weihnachten | Sterne am Himmel hinter der fernen Landschaft statt darüber (lagen über dem Turm) | 2.105 |
-| Laufbuch-Beispiel | Testfassung: Knopf BEISPIEL im Laufbuch zeigt erfundene Werte (Medaillen und Kränze ansehen), echtes Laufbuch unberührt; fällt in 3.0 weg | 2.106 |
+| Laufbuch-Beispiel | Testfassung: Knopf BEISPIEL im Laufbuch zeigt erfundene Werte (Medaillen und Kränze ansehen), echtes Laufbuch unberührt; nach Abnahme der Kränze wieder entfernt | 2.106, entfernt 2.108 |
 | Sterne Weihnachten verteilt | 32 Sterne an festen, vom Nutzer eingezeichneten Stellen statt Rechenregel (wirkte wie ein Raster) | 2.107 |
 | Sprint = SPRINT+ | Sprint übernimmt die Werte der Test-Stufe, alte Werte als Kommentar in `js/game.js`; Test-Stufe entfernt; SPRINT+-Rekord einmalig zum Sprint-Rekord | 2.99 |
 | Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
@@ -107,7 +107,7 @@ Verworfen: Querformat auf dem Handy.
 ## Offene Prüfungen durch dich
 
 - Rekord-Fähnchen auf dem Handy ansehen (gut zu erkennen? lenkt es ab?)
-- Laufbuch auf dem Handy ansehen (Knopfzeile ERKUNDEN/LAUFBUCH gut zu treffen? Medaillen und Schrift lesbar? Siegerkränze: Wischen und Pfeil gut zu bedienen?)
+- Laufbuch auf dem Handy ansehen (Knopfzeile ERKUNDEN/LAUFBUCH gut zu treffen? Medaillen und Schrift lesbar?)
 
 ## Hindernisse (alle fertig)
 
