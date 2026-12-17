@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.103';
+  var VERSION = '2.104';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1840,14 +1840,18 @@
   }
   // Siegerkränze: zweite Seite, erst sichtbar, wenn eine Stufe alle Medaillen hat (150 km)
   var WREATH_KM = [200, 300, 400, 500];
-  // Kränze grün, nur die Schleife wechselt: Bronze, Silber, Gold, Rot
-  var WREATH_COL = ['#d08a4c', '#e4e8ee', '#ffd23c', '#d8282c'];
+  // Kränze grün, nur die Schleife wechselt: Bronze, Silber, Gold, Gold; der 500er hat zusätzlich einen goldenen Stern in der Mitte
+  var WREATH_COL = ['#d08a4c', '#e4e8ee', '#ffd23c', '#ffd23c'];
+  var STAR = ['...X...', '...X...', 'XXXXXXX', '.XXXXX.', '..XXX..', '.XX.XX.', '.X...X.'];
   var WREATH = ['..LLM.....MLL..', '..LLDM...MDLL..', '..MDL.....LDM..', 'LLDM.......MDLL', 'MDL.........LDM', 'LDM.........MDL', 'MDL.........LDM', 'LLDM.......MDLL', '..MDL.....LDM..', '..LLDM...MDLL..', '.....DRRRD.....', '......RRR......', '.....RR.RR.....', '....RR...RR....'];
   function drawWreath(x, y, i, got) {   // doppelte Pixel: 30 x 28
     var c = got ? ['#8ee06a', '#5cb046', '#2e6e28', WREATH_COL[i]] : ['#6a6876', '#565462', '#3e3c48', '#4a4856'];
     for (var r = 0; r < WREATH.length; r++) for (var q = 0; q < 15; q++) {
       var ch = WREATH[r][q]; if (ch === '.') continue;
       bctx.fillStyle = c['LMDR'.indexOf(ch)]; bctx.fillRect(x + q * 2, y + r * 2, 2, 2);
+    }
+    if (i === 3) for (var sr = 0; sr < 7; sr++) for (var sq = 0; sq < 7; sq++) if (STAR[sr][sq] === 'X') {
+      bctx.fillStyle = !got ? '#4a4856' : (sr + sq < 6 ? '#fff0a0' : '#ffd23c'); bctx.fillRect(x + (4 + sq) * 2, y + (2 + sr) * 2, 2, 2);
     }
   }
   var MEDALS_FULL = 150000, logPage = 0, logDrag = null, newWreaths = false;
