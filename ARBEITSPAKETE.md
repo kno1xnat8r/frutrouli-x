@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 17.12.2026 · aktuelle Version: 2.106 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 17.12.2026 · aktuelle Version: 2.107 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -11,6 +11,7 @@ Stand: 17.12.2026 · aktuelle Version: 2.106 · kein Zeitdruck, Übergabe zurüc
 | Siegerkränze | Zweite Laufbuch-Seite ab 150 km in einer Stufe: Kränze 200/300/400/500 km (grün, Schleife Bronze/Silber/Gold/Gold, 500er mit goldenem Stern, 2.104), wischen oder Pfeil antippen, Hinweis „NEU IM LAUFBUCH: SIEGERKRÄNZE!“ nach der Runde | 2.103 |
 | Sterne Weihnachten | Sterne am Himmel hinter der fernen Landschaft statt darüber (lagen über dem Turm) | 2.105 |
 | Laufbuch-Beispiel | Testfassung: Knopf BEISPIEL im Laufbuch zeigt erfundene Werte (Medaillen und Kränze ansehen), echtes Laufbuch unberührt; fällt in 3.0 weg | 2.106 |
+| Sterne Weihnachten verteilt | 32 Sterne an festen, vom Nutzer eingezeichneten Stellen statt Rechenregel (wirkte wie ein Raster) | 2.107 |
 | Sprint = SPRINT+ | Sprint übernimmt die Werte der Test-Stufe, alte Werte als Kommentar in `js/game.js`; Test-Stufe entfernt; SPRINT+-Rekord einmalig zum Sprint-Rekord | 2.99 |
 | Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
 | Geburtstag: Bäume dichter | Meist zwei Baumgruppen je Lücke zwischen den Häusern, leicht überlappend (`LIND` in `js/app.js`); Heuwagen vor Bäumen, Fahrrad frei neben Haus D | 2.97 |
