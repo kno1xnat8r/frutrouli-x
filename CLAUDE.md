@@ -13,7 +13,7 @@ Stand: 17.12.2026 · Version 2.101 · Projektbeschreibung in `README.md`, Aufgab
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 17.12.2026, Spiel 2.101 auf dem Arbeits-Branch, 2.98 auf `main`)
+## Übergabe (Stand 17.12.2026, Spiel 2.101 auf dem Arbeits-Branch und auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
