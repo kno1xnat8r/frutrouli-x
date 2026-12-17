@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 17.12.2026 · Version 2.100 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 17.12.2026 · Version 2.101 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 17.12.2026 · Version 2.100 · Projektbeschreibung in `README.md`, Aufgab
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 17.12.2026, Spiel 2.100 auf dem Arbeits-Branch, 2.98 auf `main`)
+## Übergabe (Stand 17.12.2026, Spiel 2.101 auf dem Arbeits-Branch, 2.98 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -50,6 +50,8 @@ Stand: 17.12.2026 · Version 2.100 · Projektbeschreibung in `README.md`, Aufgab
 **Sprint = SPRINT+ (2.99):** Der Nutzer fand SPRINT+ „herausfordernd, das Adrenalin steigt schneller“. Sprint hat jetzt dessen Werte, die Test-Stufe ist entfernt (auch der Filter für `test` in `js/app.js`). **Alte Sprint-Werte** (bis 2.98) stehen als Kommentar über `sprint` in `js/game.js`: Start 120, Anstieg 3,0, kürzester Abstand 0,7 → 0,56 s, Kombinationen 35 → 75 %, fliegende ab 5 s mit 22 %, Biene-stumpf ab 8 s, Zweisprung ab 15 s, Dreier ab 25 s. Der SPRINT+-Rekord wird beim ersten Start einmalig zum Sprint-Rekord (auch am Geburtstag), eine gespeicherte Stufe SPRINT+ wird zu SPRINT (im Browser geprüft).
 
 **Rekord-Fähnchen (2.100):** `drawRecordFlag` in `js/app.js`, gezeichnet vor den Hindernissen: Stange 24 px hoch hinten am Gehweg (Fuß bei `GROUND - 26`, also hinter Ullis Laufbahn, keine Verwechslung mit Hindernissen), roter Wimpel flattert (zwei Bilder, 250 ms), darüber die Rekordzahl. Steht dort, wo Ulli den Rekord dieser Welt und Stufe erreicht (`REC_X + hi * SCORE_DIV - state.dist`); `hi` ändert sich erst nach der Runde. Geprüft in Sommer, Weihnachten (Nacht) und Geburtstag (Sepia).
+
+**Laufbuch (2.101):** Knopf LAUFBUCH (weiß wie ERKUNDEN, beide in einer Zeile `menu-row`, sonst verdeckt die Knopfreihe auf dem iPhone SE Ulli). Seite `drawLogbookPage` in `js/app.js` (statt HUD, solange `logOpen`): Gesamt-km gelb, je Stufe km und Medaillen `MEDAL_KM` 10/25/50/100/150. Nach jeder Runde `ulli.laufbuch[stufe] += score` (1 Punkt = 1 m), zählt erst ab 2.101. Pixelschrift hat jetzt `Ä` und `,`. Rekordmedaille bewusst verworfen. Hinweis Vorschau: Der Update-Knopf erscheint nur über https (in der Vorschau-Kopie für localhost freigeschaltet).
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 
