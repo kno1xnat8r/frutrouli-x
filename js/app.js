@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.98';
+  var VERSION = '2.99';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -18,8 +18,17 @@
   function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* egal */ } }
 
   // Stufe und Highscore je Stufe (der alte gemeinsame Highscore aus 0.1–0.3 gehört zu Joggen)
+  // 2.99: Die Test-Stufe SPRINT+ wurde zum Sprint. Ihr Rekord wird einmalig zum Sprint-Rekord (Wunsch 17.12.2026),
+  // auch der Geburtstags-Rekord; danach ist der alte Eintrag weg und nichts passiert mehr.
+  ['', 'geburtstag.'].forEach(function (pre) {
+    var plus = load('ulli.hi.' + pre + 'sprintplus', null);
+    if (plus === null) return;
+    save('ulli.hi.' + pre + 'sprint', plus);
+    try { localStorage.removeItem('ulli.hi.' + pre + 'sprintplus'); } catch (e) {}
+  });
   var level = load('ulli.stufe', G.DEFAULT_LEVEL);
-  if (!G.LEVELS[level] || (G.LEVELS[level].test && !DEV)) level = G.DEFAULT_LEVEL;   // Test-Stufen (SPRINT+) nur in der Testversion
+  if (level === 'sprintplus') { level = 'sprint'; save('ulli.stufe', level); }
+  if (!G.LEVELS[level]) level = G.DEFAULT_LEVEL;
   // Am Geburtstag eigene Rekorde (der kleine Ulli), je Stufe getrennt
   function hiKey(l, w) { return 'ulli.hi.' + (w === 'geburtstag' ? 'geburtstag.' : '') + l; }
   function hiFor(l, w) { return load(hiKey(l, w), l === 'joggen' && w !== 'geburtstag' ? load('ulli.hi', 0) : 0); }
@@ -1972,7 +1981,7 @@
   guard(btnSound, function () { muted = !muted; save('ulli.mute', muted); SFX.click(); updateButtons(true); });
   guard(btnLevel, function () {
     if (state.mode !== 'ready' && state.mode !== 'over') return;
-    var order = G.LEVEL_ORDER.filter(function (l) { return DEV || !G.LEVELS[l].test; });
+    var order = G.LEVEL_ORDER;
     level = order[(order.indexOf(level) + 1) % order.length];
     save('ulli.stufe', level);
     state.level = level; hi = hiFor(level, currentWorld()); newRecord = false;

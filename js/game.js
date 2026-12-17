@@ -56,34 +56,28 @@
       capLong: true,                                        // nach zwei langen Abständen kommt ein kurzer
       inset: 2
     },
+    // Sprint seit 2.99 = frühere Test-Stufe SPRINT+ (2.98, Entscheidung 17.12.2026: „herausfordernd, das Adrenalin steigt
+    // schneller“). Höchsttempo bleibt 340: mehr geht nicht, sonst unter 0,5 s Reaktionszeit (Sichtweite 173 px).
+    // Alte Werte bis 2.98, falls wir zurück wollen oder einen Mittelweg suchen:
+    //   speed: { start: 120, accel: 3.0, cruise: 310, late: 0.5, max: 340 },
+    //   gapMin: [[0, 0.7], [30, 0.63], [70, 0.58], [110, 0.56]],
+    //   gapRand: [[0, 0.7], [60, 0.2]],
+    //   pattern: [[3, 0.35], [25, 0.55], [60, 0.75]],
+    //   onlyLowUntil: 3, flyFrom: 5, flyShare: 0.22,
+    //   combos: { doppel: 3, 'biene-stumpf': 8, zweisprung: 15, dreier: 25 },
     sprint: {
       name: 'SPRINT',
-      speed: { start: 120, accel: 3.0, cruise: 310, late: 0.5, max: 340 },
-      gapMin: [[0, 0.7], [30, 0.63], [70, 0.58], [110, 0.56]],
-      gapRand: [[0, 0.7], [60, 0.2]],
-      pattern: [[3, 0.35], [25, 0.55], [60, 0.75]],          // Kombinationen früher und häufiger
-      onlyLowUntil: 3, flyFrom: 5, flyShare: 0.22,
-      combos: { doppel: 3, 'biene-stumpf': 8, zweisprung: 15, dreier: 25 },
-      capLong: true,
-      inset: 2
-    },
-    // SPRINT+ (Test 17.12.2026): Wie fühlt sich ein schwererer Sprint an? Nur in der Testversion (test: true blendet die
-    // Stufe in der Endversion aus). Schneller auf Tempo, kürzere Abstände, mehr und frühere Kombinationen, mehr Fliegende.
-    // Höchsttempo bleibt 340: mehr geht nicht, weil sonst unter 0,5 s Reaktionszeit bleiben (Sichtweite 173 px).
-    sprintplus: {
-      name: 'SPRINT+',
-      test: true,
       speed: { start: 150, accel: 4.0, cruise: 310, late: 0.5, max: 340 },
       gapMin: [[0, 0.6], [30, 0.53], [70, 0.48]],
       gapRand: [[0, 0.6], [60, 0.15]],
-      pattern: [[3, 0.45], [25, 0.65], [60, 0.85]],
+      pattern: [[3, 0.45], [25, 0.65], [60, 0.85]],          // Kombinationen früh und häufig
       onlyLowUntil: 3, flyFrom: 4, flyShare: 0.3,
       combos: { doppel: 3, 'biene-stumpf': 6, zweisprung: 10, dreier: 15 },
       capLong: true,
       inset: 2
     }
   };
-  var LEVEL_ORDER = ['spaziergang', 'joggen', 'sprint', 'sprintplus'];
+  var LEVEL_ORDER = ['spaziergang', 'joggen', 'sprint'];
   var DEFAULT_LEVEL = 'joggen';
   function lv(name) { return LEVELS[name] || LEVELS[DEFAULT_LEVEL]; }
 
