@@ -51,6 +51,10 @@ html, body {
 .btn-menu:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141018; }
 .btn-menu[hidden] { display: none; }
 .btn-dev { background: #ffffff; font-size: 14px; padding: 10px 12px; }
+/* ERKUNDEN und LAUFBUCH nebeneinander: zusammen so breit wie ein Knopf, damit die Reihe auf kleinen Handys nicht Ulli verdeckt */
+.menu-row { display: flex; gap: 12px; }
+.menu-row[hidden] { display: none; }
+.menu-row .btn-menu { min-width: 104px; }
 
 /* Breite Bildschirme (iPad, Querformat): Ränder links und rechts neben dem Spielfeld */
 html { --side: 0px; }

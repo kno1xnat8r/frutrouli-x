@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.100';
+  var VERSION = '2.101';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -887,7 +887,7 @@
     '0': '111101101101111', '1': '010110010010111', '2': '110001010100111', '3': '110001010001110',
     '4': '101101111001001', '5': '111100110001110', '6': '011100111101111', '7': '111001010010010',
     '8': '111101111101111', '9': '111101111001110',
-    'Ü': '101000101101111', '!': '010010010000010', ':': '000010000010000', '+': '000010111010000', '-': '000000111000000', '.': '000000000000010', ' ': '000000000000000'
+    'Ü': '101000101101111', '!': '010010010000010', ':': '000010000010000', 'Ä': '101010101111101', ',': '000000000010100', '+': '000010111010000', '-': '000000111000000', '.': '000000000000010', ' ': '000000000000000'
   };
   // Schatten: 1 Pixel versetzt; dafür 1 Pixel mehr Buchstabenabstand.
   function adv(sc, shadow) { return 4 * sc + (shadow ? 1 : 0); }
@@ -1170,6 +1170,7 @@
         } else if (fall && fall.kind === 'kid') { SFX.hit(); SFX.sob(); }
         else SFX.hit();
         if (!WORLD_LOOK[w].kid) dumbbell = { x: C.ULLI_X + (WORLD_LOOK[w].water ? BOAT_DX + 2 : 1), y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
+        var lb = logbook(); lb[state.level] = (lb[state.level] || 0) + state.score; save('ulli.laufbuch', lb);
         if (state.score > hi) { hi = state.score; save(hiKey(state.level, w), hi); newRecord = true; } else newRecord = false;
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) { /* egal */ } }
       }
@@ -1820,7 +1821,53 @@
     return top + h;
   }
 
+  // ---------- Laufbuch: gelaufene km je Stufe (ulli.laufbuch, Meter), Medaillen bei 10/25/50/100/150 km ----------
+  // ulli.laufbuch = Meter je Stufe (1 Punkt = 1 m), z. B. { spaziergang: 12000, joggen: 60000, sprint: 15000 }
+  function logbook() { return load('ulli.laufbuch', {}); }
+  var MEDAL_KM = [10, 25, 50, 100, 150];
+  var MEDAL_COL = [['#d08a4c', '#8a4e20'], ['#e4e8ee', '#8a90a0'], ['#ffd23c', '#c89a10'], ['#bff0ff', '#4aa0c8'], ['#ff7a9a', '#b02048']];
+  function drawMedal(x, y, i, got) {   // doppelte Pixel: 22 x 30
+    var c = got ? MEDAL_COL[i] : ['#5a5866', '#3e3c48'], band = got ? ['#d8282c', '#2a5ad0'] : ['#4a4856', '#4a4856'];
+    function px(a, b, col) { bctx.fillStyle = col; bctx.fillRect(x + a * 2, y + b * 2, 2, 2); }
+    for (var r = 0; r < 5; r++) for (var q = 0; q < 3; q++) { px(2 + q, r, band[0]); px(6 + q, r, band[1]); }
+    var rows = ['001111100', '011111110', '111111111', '111111111', '111111111', '111111111', '111111111', '011111110', '001111100'];
+    for (var rr = 0; rr < 9; rr++) for (var qq = 0; qq < 9; qq++) if (rows[rr][qq] === '1') {
+      var edge = rr === 0 || rr === 8 || qq === 0 || qq === 8 || rows[rr][qq - 1] !== '1' || rows[rr][qq + 1] !== '1';
+      px(1 + qq, 5 + rr, edge ? '#141018' : (rr + qq < 7 ? c[0] : c[1]));
+    }
+    if (got) { px(3, 7, '#ffffff'); px(4, 7, '#ffffff'); px(3, 8, '#ffffff'); }
+  }
+  function kmText(m) { var km = m / 1000; return (km < 10 ? km.toFixed(1) : String(Math.floor(km))).replace('.', ',') + ' KM'; }
+  // Zeile mittig mit einem hervorgehobenen Teil: [Text, Farbe] nacheinander
+  function drawParts(parts, y, sc) {
+    var all = parts.map(function (p) { return p[0]; }).join(''), x = Math.round((C.WORLD_W - textWidth(all, sc, '#141018')) / 2);
+    parts.forEach(function (p) { drawText(bctx, p[0], x, y, sc, p[1], '#141018'); x += p[0].length * adv(sc, '#141018'); });
+  }
+  function drawLogbookPage() {
+    var b = logbook(), total = 0;
+    G.LEVEL_ORDER.forEach(function (l) { total += b[l] || 0; });
+    bctx.fillStyle = 'rgba(20, 16, 24, 0.88)'; bctx.fillRect(0, 0, C.WORLD_W, VIEW_H);
+    var y = safeTop + 30, light = '#ffd23c';
+    drawTextC(bctx, 'LAUFBUCH', y, 3, light, '#141018');
+    y += 30;
+    drawTextC(bctx, 'ULLI IST SCHON', y, 2, '#ffffff', '#141018');
+    drawParts([[kmText(total), light], [' GELAUFEN', '#ffffff']], y + 16, 2);
+    y += 44;
+    var x0 = Math.round((C.WORLD_W - 5 * 38) / 2);
+    G.LEVEL_ORDER.forEach(function (l) {
+      var m = b[l] || 0;
+      drawParts([[G.LEVELS[l].name + ' ', '#ffffff'], [kmText(m), light]], y, 1);
+      MEDAL_KM.forEach(function (km, i) {
+        var got = m >= km * 1000, cx = x0 + i * 38 + 19;
+        drawMedal(cx - 11, y + 11, i, got);
+        var t = km + ' KM', tw = textWidth(t, 1);
+        drawText(bctx, t, cx - Math.floor(tw / 2), y + 45, 1, got ? '#ffffff' : '#6e6c7a');
+      });
+      y += 64;
+    });
+  }
   function drawHud(w) {
+    if (logOpen) { drawLogbookPage(); return; }
     var dark = (w === 'halloween' || w === 'weihnachten');
     var col = dark ? '#ffffff' : '#141018';
     var y = safeTop + 6;
@@ -1923,7 +1970,7 @@
   }
 
   // ---------- Erkunden: ohne Ulli mit dem Finger durch die Straße wischen ----------
-  var exploring = false, drag = null, exploreV = 0;
+  var exploring = false, drag = null, exploreV = 0, logOpen = false;
   function startExplore() {
     exploring = true; exploreV = 0; drag = null; state.obstacles = []; dumbbell = null; fall = null; drops = [];
     G.pause(state); state.mode = 'ready'; // Spiel ruht im Startzustand
@@ -1951,6 +1998,7 @@
   function down(e) {
     if (e) e.preventDefault();
     if (exploring) { exploreDown(e); return; }
+    if (logOpen) return;
     ensureAudio();
     var before = state.mode;
     G.press(state);
@@ -1959,7 +2007,7 @@
   }
   // Finger los. Hieß früher „up“ und wurde von der gleichnamigen Leinwand überdeckt: Loslassen kam nie an,
   // deshalb gab es bis Version 2.41 keinen kurzen Sprung und kein Nachgleiten beim Erkunden.
-  function lift(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } G.release(state); }
+  function lift(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } if (logOpen) return; G.release(state); }
 
   // Eingabe auf dem ganzen Bildschirm, nicht nur auf dem Spielfeld: auf dem iPad zählen auch die Ränder
   // links und rechts. Die Knöpfe fangen ihre Berührungen selbst ab (stopPropagation) und lösen keinen Sprung aus.
@@ -1970,7 +2018,7 @@
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   window.addEventListener('keydown', function (e) {
     if (e.repeat) return;
-    if (exploring) return;
+    if (exploring || logOpen) return;
     if (e.code === 'Space' || e.code === 'ArrowUp') down(e);
     if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
   });
@@ -1985,8 +2033,10 @@
   var btnWorld = document.getElementById('btn-world');
   var btnLevel = document.getElementById('btn-level');
   var btnUpdate = document.getElementById('btn-update');
+  var menuRow = document.getElementById('menu-row');
   var btnExplore = document.getElementById('btn-explore');
   var btnBack = document.getElementById('btn-back');
+  var btnLog = document.getElementById('btn-log');
   var updateMsg = '', updateMsgUntil = 0;
   function setUpdateMsg(t, ms) { updateMsg = t; updateMsgUntil = ms ? Date.now() + ms : 0; updateButtons(true); }
 
@@ -2010,7 +2060,8 @@
   });
   guard(btnUpdate, function () { SFX.click(); checkForUpdate(true); });
   guard(btnExplore, function () { SFX.click(); startExplore(); });
-  guard(btnBack, function () { SFX.click(); stopExplore(); });
+  guard(btnBack, function () { SFX.click(); if (logOpen) { logOpen = false; updateButtons(true); } else stopExplore(); });
+  guard(btnLog, function () { SFX.click(); logOpen = true; updateButtons(true); });
   if (DEV) {
     guard(btnWorld, function () {
       var list = ['auto'].concat(G.WORLDS);
@@ -2021,7 +2072,7 @@
 
   var lastUi = '';
   function updateButtons(force) {
-    var key = state.mode + exploring + muted + worldPick + level + updateMsg + !!swReg + (updateMsgUntil && Date.now() > updateMsgUntil);
+    var key = state.mode + exploring + logOpen + muted + worldPick + level + updateMsg + !!swReg + (updateMsgUntil && Date.now() > updateMsgUntil);
     if (!force && key === lastUi) return;
     lastUi = key;
     btnPause.hidden = !(state.mode === 'running' || state.mode === 'countdown' || state.mode === 'paused');
@@ -2029,9 +2080,11 @@
     btnPause.setAttribute('aria-label', state.mode === 'paused' ? 'Weiterspielen' : 'Pause');
     btnSound.classList.toggle('is-muted', muted);
     btnSound.setAttribute('aria-label', muted ? 'Ton an' : 'Ton aus');
-    var menu = (state.mode === 'ready' || state.mode === 'over') && !exploring;
+    var menu = (state.mode === 'ready' || state.mode === 'over') && !exploring && !logOpen;
+    btnLog.hidden = !menu;
     btnExplore.hidden = !menu;
-    btnBack.hidden = !exploring;
+    menuRow.hidden = !menu;
+    btnBack.hidden = !(exploring || logOpen);
     btnSound.hidden = exploring;
     btnLevel.hidden = !menu;
     btnLevel.textContent = 'STUFE: ' + G.LEVELS[level].name;
