@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.101';
+  var VERSION = '2.102';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1853,17 +1853,19 @@
     drawTextC(bctx, 'ULLI IST SCHON', y, 2, '#ffffff', '#141018');
     drawParts([[kmText(total), light], [' GELAUFEN', '#ffffff']], y + 16, 2);
     y += 44;
-    var x0 = Math.round((C.WORLD_W - 5 * 38) / 2);
+    // Stufe und Medaillenzahlen in Schriftgröße 2 (wie „ULLI IST SCHON“); unter den Medaillen nur die Zahl,
+    // „150 KM“ wäre in Größe 2 breiter als der Abstand der Medaillen. Passt so auch auf das iPhone SE.
+    var x0 = Math.round((C.WORLD_W - 5 * 40) / 2);
     G.LEVEL_ORDER.forEach(function (l) {
       var m = b[l] || 0;
-      drawParts([[G.LEVELS[l].name + ' ', '#ffffff'], [kmText(m), light]], y, 1);
+      drawParts([[G.LEVELS[l].name + ' ', '#ffffff'], [kmText(m), light]], y, 2);
       MEDAL_KM.forEach(function (km, i) {
-        var got = m >= km * 1000, cx = x0 + i * 38 + 19;
-        drawMedal(cx - 11, y + 11, i, got);
-        var t = km + ' KM', tw = textWidth(t, 1);
-        drawText(bctx, t, cx - Math.floor(tw / 2), y + 45, 1, got ? '#ffffff' : '#6e6c7a');
+        var got = m >= km * 1000, cx = x0 + i * 40 + 20;
+        drawMedal(cx - 11, y + 15, i, got);
+        var t = String(km), tw = textWidth(t, 2);
+        drawText(bctx, t, cx - Math.floor(tw / 2), y + 49, 2, got ? '#ffffff' : '#6e6c7a');
       });
-      y += 64;
+      y += 76;
     });
   }
   function drawHud(w) {
