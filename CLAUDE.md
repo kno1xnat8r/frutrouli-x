@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 17.12.2026 · Version 2.102 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 17.12.2026 · Version 2.103 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 17.12.2026 · Version 2.102 · Projektbeschreibung in `README.md`, Aufgab
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 17.12.2026, Spiel 2.102 auf dem Arbeits-Branch, 2.101 auf `main`)
+## Übergabe (Stand 17.12.2026, Spiel 2.103 auf dem Arbeits-Branch, 2.101 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -52,6 +52,8 @@ Stand: 17.12.2026 · Version 2.102 · Projektbeschreibung in `README.md`, Aufgab
 **Rekord-Fähnchen (2.100):** `drawRecordFlag` in `js/app.js`, gezeichnet vor den Hindernissen: Stange 24 px hoch hinten am Gehweg (Fuß bei `GROUND - 26`, also hinter Ullis Laufbahn, keine Verwechslung mit Hindernissen), roter Wimpel flattert (zwei Bilder, 250 ms), darüber die Rekordzahl. Steht dort, wo Ulli den Rekord dieser Welt und Stufe erreicht (`REC_X + hi * SCORE_DIV - state.dist`); `hi` ändert sich erst nach der Runde. Geprüft in Sommer, Weihnachten (Nacht) und Geburtstag (Sepia).
 
 **Laufbuch (2.101):** Knopf LAUFBUCH (weiß wie ERKUNDEN, beide in einer Zeile `menu-row`, sonst verdeckt die Knopfreihe auf dem iPhone SE Ulli). Seite `drawLogbookPage` in `js/app.js` (statt HUD, solange `logOpen`): Gesamt-km gelb, je Stufe km und Medaillen `MEDAL_KM` 10/25/50/100/150 (2.102: Stufe und Medaillenzahlen in Schriftgröße 2, unter den Medaillen nur die Zahl ohne „KM“, sonst zu breit; passt so gerade auf das iPhone SE). Nach jeder Runde `ulli.laufbuch[stufe] += score` (1 Punkt = 1 m), zählt erst ab 2.101. Pixelschrift hat jetzt `Ä` und `,`. Rekordmedaille bewusst verworfen. Hinweis Vorschau: Der Update-Knopf erscheint nur über https (in der Vorschau-Kopie für localhost freigeschaltet).
+
+**Siegerkränze (2.103):** zweite Laufbuch-Seite, erst sichtbar, wenn eine Stufe alle Medaillen hat (`MEDALS_FULL` = 150 km). Kränze `WREATH_KM` 200/300/400/500, alle grün, Schleife Bronze/Silber/Gold/Rot (Wunsch des Nutzers; 400 und 500 in Gold sahen sich zu ähnlich), 30 × 28 px, damit sie nicht an den Text stoßen. Umblättern: wischen (über 40 px) oder Pfeil am Rand antippen (`logTurn`); Pfeil und zwei Seitenpunkte nur nach Freischaltung. Stufen ohne alle Medaillen zeigen „ERST ALLE MEDAILLEN“. Nach der Runde, die 150 km überschreitet, einmalig „NEU IM LAUFBUCH: SIEGERKRÄNZE!“ (`newWreaths`). 500 km je Stufe ist bewusst ein Fernziel für ständiges Spielen.
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 
