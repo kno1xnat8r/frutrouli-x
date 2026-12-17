@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.102';
+  var VERSION = '2.103';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1170,7 +1170,8 @@
         } else if (fall && fall.kind === 'kid') { SFX.hit(); SFX.sob(); }
         else SFX.hit();
         if (!WORLD_LOOK[w].kid) dumbbell = { x: C.ULLI_X + (WORLD_LOOK[w].water ? BOAT_DX + 2 : 1), y: state.y + 14, vx: -30, vy: 90, landed: false, bounces: 0 };
-        var lb = logbook(); lb[state.level] = (lb[state.level] || 0) + state.score; save('ulli.laufbuch', lb);
+        var lb = logbook(), lbOld = lb[state.level] || 0; lb[state.level] = lbOld + state.score; save('ulli.laufbuch', lb);
+        newWreaths = lbOld < MEDALS_FULL && lb[state.level] >= MEDALS_FULL;
         if (state.score > hi) { hi = state.score; save(hiKey(state.level, w), hi); newRecord = true; } else newRecord = false;
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) { /* egal */ } }
       }
@@ -1821,7 +1822,7 @@
     return top + h;
   }
 
-  // ---------- Laufbuch: gelaufene km je Stufe (ulli.laufbuch, Meter), Medaillen bei 10/25/50/100/150 km ----------
+  // ---------- Laufbuch: gelaufene km je Stufe (ulli.laufbuch, Meter), Medaillen bei 10/25/50/100/150 km, danach Siegerkränze ----------
   // ulli.laufbuch = Meter je Stufe (1 Punkt = 1 m), z. B. { spaziergang: 12000, joggen: 60000, sprint: 15000 }
   function logbook() { return load('ulli.laufbuch', {}); }
   var MEDAL_KM = [10, 25, 50, 100, 150];
@@ -1836,6 +1837,24 @@
       px(1 + qq, 5 + rr, edge ? '#141018' : (rr + qq < 7 ? c[0] : c[1]));
     }
     if (got) { px(3, 7, '#ffffff'); px(4, 7, '#ffffff'); px(3, 8, '#ffffff'); }
+  }
+  // Siegerkränze: zweite Seite, erst sichtbar, wenn eine Stufe alle Medaillen hat (150 km)
+  var WREATH_KM = [200, 300, 400, 500];
+  // Kränze grün, nur die Schleife wechselt: Bronze, Silber, Gold, Rot
+  var WREATH_COL = ['#d08a4c', '#e4e8ee', '#ffd23c', '#d8282c'];
+  var WREATH = ['..LLM.....MLL..', '..LLDM...MDLL..', '..MDL.....LDM..', 'LLDM.......MDLL', 'MDL.........LDM', 'LDM.........MDL', 'MDL.........LDM', 'LLDM.......MDLL', '..MDL.....LDM..', '..LLDM...MDLL..', '.....DRRRD.....', '......RRR......', '.....RR.RR.....', '....RR...RR....'];
+  function drawWreath(x, y, i, got) {   // doppelte Pixel: 30 x 28
+    var c = got ? ['#8ee06a', '#5cb046', '#2e6e28', WREATH_COL[i]] : ['#6a6876', '#565462', '#3e3c48', '#4a4856'];
+    for (var r = 0; r < WREATH.length; r++) for (var q = 0; q < 15; q++) {
+      var ch = WREATH[r][q]; if (ch === '.') continue;
+      bctx.fillStyle = c['LMDR'.indexOf(ch)]; bctx.fillRect(x + q * 2, y + r * 2, 2, 2);
+    }
+  }
+  var MEDALS_FULL = 150000, logPage = 0, logDrag = null, newWreaths = false;
+  function wreathsOpen(b) { return G.LEVEL_ORDER.some(function (l) { return (b[l] || 0) >= MEDALS_FULL; }); }
+  function arrow(x, cy, dir) {   // Dreieck aus Pixeln, dir 1 = nach rechts
+    bctx.fillStyle = '#ffd23c';
+    for (var k = 0; k < 7; k++) { var h = 7 - k; bctx.fillRect(dir > 0 ? x + k : x + 6 - k, cy - h, 1, h * 2); }
   }
   function kmText(m) { var km = m / 1000; return (km < 10 ? km.toFixed(1) : String(Math.floor(km))).replace('.', ',') + ' KM'; }
   // Zeile mittig mit einem hervorgehobenen Teil: [Text, Farbe] nacheinander
@@ -1853,20 +1872,44 @@
     drawTextC(bctx, 'ULLI IST SCHON', y, 2, '#ffffff', '#141018');
     drawParts([[kmText(total), light], [' GELAUFEN', '#ffffff']], y + 16, 2);
     y += 44;
-    // Stufe und Medaillenzahlen in Schriftgröße 2 (wie „ULLI IST SCHON“); unter den Medaillen nur die Zahl,
-    // „150 KM“ wäre in Größe 2 breiter als der Abstand der Medaillen. Passt so auch auf das iPhone SE.
-    var x0 = Math.round((C.WORLD_W - 5 * 40) / 2);
-    G.LEVEL_ORDER.forEach(function (l) {
-      var m = b[l] || 0;
-      drawParts([[G.LEVELS[l].name + ' ', '#ffffff'], [kmText(m), light]], y, 2);
-      MEDAL_KM.forEach(function (km, i) {
-        var got = m >= km * 1000, cx = x0 + i * 40 + 20;
-        drawMedal(cx - 11, y + 15, i, got);
-        var t = String(km), tw = textWidth(t, 2);
-        drawText(bctx, t, cx - Math.floor(tw / 2), y + 49, 2, got ? '#ffffff' : '#6e6c7a');
+    var open = wreathsOpen(b), page = open ? logPage : 0, rowsTop = y;
+    if (page === 0) {
+      // Stufe und Medaillenzahlen in Schriftgröße 2; unter den Medaillen nur die Zahl
+      var x0 = Math.round((C.WORLD_W - 5 * 40) / 2);
+      G.LEVEL_ORDER.forEach(function (l) {
+        var m = b[l] || 0;
+        drawParts([[G.LEVELS[l].name + ' ', '#ffffff'], [kmText(m), light]], y, 2);
+        MEDAL_KM.forEach(function (km, i) {
+          var got = m >= km * 1000, cx = x0 + i * 40 + 20;
+          drawMedal(cx - 11, y + 15, i, got);
+          var t = String(km), tw = textWidth(t, 2);
+          drawText(bctx, t, cx - Math.floor(tw / 2), y + 49, 2, got ? '#ffffff' : '#6e6c7a');
+        });
+        y += 76;
       });
-      y += 76;
-    });
+    } else {
+      var x1 = Math.round((C.WORLD_W - 4 * 46) / 2);
+      G.LEVEL_ORDER.forEach(function (l) {
+        var m = b[l] || 0;
+        drawParts([[G.LEVELS[l].name + ' ', '#ffffff'], [kmText(m), light]], y, 2);
+        if (m < MEDALS_FULL) drawTextC(bctx, 'ERST ALLE MEDAILLEN', y + 30, 2, '#8a8898', '#141018');
+        else WREATH_KM.forEach(function (km, i) {
+          var got = m >= km * 1000, cx = x1 + i * 46 + 23;
+          drawWreath(cx - 15, y + 16, i, got);
+          var t = String(km), tw = textWidth(t, 2);
+          drawText(bctx, t, cx - Math.floor(tw / 2), y + 49, 2, got ? '#ffffff' : '#6e6c7a');
+        });
+        y += 76;
+      });
+    }
+    if (open) {   // zweite Seite: Pfeil am Rand und zwei Punkte
+      var mid = rowsTop + 110;
+      if (page === 0) arrow(C.WORLD_W - 10, mid, 1); else arrow(3, mid, -1);
+      [0, 1].forEach(function (p) {
+        bctx.fillStyle = p === page ? '#ffd23c' : '#5a5866';
+        bctx.fillRect(Math.round(C.WORLD_W / 2) - 7 + p * 10, rowsTop - 12, 4, 4);
+      });
+    }
   }
   function drawHud(w) {
     if (logOpen) { drawLogbookPage(); return; }
@@ -1910,6 +1953,7 @@
       drawTextC(bctx, 'AUTSCH!', top + 12, 5, light, ink);
       var lines = [[state.score + ' PUNKTE', light]];
       if (newRecord) lines.push(['NEUER REKORD!', '#ff8a6a']);
+      if (newWreaths) { lines.push(['NEU IM LAUFBUCH:', '#8ee06a']); lines.push(['SIEGERKRÄNZE!', '#8ee06a']); }
       var y3 = textPanel(lines, top + 52, 2);
       if (state.overT >= C.OVER_LOCK) textPanel([['TIPPEN FUER NEUE RUNDE']], y3 + 3, 1);
     }
@@ -2000,16 +2044,25 @@
   function down(e) {
     if (e) e.preventDefault();
     if (exploring) { exploreDown(e); return; }
-    if (logOpen) return;
+    if (logOpen) { logDrag = { x: e ? e.clientX : 0 }; return; }
     ensureAudio();
     var before = state.mode;
     G.press(state);
-    if (before !== 'running' && state.mode === 'running') { roundNo++; dumbbell = null; fall = null; drops = []; newRecord = false; if (before === 'over') scrollX = 0; }
+    if (before !== 'running' && state.mode === 'running') { roundNo++; dumbbell = null; fall = null; drops = []; newRecord = false; newWreaths = false; if (before === 'over') scrollX = 0; }
     onEvents();
   }
   // Finger los. Hieß früher „up“ und wurde von der gleichnamigen Leinwand überdeckt: Loslassen kam nie an,
   // deshalb gab es bis Version 2.41 keinen kurzen Sprung und kein Nachgleiten beim Erkunden.
-  function lift(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } if (logOpen) return; G.release(state); }
+  function lift(e) { if (e) e.preventDefault(); if (exploring) { exploreUp(); return; } if (logOpen) { logTurn(e); return; } G.release(state); }
+  function logTurn(e) {   // Laufbuch: wischen oder Pfeil antippen
+    var d = logDrag; logDrag = null;
+    if (!d || !e || !wreathsOpen(logbook())) return;
+    var dx = e.clientX - d.x, gx = (e.clientX - canvas.getBoundingClientRect().left) * C.WORLD_W / gameW;
+    var to = logPage;
+    if (dx < -40) to = 1; else if (dx > 40) to = 0;
+    else if (gx > C.WORLD_W - 34) to = 1; else if (gx < 34) to = 0;
+    if (to !== logPage) { logPage = to; SFX.click(); }
+  }
 
   // Eingabe auf dem ganzen Bildschirm, nicht nur auf dem Spielfeld: auf dem iPad zählen auch die Ränder
   // links und rechts. Die Knöpfe fangen ihre Berührungen selbst ab (stopPropagation) und lösen keinen Sprung aus.
@@ -2063,7 +2116,7 @@
   guard(btnUpdate, function () { SFX.click(); checkForUpdate(true); });
   guard(btnExplore, function () { SFX.click(); startExplore(); });
   guard(btnBack, function () { SFX.click(); if (logOpen) { logOpen = false; updateButtons(true); } else stopExplore(); });
-  guard(btnLog, function () { SFX.click(); logOpen = true; updateButtons(true); });
+  guard(btnLog, function () { SFX.click(); logOpen = true; logPage = 0; updateButtons(true); });
   if (DEV) {
     guard(btnWorld, function () {
       var list = ['auto'].concat(G.WORLDS);
