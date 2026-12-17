@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.104';
+  var VERSION = '2.105';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1236,9 +1236,10 @@
     bctx.fillStyle = sg; bctx.fillRect(0, 0, C.WORLD_W, 3 * bandH);
     if (L.fx === 'sun') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(150, safeTop + 40, 18, 18); bctx.fillRect(148, safeTop + 42, 22, 14); bctx.fillRect(152, safeTop + 38, 14, 22); }
     if (L.fx === 'moon') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(152, safeTop + 40, 16, 16); bctx.fillRect(150, safeTop + 42, 20, 12); bctx.fillStyle = sg; bctx.fillRect(160, safeTop + 38, 12, 14); }
+    // Sterne vor der fernen Landschaft zeichnen: Turm und Hügel verdecken sie (bis 2.104 lagen sie darüber)
+    if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; for (var s = 0; s < 18; s++) bctx.fillRect((s * 53) % C.WORLD_W, safeTop + 20 + (s * 37) % 120, 1, 1); }
     drawFarLand(w);
     if (L.water) { bctx.fillStyle = 'rgba(150, 158, 162, 0.55)'; bctx.fillRect(0, 0, C.WORLD_W, GROUND - 56); }   // Regenwetter: Himmel und Ferne grau verhangen (gleiche Farben wie Herbst darunter)
-    if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; for (var s = 0; s < 18; s++) bctx.fillRect((s * 53) % C.WORLD_W, safeTop + 20 + (s * 37) % 120, 1, 1); }
     // Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter Rasen, dahinter die Häuser.
     var WALKH = 30, GRASS = 28; // Rasen so breit, dass die Bienen davor fliegen und nicht vor den Häusern
     var walkTop = GROUND - 28;
