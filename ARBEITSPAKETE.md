@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 17.12.2026 · aktuelle Version: 2.101 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 17.12.2026 · aktuelle Version: 2.102 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
