@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 16.12.2026 · Version 2.97 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 17.12.2026 · Version 2.98 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -10,10 +10,10 @@ Stand: 16.12.2026 · Version 2.97 · Projektbeschreibung in `README.md`, Aufgabe
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
 6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an.
-7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
+7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 44/44) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 15.12.2026, Spiel 2.97 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 17.12.2026, Spiel 2.98 auf dem Arbeits-Branch, 2.97 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -44,6 +44,8 @@ Stand: 16.12.2026 · Version 2.97 · Projektbeschreibung in `README.md`, Aufgabe
 **Geburtstag: neuer Hintergrund, gedämpft (2.96):** Die Kirche mit dem spitzen Turm zog den Blick auf sich. Neue ChatGPT-Vorlage `geburtstagswelt/hintergrund_geburtstag.png` (Prompt: alter Hintergrund als Grundlage, Elemente aus einem Gemini-Bild klein und fern ergänzt, einfarbiger Himmel, Ränder nahtlos): Höfe, niedrige Feldsteinkirche, Stall, Teich, Strommasten, Strohhocken; 659 × 109. Dazu `farFade` in `WORLD_LOOK` (nur Geburtstag): Farbe 0,6, Kontrast 0,75, Dunst zur Himmelsfarbe 0,3 (`fade` in `js/app.js`; in der Vorschau gewählt aus leicht / mittel / stark).
 
 **Geburtstag: Bäume dichter (2.97):** meist zwei Baumgruppen je Lücke, leicht überlappend (`LIND` mit negativen Abständen). Der Heuwagen steht vor einer Baumgruppe. **Das Fahrrad** (22 × 14, blass) ist vor Bäumen und vor dem Zaun von Haus D nicht zu erkennen (sieht aus wie ein Rosenbusch), deshalb steht es frei zwischen Haus D und den Bäumen. Bildtest: In diesem Container wechseln sich zwei Listen ab (48 oder 58 Abweichungen), beide auch ohne Änderung; die Geburtstagswelt ist ohnehin nicht im Bildtest.
+
+**Test-Stufe SPRINT+ (2.98):** Frage des Nutzers: Macht ein schwererer Sprint noch Spaß? Statt den Sprint zu ändern, eine vierte Stufe nur in der Testversion (`sprintplus` in `LEVELS`, `test: true`; `js/app.js` blendet Test-Stufen bei `DEV = false` aus und setzt eine gespeicherte Test-Stufe dann auf Joggen zurück). Werte: Start 150 (Sprint 120), Anstieg 4,0 (3,0), kürzester Abstand 0,6 → 0,48 s (0,7 → 0,56), Kombinationen 45 → 85 % (35 → 75), Zweisprung ab 10 s, Dreier ab 15 s, fliegende ab 4 s mit 30 % (22). **Höchsttempo bleibt 340:** Sichtweite 173 px, bei 340 bleiben 0,51 s, der Test verlangt 0,5 s. **Größere Trefferzonen sind kein guter Hebel** (niedrige wegen der Doppel auf 12/14 px begrenzt, Rand 2 → 1 px kaum spürbar). Doppel und Dreier werden bei mehr Tempo sogar leichter (Zeitfenster SPRINT+ 84 bis 188 ms, Sprint 52 bis 118 ms). Die Tests prüfen jede Stufe aus `LEVEL_ORDER`, daher 44 statt 40. Pixelschrift hat jetzt `+`. **Offen:** Ergebnis vom Handy; danach übernehmen, Mittelweg oder verwerfen. Vor 3.0 die Stufe entfernen oder in den Sprint übernehmen.
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 

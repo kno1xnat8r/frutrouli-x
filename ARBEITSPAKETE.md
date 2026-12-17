@@ -1,11 +1,12 @@
 # Arbeitspakete
 
-Stand: 16.12.2026 · aktuelle Version: 2.97 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 17.12.2026 · aktuelle Version: 2.98 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
 | Paket | Inhalt | Version |
 |---|---|---|
+| Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
 | Geburtstag: Bäume dichter | Meist zwei Baumgruppen je Lücke zwischen den Häusern, leicht überlappend (`LIND` in `js/app.js`); Heuwagen vor Bäumen, Fahrrad frei neben Haus D | 2.97 |
 | Geburtstag: neuer Hintergrund, gedämpft | Neue ChatGPT-Vorlage (Höfe, niedrige Feldsteinkirche, Stall, Teich, Strommasten, Strohhocken; Ideen aus einem Gemini-Bild, Stil des alten Hintergrunds), 659 × 109. Neu `farFade` in `WORLD_LOOK` (Farbe 0,6, Kontrast 0,75, Dunst 0,3), damit die Landschaft zurücktritt | 2.96 |
 | Geburtstag: Hintergrund höher | Vorlage mit `tools/hintergrund.py` aufbereitet wie die anderen Welten (gleicher Maßstab, Ränder angeglichen statt gespiegelt): 659 × 132 statt nur 38 px Landschaft; Dorfkirche nur noch einmal je Durchlauf | 2.95 |
@@ -96,7 +97,7 @@ Verworfen: Querformat auf dem Handy.
 
 ## Offene Prüfungen durch dich
 
-- keine
+- SPRINT+ auf dem Handy spielen: Macht es noch Spaß? Danach entscheiden: Werte in den Sprint übernehmen, Mittelweg oder verwerfen. Spätestens vor 3.0 die Stufe entfernen
 
 ## Hindernisse (alle fertig)
 
