@@ -66,9 +66,24 @@
       combos: { doppel: 3, 'biene-stumpf': 8, zweisprung: 15, dreier: 25 },
       capLong: true,
       inset: 2
+    },
+    // SPRINT+ (Test 17.12.2026): Wie fühlt sich ein schwererer Sprint an? Nur in der Testversion (test: true blendet die
+    // Stufe in der Endversion aus). Schneller auf Tempo, kürzere Abstände, mehr und frühere Kombinationen, mehr Fliegende.
+    // Höchsttempo bleibt 340: mehr geht nicht, weil sonst unter 0,5 s Reaktionszeit bleiben (Sichtweite 173 px).
+    sprintplus: {
+      name: 'SPRINT+',
+      test: true,
+      speed: { start: 150, accel: 4.0, cruise: 310, late: 0.5, max: 340 },
+      gapMin: [[0, 0.6], [30, 0.53], [70, 0.48]],
+      gapRand: [[0, 0.6], [60, 0.15]],
+      pattern: [[3, 0.45], [25, 0.65], [60, 0.85]],
+      onlyLowUntil: 3, flyFrom: 4, flyShare: 0.3,
+      combos: { doppel: 3, 'biene-stumpf': 6, zweisprung: 10, dreier: 15 },
+      capLong: true,
+      inset: 2
     }
   };
-  var LEVEL_ORDER = ['spaziergang', 'joggen', 'sprint'];
+  var LEVEL_ORDER = ['spaziergang', 'joggen', 'sprint', 'sprintplus'];
   var DEFAULT_LEVEL = 'joggen';
   function lv(name) { return LEVELS[name] || LEVELS[DEFAULT_LEVEL]; }
 

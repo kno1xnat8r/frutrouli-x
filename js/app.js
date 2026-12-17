@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.97';
+  var VERSION = '2.98';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -19,7 +19,7 @@
 
   // Stufe und Highscore je Stufe (der alte gemeinsame Highscore aus 0.1–0.3 gehört zu Joggen)
   var level = load('ulli.stufe', G.DEFAULT_LEVEL);
-  if (!G.LEVELS[level]) level = G.DEFAULT_LEVEL;
+  if (!G.LEVELS[level] || (G.LEVELS[level].test && !DEV)) level = G.DEFAULT_LEVEL;   // Test-Stufen (SPRINT+) nur in der Testversion
   // Am Geburtstag eigene Rekorde (der kleine Ulli), je Stufe getrennt
   function hiKey(l, w) { return 'ulli.hi.' + (w === 'geburtstag' ? 'geburtstag.' : '') + l; }
   function hiFor(l, w) { return load(hiKey(l, w), l === 'joggen' && w !== 'geburtstag' ? load('ulli.hi', 0) : 0); }
@@ -878,7 +878,7 @@
     '0': '111101101101111', '1': '010110010010111', '2': '110001010100111', '3': '110001010001110',
     '4': '101101111001001', '5': '111100110001110', '6': '011100111101111', '7': '111001010010010',
     '8': '111101111101111', '9': '111101111001110',
-    'Ü': '101000101101111', '!': '010010010000010', ':': '000010000010000', '-': '000000111000000', '.': '000000000000010', ' ': '000000000000000'
+    'Ü': '101000101101111', '!': '010010010000010', ':': '000010000010000', '+': '000010111010000', '-': '000000111000000', '.': '000000000000010', ' ': '000000000000000'
   };
   // Schatten: 1 Pixel versetzt; dafür 1 Pixel mehr Buchstabenabstand.
   function adv(sc, shadow) { return 4 * sc + (shadow ? 1 : 0); }
@@ -1972,7 +1972,7 @@
   guard(btnSound, function () { muted = !muted; save('ulli.mute', muted); SFX.click(); updateButtons(true); });
   guard(btnLevel, function () {
     if (state.mode !== 'ready' && state.mode !== 'over') return;
-    var order = G.LEVEL_ORDER;
+    var order = G.LEVEL_ORDER.filter(function (l) { return DEV || !G.LEVELS[l].test; });
     level = order[(order.indexOf(level) + 1) % order.length];
     save('ulli.stufe', level);
     state.level = level; hi = hiFor(level, currentWorld()); newRecord = false;
