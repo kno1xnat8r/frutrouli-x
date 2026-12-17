@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.106';
+  var VERSION = '2.107';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1228,6 +1228,9 @@
   }
 
   // ---------- Zeichnen ----------
+  // Sterne der Weihnachtswelt: x, y ab Oberkante (unter der Notch). Vom Nutzer im Bild eingezeichnet (2.107), vorher 18 Sterne
+  // nach Rechenregel ((s * 53) % 216, 20 + (s * 37) % 120), die wie ein Raster wirkten; drei davon gestrichen.
+  var XMAS_STARS = [[127, 9], [63, 10], [161, 18], [0, 20], [81, 20], [41, 21], [201, 26], [98, 30], [180, 36], [80, 38], [155, 39], [15, 40], [123, 48], [212, 48], [37, 49], [186, 49], [177, 56], [53, 57], [94, 58], [14, 69], [134, 70], [72, 79], [49, 85], [106, 94], [158, 96], [29, 97], [2, 99], [204, 104], [45, 113], [102, 122], [159, 131], [200, 132]];
   function drawBackground(w) {
     var L = WORLD_LOOK[w], ly = worldLayers(w);
     // Himmel als weicher Verlauf durch die drei Farben (2.92, vorher drei flache Bänder)
@@ -1237,7 +1240,7 @@
     if (L.fx === 'sun') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(150, safeTop + 40, 18, 18); bctx.fillRect(148, safeTop + 42, 22, 14); bctx.fillRect(152, safeTop + 38, 14, 22); }
     if (L.fx === 'moon') { bctx.fillStyle = L.fxCol[0]; bctx.fillRect(152, safeTop + 40, 16, 16); bctx.fillRect(150, safeTop + 42, 20, 12); bctx.fillStyle = sg; bctx.fillRect(160, safeTop + 38, 12, 14); }
     // Sterne vor der fernen Landschaft zeichnen: Turm und Hügel verdecken sie (bis 2.104 lagen sie darüber)
-    if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; for (var s = 0; s < 18; s++) bctx.fillRect((s * 53) % C.WORLD_W, safeTop + 20 + (s * 37) % 120, 1, 1); }
+    if (w === 'weihnachten') { bctx.fillStyle = '#fff6c8'; XMAS_STARS.forEach(function (p) { bctx.fillRect(p[0], safeTop + p[1], 1, 1); }); }
     drawFarLand(w);
     if (L.water) { bctx.fillStyle = 'rgba(150, 158, 162, 0.55)'; bctx.fillRect(0, 0, C.WORLD_W, GROUND - 56); }   // Regenwetter: Himmel und Ferne grau verhangen (gleiche Farben wie Herbst darunter)
     // Ulli läuft am unteren Rand eines breiten Gehwegs, dahinter Rasen, dahinter die Häuser.
