@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.99';
+  var VERSION = '2.100';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -1726,6 +1726,26 @@
     for (var i = 0; i < drops.length; i++) { var p = drops[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 2); }
   }
 
+  // Rekord-Fähnchen (Wunsch 17.12.2026): Stange hinten am Gehweg an der Stelle, an der Ulli den bisherigen
+  // Rekord dieser Welt und Stufe erreicht; man sieht es kommen und will daran vorbei. Steht hinter Ullis Laufbahn
+  // (keine Verwechslung mit Hindernissen), Wimpel flattert, darüber die Rekordzahl.
+  var REC_X = C.ULLI_X + C.HIT.x + C.HIT.w / 2;   // hier steht Ulli: Punkte = Strecke / SCORE_DIV
+  function drawRecordFlag() {
+    if (hi <= 0 || state.mode === 'ready') return;
+    var x = Math.round(REC_X + hi * C.SCORE_DIV - state.dist);
+    if (x < -20 || x > C.WORLD_W + 20) return;
+    var base = GROUND - 26, top = base - 24, wave = Math.floor(performance.now() / 250) % 2;
+    bctx.fillStyle = '#141018'; bctx.fillRect(x - 1, top - 1, 3, base - top + 2);    // Stange mit dunklem Rand
+    bctx.fillStyle = '#e8e4dc'; bctx.fillRect(x, top, 1, base - top);
+    bctx.fillStyle = '#ffd23c'; bctx.fillRect(x - 1, top - 3, 3, 3);                // goldene Kugel oben
+    var rows = wave ? [9, 8, 7, 6, 4, 2] : [8, 9, 8, 6, 4, 2];                        // Wimpel nach rechts, flattert
+    for (var r = 0; r < rows.length; r++) {
+      bctx.fillStyle = '#141018'; bctx.fillRect(x + 1, top + 1 + r, rows[r] + 1, 1);
+      bctx.fillStyle = r < 2 ? '#ff5a4a' : '#d8282c'; bctx.fillRect(x + 1, top + 1 + r, rows[r], 1);
+    }
+    var txt = String(hi), tw = textWidth(txt, 1, '#141018');
+    drawText(bctx, txt, x - Math.floor(tw / 2) + 1, top - 11, 1, '#ffffff', '#141018');
+  }
   function drawObstacles(time) {
     for (var i = 0; i < state.obstacles.length; i++) {
       var o = state.obstacles[i], img;
@@ -1853,6 +1873,7 @@
     drawBackground(w);
     if (w === 'halloween') drawFog();
     if (!exploring) {
+      drawRecordFlag();
       drawObstacles();
       drawDumbbell();
       drawDrops();
