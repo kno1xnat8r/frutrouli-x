@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.108';
+  var VERSION = '2.109';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -16,6 +16,16 @@
   // ---------- Speicher (fehlertolerant, z. B. im privaten Modus) ----------
   function load(key, def) { try { var v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
   function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* egal */ } }
+
+  // Werkstatt für den Schenkenden (auch in 3.0): ?werkstatt=1 schaltet in DIESEM Browser die Weltwahl dauerhaft ein,
+  // ?werkstatt=0 wieder aus. Gespeichert in ulli.werkstatt; andere Geräte (Ullis Handy) merken davon nichts.
+  // Danach verschwindet der Zusatz aus der Adresse, damit ein Lesezeichen oder die installierte App ihn nicht weitergibt.
+  var wk = params.get('werkstatt');
+  if (wk === '1') save('ulli.werkstatt', true);
+  else if (wk === '0') { try { localStorage.removeItem('ulli.werkstatt'); } catch (e) { /* egal */ } }
+  if (wk !== null) { try { params.delete('werkstatt'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); } catch (e) { /* egal */ } }
+  var WERKSTATT = !DEV && load('ulli.werkstatt', false) === true;
+  var PICK = DEV || WERKSTATT;   // Weltwahl sichtbar: Testfassung oder Werkstatt
 
   // Stufe und Highscore je Stufe (der alte gemeinsame Highscore aus 0.1–0.3 gehört zu Joggen)
   // 2.99: Die Test-Stufe SPRINT+ wurde zum Sprint. Ihr Rekord wird einmalig zum Sprint-Rekord (Wunsch 17.12.2026),
@@ -33,7 +43,7 @@
   function hiKey(l, w) { return 'ulli.hi.' + (w === 'geburtstag' ? 'geburtstag.' : '') + l; }
   function hiFor(l, w) { return load(hiKey(l, w), l === 'joggen' && w !== 'geburtstag' ? load('ulli.hi', 0) : 0); }
   var muted = load('ulli.mute', false);
-  var worldPick = DEV ? (params.get('welt') || load('ulli.welt', 'auto')) : 'auto';
+  var worldPick = PICK ? (params.get('welt') || load('ulli.welt', 'auto')) : 'auto';
   if (worldPick !== 'auto' && G.WORLDS.indexOf(worldPick) < 0) worldPick = 'auto';
   var hiWorld = currentWorld(), hi = hiFor(level, hiWorld);   // Rekord passend zu Stufe und Welt
 
@@ -1924,7 +1934,7 @@
     var dark = (w === 'halloween' || w === 'weihnachten');
     var col = dark ? '#ffffff' : '#141018';
     var y = safeTop + 6;
-    var vtxt = 'V' + VERSION + (DEV ? ' TEST' : '');
+    var vtxt = 'V' + VERSION + (DEV ? ' TEST' : WERKSTATT ? ' WERKSTATT' : '');
     var light = '#ffd23c', ink = '#141018';
     if (exploring) {
       drawTextC(bctx, 'ERKUNDEN', y + 8, 3, light, ink);
@@ -2125,7 +2135,7 @@
   guard(btnExplore, function () { SFX.click(); startExplore(); });
   guard(btnBack, function () { SFX.click(); if (logOpen) { logOpen = false; updateButtons(true); } else stopExplore(); });
   guard(btnLog, function () { SFX.click(); logOpen = true; logPage = 0; updateButtons(true); });
-  if (DEV) {
+  if (PICK) {
     guard(btnWorld, function () {
       var list = ['auto'].concat(G.WORLDS);
       worldPick = list[(list.indexOf(worldPick) + 1) % list.length];
@@ -2151,7 +2161,7 @@
     btnSound.hidden = exploring;
     btnLevel.hidden = !menu;
     btnLevel.textContent = 'STUFE: ' + G.LEVELS[level].name;
-    btnWorld.hidden = !(DEV && menu);
+    btnWorld.hidden = !(PICK && menu);
     if (updateMsgUntil && Date.now() > updateMsgUntil) { updateMsg = ''; updateMsgUntil = 0; }
     btnUpdate.hidden = !(menu && swReg);
     btnUpdate.textContent = updateMsg || 'NACH UPDATE SUCHEN';
