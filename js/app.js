@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.109';
+  var VERSION = '2.110';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -99,7 +99,7 @@
   // ---------- Welten (Platzhalter, bis die ChatGPT-Hintergründe da sind) ----------
   var WORLD_LOOK = {
     fruehling:   { name: 'FRUEHLING',   sky: ['#cdeaf6', '#b6e0f4', '#9fd3f0'], far: '#a9d394', near: '#86bf72', grass: '#5aa04a', dirt: '#8a5a2b', dirt2: '#74491f', fx: 'petals', fxCol: ['#ffb6d0', '#ffffff'] , walk: '#bdb8b0', joint: '#a19c94', road: '#5c5a62', mark: '#e8e4dc', night: 0 , tree: { kind: 'leaf', c: ['#ffd6e8', '#f4a6c6', '#6aa84f'] } , lawn: ['#86c45e', '#669f48'] , set: 'fruehling' },
-    ostern:      { name: 'OSTERN',      sky: ['#f4f8ff', '#dcefff', '#c9e6ff'], far: '#c4e6ae', near: '#a6d890', grass: '#72c25c', dirt: '#9a6a3a', dirt2: '#84592e', fx: 'petals', fxCol: ['#fff2a0', '#ffd0f0'] , walk: '#c4bfb6', joint: '#a8a39a', road: '#62606a', mark: '#ece8e0', night: 0 , tree: { kind: 'leaf', c: ['#fff0f6', '#f8c8dc', '#6aa84f'] } , lawn: ['#90cc66', '#6ea84e'] , set: 'fruehling' },
+    ostern:      { name: 'OSTERN',      sky: ['#f4f8ff', '#dcefff', '#c9e6ff'], far: '#c4e6ae', near: '#a6d890', grass: '#72c25c', dirt: '#9a6a3a', dirt2: '#84592e', fx: 'petals', fxCol: ['#fff2a0', '#ffd0f0'] , walk: '#c4bfb6', joint: '#a8a39a', road: '#62606a', mark: '#ece8e0', night: 0 , tree: { kind: 'leaf', c: ['#fff0f6', '#f8c8dc', '#6aa84f'] } , lawn: ['#90cc66', '#6ea84e'] , set: 'fruehling', treeSet: 'ostern' },
     sommer:      { name: 'SOMMER',      sky: ['#a4daf8', '#7fc8f4', '#5fb8f0'], far: '#3a8fd0', near: '#ecd590', grass: '#f0d890', dirt: '#d8b868', dirt2: '#c8a656', fx: 'sun', fxCol: ['#fff4b0'] , walk: '#cfc9bd', joint: '#b3ada1', road: '#5e5c64', mark: '#f0ece2', night: 0 , tree: { kind: 'leaf', c: ['#8fd45a', '#5aa83c', '#2f6e2c'] } , lawn: ['#7cb85a', '#5f9c44'] , set: 'sommer' },
     herbst:      { name: 'HERBST',      sky: ['#f9e2c0', '#f6d4a4', '#f2c48a'], far: '#d08848', near: '#b06a34', grass: '#9a6a2a', dirt: '#6e4420', dirt2: '#5a3618', fx: 'leaves', fxCol: ['#d8642a', '#e8a030', '#b84020'] , walk: '#b5aea2', joint: '#978f83', road: '#57545c', mark: '#e0dacf', night: 0, litter: ['#d8642a', '#e8a030', '#b84020'] , tree: { kind: 'leaf', c: ['#f4b040', '#e0702a', '#a8401c'] } , lawn: ['#a8a858', '#86803e'] , set: 'herbst' },
     // Hochwasser: Herbsthäuser im Regen, grauer Himmel, statt Rasen, Gehweg und Straße nur Wasser (water)
@@ -159,18 +159,60 @@
   var TREE_ARTS = ['linde', 'ulme', 'eiche', 'magnolie', 'busch', 'linde_m', 'ulme_m', 'ulme_s', 'busch_s'], TREE_SETS = ['fruehling', 'sommer', 'herbst', 'winter', 'weihnachten', 'halloween'];
   var BIG_TREES = ['linde', 'ulme', 'eiche'], TREE_IMG = {};
   var BIG_AT = { '06': ['linde'], '11': ['eiche'] };   // feste Wahl je Lücke für den 1., 2. … großen Baum (neben 06 Linde, direkt neben 11 eine zweite Eiche); fehlt ein Eintrag, geht es reihum
+  // Ostereierbaum (2.110): bunte Eier in allen Bäumen und Büschen der Osterwelt, beim Laden auf die Frühlingsbilder gesetzt
+  // (TREE_IMG[art + '_ostern'], WORLD_LOOK.ostern.treeSet). Der dunkle Rand ist nötig, sonst gehen sie im Laub unter.
+  var EGG_COL = [['#ff8080', '#e0303a', '#a01828'], ['#fff090', '#ffd23c', '#c89a10'], ['#90c0ff', '#3a7ae0', '#2050a0'],
+    ['#ffc080', '#ff8a2a', '#c05a10'], ['#d0a0ff', '#9a5ae0', '#6a30a8'], ['#a0f0f0', '#20b8c0', '#108088']];
+  // Ei 3 x 4 mit dunklem Rand (5 x 6): 1 hell, 2 Farbe, 3 Schatten, 0 Rand
+  var EGG_PIX = ['.000.', '00100', '01220', '02230', '00330', '.000.'];
+  var EGG_EDGE = '#3a2a30';
+  var EGG_COUNT = { magnolie: 5, busch: 3, busch_s: 2, linde: 3, linde_m: 2, ulme: 3, ulme_m: 2, ulme_s: 2, eiche: 6 };
+  function eggify(im, n, seed) {
+    var c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    var d = x.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height;
+    function op(px, py) {   // nur Laub (grün) oder Blüten (hell, rosa), nicht Stamm und Äste (braun)
+      if (px < 0 || py < 0 || px >= W || py >= H) return false;
+      var k = (py * W + px) * 4, r = d[k], g = d[k + 1], b = d[k + 2];
+      return d[k + 3] > 200 && (g >= r * 0.9 || b >= r * 0.6);
+    }
+    var cand = [];
+    for (var py = 0; py < Math.floor(H * 0.8) - 6; py++) for (var px = 0; px < W - 5; px++) {
+      var ok = true;
+      for (var r = 1; r < 5 && ok; r++) for (var q = 1; q < 4; q++) if (!op(px + q, py + r)) { ok = false; break; }
+      if (ok) cand.push([px, py]);
+    }
+    var rnd = seed * 7 + 3, got = [];
+    function next() { rnd = (rnd * 9301 + 49297) % 233280; return rnd / 233280; }
+    for (var t = 0; t < 600 && got.length < n && cand.length; t++) {
+      var p = cand[Math.floor(next() * cand.length)];
+      if (got.some(function (g) { return Math.abs(g[0] - p[0]) < 8 && Math.abs(g[1] - p[1]) < 7; })) continue;
+      got.push(p);
+    }
+    got.forEach(function (p, i) {
+      var col = EGG_COL[(i * 2 + seed) % EGG_COL.length];
+      for (var r = 0; r < 6; r++) for (var q = 0; q < 5; q++) { var ch = EGG_PIX[r][q]; if (ch === '.') continue; x.fillStyle = ch === '0' ? EGG_EDGE : col[+ch - 1]; x.fillRect(p[0] + q, p[1] + r, 1, 1); }
+    });
+    return c;
+  }
+  function makeEasterTrees() {
+    TREE_ARTS.forEach(function (a, k) {
+      var im = TREE_IMG[a + '_fruehling']; if (!im || !im.naturalWidth) return;
+      TREE_IMG[a + '_ostern'] = eggify(im, EGG_COUNT[a] || 3, k + 1);
+    });
+  }
   (function loadHouses() {
     var left = XMAS_NAMES.length + HW_NAMES.length + TREE_ARTS.length * TREE_SETS.length;
     TREE_ARTS.forEach(function (a) { TREE_SETS.forEach(function (z) {
-      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
+      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) { makeEasterTrees(); layoutHouses(); } };
       img.src = 'img/baeume/' + a + '_' + z + '.png'; TREE_IMG[a + '_' + z] = img;
     }); });
     XMAS_NAMES.forEach(function (n) {
-      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
+      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) { makeEasterTrees(); layoutHouses(); } };
       img.src = 'img/weihnachten/' + n + '.png'; XMAS_IMG[n] = img;
     });
     HW_NAMES.forEach(function (n) {
-      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
+      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) { makeEasterTrees(); layoutHouses(); } };
       img.src = 'img/halloween/' + n + '.png'; HW_IMG[n] = img;
     });
     STREET.forEach(function (st) { left += (st.sets || HOUSE_SETS).length; });
@@ -179,7 +221,7 @@
       HOUSE_SETS.forEach(function (set) {
         var img = new Image();   // ohne Bild bleibt naturalWidth 0: dann gilt Sommer (bzw. Winter)
         if ((st.sets || HOUSE_SETS).indexOf(set) >= 0) {
-          img.onload = img.onerror = function () { if (--left === 0) layoutHouses(); };
+          img.onload = img.onerror = function () { if (--left === 0) { makeEasterTrees(); layoutHouses(); } };
           img.src = 'img/haeuser/' + set + '/' + st.id + '.png';
         }
         h.imgs[set] = img;
@@ -829,10 +871,10 @@
     return c;
   }
   function paleW2(c) { return c; }
-  function treeSet(L) { return TREE_SETS.indexOf(L.set) >= 0 ? L.set : 'sommer'; }
+  function treeSet(L) { if (L.treeSet && TREE_IMG['magnolie_' + L.treeSet]) return L.treeSet; return TREE_SETS.indexOf(L.set) >= 0 ? L.set : 'sommer'; }
   function nightOf(L) { return L.night >= 0.4 ? L.night : 0; }
   // Baumbild für Garten und Treppe (oder null, solange es nicht geladen ist)
-  function treePic(name, set) { var im = TREE_IMG[name + '_' + set]; return im && im.naturalWidth ? im : null; }
+  function treePic(name, set) { var im = TREE_IMG[name + '_' + set]; return im && (im.naturalWidth || im.getContext) ? im : null; }
   // Nachtwelten: Hang, Hütte, Mauer usw. werden wie die übrigen Gegenstände abgedunkelt, die Bäume bleiben hell
   // (ihre Lichter leuchten); das ganze Bild wird dann wie die Häuser nach der Abdunkelung gezeichnet
   function shadeLayer(c, amount) {
@@ -856,7 +898,7 @@
       propCache[w].ready = housesReady;
       propCache[w].X.night = propCache[w].Q.night = !!nightOf(L);
       var tset = treeSet(L);
-      TREE_ARTS.forEach(function (a) { var im = TREE_IMG[a + '_' + tset]; if (im && im.naturalWidth) propCache[w].trees[a] = paleW(im); });
+      TREE_ARTS.forEach(function (a) { var im = treePic(a, tset); if (im) propCache[w].trees[a] = paleW(im); });
     }
     return propCache[w];
   }
