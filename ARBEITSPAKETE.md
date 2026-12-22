@@ -15,6 +15,7 @@ Stand: 22.12.2026 · aktuelle Version: 2.111 · kein Zeitdruck, Übergabe zurüc
 | Werkstatt-Zugang | `…/frutrouli-x/?werkstatt=1` schaltet im eigenen Browser (Brave, Android) dauerhaft den Knopf WELT ein, auch in 3.0; `?werkstatt=0` aus; unten rechts „WERKSTATT“ | 2.109 |
 | Ostereierbaum | Osterwelt: bunte Eier mit dunklem Rand in allen Bäumen und Büschen (auch Garten und Treppe), im Code auf die Frühlingsbäume gesetzt | 2.110 |
 | Osterbrunnen und Osterfeuer | Osterwelt: Brunnen mit Eierkrone statt Bushaltestelle, Holzstoß fürs Osterfeuer links vom Straßenschild (ChatGPT-Vorlagen, tools/ostern.py) | 2.111 |
+| Bildtest mit Geburtstag | Geburtstagswelt in den Bildtest aufgenommen (am Ende der Liste, die anderen Welten bleiben gleich): 9 Welten × 20 = 180 Bilder; die 20 Bilder decken die ganze Lindenstraße ab | Test |
 | Sprint = SPRINT+ | Sprint übernimmt die Werte der Test-Stufe, alte Werte als Kommentar in `js/game.js`; Test-Stufe entfernt; SPRINT+-Rekord einmalig zum Sprint-Rekord | 2.99 |
 | Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
 | Geburtstag: Bäume dichter | Meist zwei Baumgruppen je Lücke zwischen den Häusern, leicht überlappend (`LIND` in `js/app.js`); Heuwagen vor Bäumen, Fahrrad frei neben Haus D | 2.97 |
@@ -100,18 +101,13 @@ Verworfen: Querformat auf dem Handy.
 
 | Idee | Aufwand | Risiko | Offene Fragen |
 |---|---|---|---|
-| **Geburtstagswelt (Spezial-Welt)**, aktiv **17.–19.04.**, **Vorrang vor allen Welten**. **Eingebaut in 2.58–2.63** (siehe Erledigt): Lindenstraße mit Häusern A–J, Bäumen und Büschen, Heuwagen, Fahrrad, eigener Hintergrund, Asphalt ohne Gehweg, Sepiaton (mittel); Hahn, Milchkanne, drei Schwalben; der kleine Ulli fällt nach vorn und weint; Happy Birthday; eigene Rekorde; Titel „ALLES GUTE ULLI“ | – | gering (bestehende Welten per Bildtest abgesichert) | auf dem Handy geprüft (16.12.2026, passt, mit Hintergrund 2.96 und Bäumen 2.97); noch offen: in den Bildtest aufnehmen (hinten an `WELTEN`) |
-| **Hindernisse der Spielwelten anpassen** (vorgemerkt am 10.12.2026) | je Welt klein bis mittel | gering (Fairness-Tests prüfen Größen automatisch, Bildtest sichert das Aussehen) | Welche Welten und welche Hindernisse? Neue Motive oder nur überarbeiten? Vorlagen von ChatGPT (wie Hahn und Milchkanne) oder selbst gezeichnet? Größen müssen in den Fairness-Grenzen bleiben (niedrig höchstens 22 breit, hoch über dem kurzen Sprung) |
-| **(neu 16.12.2026) Trefferzonen bei Joggen und Sprint größer**, Spaziergang bleibt wie heute | klein (Werte je Stufe in `LEVELS`) | mittel: Doppel und Dreier beim Sprint sind schon am knappsten (Pfütze 52 ms, Hahn 56 ms, Grenze 50 ms) | Was soll es bewirken: schwerer, oder „sichtbar berührt = Treffer“? Breitere niedrige Trefferzonen gehen beim Sprint nur mit größerem `PAIR_GAP` (Hindernisse weiter auseinander). Bei einzelnen Hindernissen ändert es wenig: normales Tippen springt 45 von 53 px hoch. Heute schon Unterschied: Rand 3 px (Spaziergang) gegen 2 px (Joggen, Sprint) |
-| **(neu 16.12.2026) Trefferzone am Anfang des Hindernisses** (zur Ulli zeigenden Seite) statt in der Mitte | klein bis mittel (`obstacleBox`, Aufstellung von Doppeln in `spawn`) | gering für die Fairness (Zeitfenster gleich, nur verschoben), aber Optik beim Landen | Betrifft nur breite niedrige Hindernisse (Gießkanne, Kürbis, Geschenk, Hahn, Treibholz, Pfütze, Eisplatte). Vorn ehrlicher beim Absprung (zu spät = sichtbar dagegen), dafür landet Ulli auf der hinteren Hälfte ohne Treffer. Doppel müssten neu aufgestellt werden, sonst überlappen sich die Bilder. Welche Situation stört: Absprung oder Landung? |
-| **(neu 17.12.2026) Weitere Ideen**: Lob bei Meilensteinen („SUPER!“ bei 100/250/500), Welten-Sammelalbum | klein / mittel | gering | noch nicht gewünscht |
 | **(neu 22.12.2026) Vorschau-Ordner für die Zeit nach 3.0**: Arbeitsstand als Kopie unter `…/frutrouli-x/vorschau/`, damit der Schenkende Änderungen auf seinem Handy (Brave) prüfen kann, bevor sie auf `main` und damit zu Ulli gehen. Der Werkstatt-Link reicht dafür nicht (zeigt nur den Stand von `main`; Pages liefert je Repository nur einen Branch aus) | klein bis mittel | gering, wenn Ullis Hauptordner unberührt bleibt | Zusammen mit 3.0 einrichten, vorher unnötig (`main` ist bis zur Übergabe die Testfassung). Eigener Cache-Name für die Vorschau (sonst löschen sich die Service Worker gleicher Adresse gegenseitig den Offline-Speicher), Rekorde und Laufbuch mischen sich im eigenen Browser (Ullis Handy unberührt). Alternativen: Netlify oder Cloudflare Pages (eigene Adresse je Branch, braucht Konto) oder weiter nur Vorschaubilder |
-| **(neu 22.12.2026) Osterwelt weiter verfeinern** (Ideen vom 22.12.2026; Ostereierbaum, Osterbrunnen und Osterfeuer sind erledigt): Eier im Rasen (wie das Laub im Herbst, im Code), Kind mit Osterkörbchen oder Lamm statt Gartenzwerg | klein (Rasen) bis mittel (Brunnen) | gering | Kein zweiter Hase und keine großen Eier an der Straße (Verwechslung mit den Hindernissen Hase und Ei). Osterwelt gilt nur 9 Tage (Palmsonntag bis Ostermontag), Geburtstag hat Vorrang |
+
+Gestrichen am 22.12.2026 (Entscheidung des Nutzers): Osterwelt weiter verfeinern (Eier im Rasen, Kind oder Lamm), Lob bei Meilensteinen und Welten-Sammelalbum, weitere Hindernisse überarbeiten (alle fertig), größere Trefferzonen bei Joggen und Sprint, Trefferzone vorn am Hindernis.
 
 ## Offene Prüfungen durch dich
 
-- Rekord-Fähnchen auf dem Handy ansehen (gut zu erkennen? lenkt es ab?)
-- Laufbuch auf dem Handy ansehen (Knopfzeile ERKUNDEN/LAUFBUCH gut zu treffen? Medaillen und Schrift lesbar?)
+Keine. Am 22.12.2026 auf dem Handy bestanden: Rekord-Fähnchen, Laufbuch, Osterwelt (Eierbäume, Brunnen, Osterfeuer).
 
 ## Hindernisse (alle fertig)
 
