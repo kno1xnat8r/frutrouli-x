@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '2.110';
+var VERSION = '2.111';
 var CACHE = 'ulli-' + VERSION;
 // Hausbilder, die es wirklich gibt (wie STREET in js/app.js). Nur vorhandene Dateien eintragen:
 // Fehlt eine, scheitert das Speichern fürs Handy komplett und es kommen keine Updates mehr an.
@@ -38,6 +38,7 @@ var ASSETS = [
   .concat('bude1 bude2 bude3 karussell schlitten baum baum_klein'.split(' ').map(function (n) { return './img/weihnachten/' + n + '.png'; }))
   // Halloween: Gruft an der Bushaltestelle, Friedhof mit Kirche am Straßenende
   .concat(['gruft', 'friedhof'].map(function (n) { return './img/halloween/' + n + '.png'; }))
+  .concat(['brunnen', 'osterfeuer'].map(function (n) { return './img/ostern/' + n + '.png'; }))
   .concat([].concat.apply([], 'linde ulme eiche magnolie busch linde_m ulme_m ulme_s busch_s'.split(' ').map(function (a) {
     return 'fruehling sommer herbst winter weihnachten halloween'.split(' ').map(function (z) { return './img/baeume/' + a + '_' + z + '.png'; });
   })));

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.110';
+  var VERSION = '2.111';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = true;
@@ -154,6 +154,8 @@
   var XMAS_NAMES = ['bude1', 'bude2', 'bude3', 'karussell', 'schlitten', 'baum', 'baum_klein'], XMAS_IMG = {};
   // Halloween: Gruft (ersetzt die Bushaltestelle) und Friedhof mit verlassener Kirche am Straßenende (halloweenwelt/, tools/halloween.py)
   var HW_NAMES = ['gruft', 'friedhof'], HW_IMG = {};
+  // Ostern: Osterbrunnen (ersetzt die Bushaltestelle) und Holzstoß fürs Osterfeuer links vom Schild (osterwelt/, tools/ostern.py)
+  var OS_NAMES = ['brunnen', 'osterfeuer'], OS_IMG = {};
   // Bäume und Büsche von ChatGPT (baeume/, tools/baeume.py): großer Baum B abwechselnd Linde, Ulme, Eiche;
   // kleiner Baum b = Magnolie; Busch h = Busch. Je Jahreszeit ein Bild (Ostern nimmt Frühling, Hochwasser Herbst).
   var TREE_ARTS = ['linde', 'ulme', 'eiche', 'magnolie', 'busch', 'linde_m', 'ulme_m', 'ulme_s', 'busch_s'], TREE_SETS = ['fruehling', 'sommer', 'herbst', 'winter', 'weihnachten', 'halloween'];
@@ -202,7 +204,7 @@
     });
   }
   (function loadHouses() {
-    var left = XMAS_NAMES.length + HW_NAMES.length + TREE_ARTS.length * TREE_SETS.length;
+    var left = XMAS_NAMES.length + HW_NAMES.length + OS_NAMES.length + TREE_ARTS.length * TREE_SETS.length;
     TREE_ARTS.forEach(function (a) { TREE_SETS.forEach(function (z) {
       var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) { makeEasterTrees(); layoutHouses(); } };
       img.src = 'img/baeume/' + a + '_' + z + '.png'; TREE_IMG[a + '_' + z] = img;
@@ -214,6 +216,10 @@
     HW_NAMES.forEach(function (n) {
       var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) { makeEasterTrees(); layoutHouses(); } };
       img.src = 'img/halloween/' + n + '.png'; HW_IMG[n] = img;
+    });
+    OS_NAMES.forEach(function (n) {
+      var img = new Image(); img.onload = img.onerror = function () { if (--left === 0) { makeEasterTrees(); layoutHouses(); } };
+      img.src = 'img/ostern/' + n + '.png'; OS_IMG[n] = img;
     });
     STREET.forEach(function (st) { left += (st.sets || HOUSE_SETS).length; });
     STREET.forEach(function (st) {
@@ -893,9 +899,10 @@
         E: paleW(makeGarage(L.tree.snow)),
         Z: w === 'weihnachten' ? paleW(rowsCanvas(S.SANTA, { K: '#141018', R: '#d8282c', W: '#f4f4f4', S: '#ffbe86', Y: '#ffd23c' }))
           : w === 'halloween' ? paleW(rowsCanvas(S.VAMPIRE, { K: '#141018', R: '#b8182c', W: '#f4f4f4', S: '#e8e4f0' })) : paleW(makeGnome()), K: paleW(makeCatBins(L.tree.snow)), F: paleW(makeBike()),
-        P: w === 'weihnachten' ? makeMarketImg() : w === 'halloween' ? nightLook(HW_IMG.gruft, HW_DARK) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree, treeSet(L), nightOf(L), L.lawn)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree, treeSet(L), nightOf(L))), Ql: gardenSrc.lights,
+        P: w === 'weihnachten' ? makeMarketImg() : w === 'halloween' ? nightLook(HW_IMG.gruft, HW_DARK) : w === 'ostern' && OS_IMG.brunnen.naturalWidth ? paleW(OS_IMG.brunnen) : paleW(makeBusStop(L.tree.snow)), C: paleW(makeCar()), V: paleW(makeCar(true)), W: paleW(makeGarageRow(L.tree.snow)), X: paleW(hillSrc = makeStairs(L.tree, treeSet(L), nightOf(L), L.lawn)), Xl: hillSrc.lights, Q: paleW(gardenSrc = makeGarden(L.tree, treeSet(L), nightOf(L))), Ql: gardenSrc.lights,
         G: makeYellowBin(L.tree.snow), fences: {}, trees: {} };
       propCache[w].ready = housesReady;
+      if (w === 'ostern' && OS_IMG.osterfeuer.naturalWidth) propCache[w].alt = paleW(OS_IMG.osterfeuer);
       propCache[w].X.night = propCache[w].Q.night = !!nightOf(L);
       var tset = treeSet(L);
       TREE_ARTS.forEach(function (a) { var im = treePic(a, tset); if (im) propCache[w].trees[a] = paleW(im); });
@@ -1367,10 +1374,11 @@
           var g6 = gapRange['07'], slx = (g6[0] + g6[1]) / 2 - ps.sleigh.width / 2 - off + rep2 * streetW;
           if (slx < C.WORLD_W && slx + ps.sleigh.width > 0) bctx.drawImage(ps.sleigh, slx, top - ps.sleigh.height);
         }
-        if ((w === 'weihnachten' || w === 'halloween') && gapRange['11']) {
-          // Weihnachten: Buden und Karussell rechts in der Lücke; Halloween: Friedhof links, die Kirche steht links vom Schild
-          var alt = w === 'weihnachten' ? (ps.alt = ps.alt || makeMarket2Img()) : (ps.alt = ps.alt || nightLook(HW_IMG.friedhof, HW_DARK));
-          var ax = (w === 'weihnachten' ? gapRange['11'][1] - alt.width - 4 : gapRange['11'][0] + 4) - off + rep2 * streetW;
+        if ((w === 'weihnachten' || w === 'halloween' || (w === 'ostern' && ps.alt)) && gapRange['11']) {
+          // Weihnachten: Buden und Karussell rechts in der Lücke; Halloween: Friedhof links, die Kirche steht links vom Schild;
+          // Ostern: Holzstoß fürs Osterfeuer links (ps.alt aus propSprites)
+          var alt = w === 'weihnachten' ? (ps.alt = ps.alt || makeMarket2Img()) : w === 'ostern' ? ps.alt : (ps.alt = ps.alt || nightLook(HW_IMG.friedhof, HW_DARK));
+          var ax = (w === 'weihnachten' ? gapRange['11'][1] - alt.width - 4 : w === 'ostern' ? signCx11() - 3 - alt.width : gapRange['11'][0] + 4) - off + rep2 * streetW;   // Ostern: die Bank endet vor dem Pfosten
           if (ax < C.WORLD_W && ax + alt.width > 0) { bctx.drawImage(alt, ax, top - alt.height); glowAt.push([alt, ax, top - alt.height]); }
         }
         var nightProps = L.night >= 0.4 ? (nightPropsAll = nightPropsAll || []) : null;
@@ -1380,9 +1388,9 @@
           var img = (pr.art && ps.trees[pr.art]) || ps[pr.kind], px = pr.cx - off + rep2 * streetW - Math.floor(img.width / 2);
           if (px > C.WORLD_W || px + img.width < 0) continue;
           if (pr.kind === 'S') { signsAt.push([img, px]); continue; }
-          if ((w === 'weihnachten' || w === 'halloween') && pr.gap === '08' && pr.kind !== 'P') continue;
+          if ((w === 'weihnachten' || w === 'halloween' || (w === 'ostern' && ps.alt)) && pr.gap === '08' && pr.kind !== 'P') continue;
           if (w === 'weihnachten' && pr.gap === '11' && (pr.kind === 'B' || pr.kind === 'Z')) continue; // Platz für Variante B
-          if (w === 'halloween' && pr.gap === '11' && pr.kind !== 'S' && !(pr.kind === 'B' && pr.cx > signCx11())) continue;   // Platz für den Friedhof, nur der Baum rechts vom Schild bleibt
+          if ((w === 'halloween' || (w === 'ostern' && ps.alt)) && pr.gap === '11' && pr.kind !== 'S' && !((pr.kind === 'B' || (w === 'ostern' && pr.kind === 'Z')) && pr.cx > signCx11())) continue;   // Ostern: der Zwerg rechts vom Schild bleibt   // Platz für den Friedhof, nur der Baum rechts vom Schild bleibt
           if (w === 'weihnachten' && pr.gap === '11' && (pr.kind === 'b' || pr.kind === 'h')) continue;   // Platz für den großen Baum
           if (w === 'weihnachten' && pr.gap === '07') continue;                                            // Platz für den Schlitten
           if (pr.kind === 'X' || pr.kind === 'Q') continue; // schon hinter den Häusern gezeichnet
