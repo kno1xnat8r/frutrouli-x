@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 22.12.2026 · Version 2.110 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 22.12.2026 · Version 2.111 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 22.12.2026 · Version 2.110 · Projektbeschreibung in `README.md`, Aufgab
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 22.12.2026, Spiel 2.110 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 22.12.2026, Spiel 2.111 auf dem Arbeits-Branch, 2.110 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -64,6 +64,8 @@ Stand: 22.12.2026 · Version 2.110 · Projektbeschreibung in `README.md`, Aufgab
 **Werkstatt-Zugang (2.109):** für den Schenkenden (Android-Handy, Brave-Browser), damit er auch in 3.0 alle Welten spielen kann. `https://kno1xnat8r.github.io/frutrouli-x/?werkstatt=1` speichert `ulli.werkstatt` in diesem Browser; danach gibt es dort dauerhaft den Knopf WELT (`PICK = DEV || WERKSTATT` in `js/app.js`), unten rechts steht „WERKSTATT“. `?werkstatt=0` schaltet aus. Der Zusatz wird mit `history.replaceState` aus der Adresse entfernt. Ullis Handy merkt nichts (eigener Speicher). In der Testfassung (`DEV = true`) ohne Wirkung. Geprüft in einer Kopie mit `DEV = false`: an, bleibt nach Neuladen, aus, anderes Gerät unberührt. Ein Versteck, keine Sicherung. Brave darf die Seitendaten nicht beim Beenden löschen.
 
 **Ostereierbaum (2.110):** erste eigene Kulisse der Osterwelt (bis dahin nur Frühling mit rosa Blüten). `makeEasterTrees` in `js/app.js` setzt nach dem Laden auf jedes Frühlings-Baumbild Eier (`eggify`) und legt sie als `TREE_IMG[art + '_ostern']` ab; `WORLD_LOOK.ostern.treeSet = 'ostern'`, Häuser bleiben Frühling. Ei 3 × 4 px mit Glanz, Schatten und dunklem Rand (5 × 6, `EGG_PIX`; ohne Rand im Laub unsichtbar), sechs Farben ohne Rosa und Grün (`EGG_COL`), nur auf Laub und Blüten (Farbregel `g >= 0,9 r` oder `b >= 0,6 r`, Stamm und Äste sind braun), Anzahl je Baum `EGG_COUNT` (Magnolie 5, Eiche 6, Linde/Ulme 3, Busch 3/2; schmale Ulmen an der Treppe haben keinen Platz). Entscheidung des Nutzers: auch große Bäume. ChatGPT bewusst nicht genutzt (Eier wären beim Verkleinern zu Krümeln geworden). Merkliste Ostern: Eier im Rasen, Osterbrunnen an der Bushaltestelle (ChatGPT), Holzstoß oder Osterstand am Straßenende, Kind mit Körbchen oder Lamm statt Zwerg; kein zweiter Hase und keine großen Eier an der Straße (Verwechslung mit den Hindernissen).
+
+**Osterbrunnen und Osterfeuer (2.111):** ChatGPT-Vorlagen `osterwelt/brunnen.png` und `osterfeuer.png` (Magenta-Hintergrund, ohne Rasenstreifen; Stil-Vorlage war ein Ausschnitt der Osterstraße), mit `python3 tools/ostern.py` nach `img/ostern/` (Brunnen 78 × 39, Holzstoß 116 × 38, danach `tools/__pycache__` löschen). Brunnen statt Bushaltestelle (P, Lücke 08, `OS_IMG.brunnen`), übrige Dinge der Lücke fallen weg wie bei Gruft und Markt. Holzstoß (noch nicht angezündet, mit Kranz und Bändern, Schubkarre, Strohballen, Bank) links vom Schild in Lücke 11, rechtsbündig 3 px vor dem Pfosten (`signCx11() - 3 - alt.width`; mit 40 px Höhe stand die Bank hinter dem Pfosten); Eiche, Magnolie und Busch der Lücke fallen weg, Baum und Zwerg rechts vom Schild bleiben. Beide tagsüber mit `paleW` wie die übrigen Gegenstände. Bildtest: nur ostern_01, 12, 13, 19 neu.
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 

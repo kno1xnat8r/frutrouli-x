@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 22.12.2026 · aktuelle Version: 2.110 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 22.12.2026 · aktuelle Version: 2.111 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -14,6 +14,7 @@ Stand: 22.12.2026 · aktuelle Version: 2.110 · kein Zeitdruck, Übergabe zurüc
 | Sterne Weihnachten verteilt | 32 Sterne an festen, vom Nutzer eingezeichneten Stellen statt Rechenregel (wirkte wie ein Raster) | 2.107 |
 | Werkstatt-Zugang | `…/frutrouli-x/?werkstatt=1` schaltet im eigenen Browser (Brave, Android) dauerhaft den Knopf WELT ein, auch in 3.0; `?werkstatt=0` aus; unten rechts „WERKSTATT“ | 2.109 |
 | Ostereierbaum | Osterwelt: bunte Eier mit dunklem Rand in allen Bäumen und Büschen (auch Garten und Treppe), im Code auf die Frühlingsbäume gesetzt | 2.110 |
+| Osterbrunnen und Osterfeuer | Osterwelt: Brunnen mit Eierkrone statt Bushaltestelle, Holzstoß fürs Osterfeuer links vom Straßenschild (ChatGPT-Vorlagen, tools/ostern.py) | 2.111 |
 | Sprint = SPRINT+ | Sprint übernimmt die Werte der Test-Stufe, alte Werte als Kommentar in `js/game.js`; Test-Stufe entfernt; SPRINT+-Rekord einmalig zum Sprint-Rekord | 2.99 |
 | Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
 | Geburtstag: Bäume dichter | Meist zwei Baumgruppen je Lücke zwischen den Häusern, leicht überlappend (`LIND` in `js/app.js`); Heuwagen vor Bäumen, Fahrrad frei neben Haus D | 2.97 |
@@ -105,7 +106,7 @@ Verworfen: Querformat auf dem Handy.
 | **(neu 16.12.2026) Trefferzone am Anfang des Hindernisses** (zur Ulli zeigenden Seite) statt in der Mitte | klein bis mittel (`obstacleBox`, Aufstellung von Doppeln in `spawn`) | gering für die Fairness (Zeitfenster gleich, nur verschoben), aber Optik beim Landen | Betrifft nur breite niedrige Hindernisse (Gießkanne, Kürbis, Geschenk, Hahn, Treibholz, Pfütze, Eisplatte). Vorn ehrlicher beim Absprung (zu spät = sichtbar dagegen), dafür landet Ulli auf der hinteren Hälfte ohne Treffer. Doppel müssten neu aufgestellt werden, sonst überlappen sich die Bilder. Welche Situation stört: Absprung oder Landung? |
 | **(neu 17.12.2026) Weitere Ideen**: Lob bei Meilensteinen („SUPER!“ bei 100/250/500), Welten-Sammelalbum | klein / mittel | gering | noch nicht gewünscht |
 | **(neu 22.12.2026) Vorschau-Ordner für die Zeit nach 3.0**: Arbeitsstand als Kopie unter `…/frutrouli-x/vorschau/`, damit der Schenkende Änderungen auf seinem Handy (Brave) prüfen kann, bevor sie auf `main` und damit zu Ulli gehen. Der Werkstatt-Link reicht dafür nicht (zeigt nur den Stand von `main`; Pages liefert je Repository nur einen Branch aus) | klein bis mittel | gering, wenn Ullis Hauptordner unberührt bleibt | Zusammen mit 3.0 einrichten, vorher unnötig (`main` ist bis zur Übergabe die Testfassung). Eigener Cache-Name für die Vorschau (sonst löschen sich die Service Worker gleicher Adresse gegenseitig den Offline-Speicher), Rekorde und Laufbuch mischen sich im eigenen Browser (Ullis Handy unberührt). Alternativen: Netlify oder Cloudflare Pages (eigene Adresse je Branch, braucht Konto) oder weiter nur Vorschaubilder |
-| **(neu 22.12.2026) Osterwelt weiter verfeinern** (Ideen vom 22.12.2026, der Ostereierbaum ist erledigt): Eier im Rasen (wie das Laub im Herbst, im Code), Osterbrunnen an der Bushaltestelle (Glanzstück, ChatGPT-Vorlage wie Gruft und Markt), Holzstoß fürs Osterfeuer oder Osterstand am Straßenende, Kind mit Osterkörbchen oder Lamm statt Gartenzwerg | klein (Rasen) bis mittel (Brunnen) | gering | Kein zweiter Hase und keine großen Eier an der Straße (Verwechslung mit den Hindernissen Hase und Ei). Osterwelt gilt nur 9 Tage (Palmsonntag bis Ostermontag), Geburtstag hat Vorrang |
+| **(neu 22.12.2026) Osterwelt weiter verfeinern** (Ideen vom 22.12.2026; Ostereierbaum, Osterbrunnen und Osterfeuer sind erledigt): Eier im Rasen (wie das Laub im Herbst, im Code), Kind mit Osterkörbchen oder Lamm statt Gartenzwerg | klein (Rasen) bis mittel (Brunnen) | gering | Kein zweiter Hase und keine großen Eier an der Straße (Verwechslung mit den Hindernissen Hase und Ei). Osterwelt gilt nur 9 Tage (Palmsonntag bis Ostermontag), Geburtstag hat Vorrang |
 
 ## Offene Prüfungen durch dich
 
