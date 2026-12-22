@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 17.12.2026 · aktuelle Version: 2.108 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 22.12.2026 · aktuelle Version: 2.109 · kein Zeitdruck, Übergabe zurückgestellt
 
 ## Erledigt
 
@@ -12,6 +12,7 @@ Stand: 17.12.2026 · aktuelle Version: 2.108 · kein Zeitdruck, Übergabe zurüc
 | Sterne Weihnachten | Sterne am Himmel hinter der fernen Landschaft statt darüber (lagen über dem Turm) | 2.105 |
 | Laufbuch-Beispiel | Testfassung: Knopf BEISPIEL im Laufbuch zeigt erfundene Werte (Medaillen und Kränze ansehen), echtes Laufbuch unberührt; nach Abnahme der Kränze wieder entfernt | 2.106, entfernt 2.108 |
 | Sterne Weihnachten verteilt | 32 Sterne an festen, vom Nutzer eingezeichneten Stellen statt Rechenregel (wirkte wie ein Raster) | 2.107 |
+| Werkstatt-Zugang | `…/frutrouli-x/?werkstatt=1` schaltet im eigenen Browser (Brave, Android) dauerhaft den Knopf WELT ein, auch in 3.0; `?werkstatt=0` aus; unten rechts „WERKSTATT“ | 2.109 |
 | Sprint = SPRINT+ | Sprint übernimmt die Werte der Test-Stufe, alte Werte als Kommentar in `js/game.js`; Test-Stufe entfernt; SPRINT+-Rekord einmalig zum Sprint-Rekord | 2.99 |
 | Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
 | Geburtstag: Bäume dichter | Meist zwei Baumgruppen je Lücke zwischen den Häusern, leicht überlappend (`LIND` in `js/app.js`); Heuwagen vor Bäumen, Fahrrad frei neben Haus D | 2.97 |
@@ -101,7 +102,6 @@ Verworfen: Querformat auf dem Handy.
 | **Hindernisse der Spielwelten anpassen** (vorgemerkt am 10.12.2026) | je Welt klein bis mittel | gering (Fairness-Tests prüfen Größen automatisch, Bildtest sichert das Aussehen) | Welche Welten und welche Hindernisse? Neue Motive oder nur überarbeiten? Vorlagen von ChatGPT (wie Hahn und Milchkanne) oder selbst gezeichnet? Größen müssen in den Fairness-Grenzen bleiben (niedrig höchstens 22 breit, hoch über dem kurzen Sprung) |
 | **(neu 16.12.2026) Trefferzonen bei Joggen und Sprint größer**, Spaziergang bleibt wie heute | klein (Werte je Stufe in `LEVELS`) | mittel: Doppel und Dreier beim Sprint sind schon am knappsten (Pfütze 52 ms, Hahn 56 ms, Grenze 50 ms) | Was soll es bewirken: schwerer, oder „sichtbar berührt = Treffer“? Breitere niedrige Trefferzonen gehen beim Sprint nur mit größerem `PAIR_GAP` (Hindernisse weiter auseinander). Bei einzelnen Hindernissen ändert es wenig: normales Tippen springt 45 von 53 px hoch. Heute schon Unterschied: Rand 3 px (Spaziergang) gegen 2 px (Joggen, Sprint) |
 | **(neu 16.12.2026) Trefferzone am Anfang des Hindernisses** (zur Ulli zeigenden Seite) statt in der Mitte | klein bis mittel (`obstacleBox`, Aufstellung von Doppeln in `spawn`) | gering für die Fairness (Zeitfenster gleich, nur verschoben), aber Optik beim Landen | Betrifft nur breite niedrige Hindernisse (Gießkanne, Kürbis, Geschenk, Hahn, Treibholz, Pfütze, Eisplatte). Vorn ehrlicher beim Absprung (zu spät = sichtbar dagegen), dafür landet Ulli auf der hinteren Hälfte ohne Treffer. Doppel müssten neu aufgestellt werden, sonst überlappen sich die Bilder. Welche Situation stört: Absprung oder Landung? |
-| **(neu 17.12.2026) Werkstatt-Zugang in 3.0**: geheime Adresse (z. B. `?werkstatt=1`) schaltet in diesem Browser den Knopf WELT wieder ein, nur für den Schenkenden (Lesezeichen in Safari; die App auf dem Startbildschirm des Beschenkten bleibt normal) | klein | gering (Versteck, keine Sicherung) | Der Schenkende hat ein Android-Handy mit Brave (Auskunft 17.12.2026), also ein anderes Gerät als der Beschenkte: getrennter Speicher ist damit gegeben. Zu prüfen bleibt nur, dass Brave die Einstellung behält (Daten beim Beenden löschen darf nicht eingeschaltet sein) |
 | **(neu 17.12.2026) Weitere Ideen**: Lob bei Meilensteinen („SUPER!“ bei 100/250/500), Welten-Sammelalbum | klein / mittel | gering | noch nicht gewünscht |
 
 ## Offene Prüfungen durch dich

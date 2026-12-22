@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 17.12.2026 · Version 2.108 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 22.12.2026 · Version 2.109 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -13,7 +13,7 @@ Stand: 17.12.2026 · Version 2.108 · Projektbeschreibung in `README.md`, Aufgab
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (160 Bilder unverändert). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 17.12.2026, Spiel 2.108 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 22.12.2026, Spiel 2.109 auf dem Arbeits-Branch, 2.108 auf `main`)
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 
@@ -60,6 +60,8 @@ Stand: 17.12.2026 · Version 2.108 · Projektbeschreibung in `README.md`, Aufgab
 **Laufbuch-Beispiel (2.106):** nur bei `DEV = true` steht im Laufbuch neben ZURÜCK der Knopf BEISPIEL (`btn-demo`, Zeile `back-row`). Er zeigt `LOG_DEMO` (Spaziergang 520, Joggen 320, Sprint 150 km) statt der echten Werte (`logShown`), damit der Nutzer Medaillen und Kränze auf dem Handy sehen kann; gespeichert wird nichts. ZURÜCK schaltet ihn wieder aus. ZURÜCK allein bleibt 220 px breit (Erkunden). **In 2.108 wieder entfernt:** Der Nutzer hat die Kränze abgenommen („sehen gut aus“).
 
 **Weihnachten: Sterne verteilt (2.107):** Die Rechenregel `(s * 53) % 216`, `20 + (s * 37) % 120` ergab schräge Reihen (wirkte wie ein Raster). Jetzt feste Liste `XMAS_STARS` (x, y ab `safeTop`) mit 32 Sternen: der Nutzer hat im Bildschirmfoto 17 neue rot und 3 zu streichende grün markiert; umgerechnet über die bisherigen Sterne als Passpunkte. Vorschau ohne Schnee: in einer Kopie Schnee in `updateParticles` und Schrift in `drawHud` (bei `exploring`) abschalten, ERKUNDEN fotografieren.
+
+**Werkstatt-Zugang (2.109):** für den Schenkenden (Android-Handy, Brave-Browser), damit er auch in 3.0 alle Welten spielen kann. `https://kno1xnat8r.github.io/frutrouli-x/?werkstatt=1` speichert `ulli.werkstatt` in diesem Browser; danach gibt es dort dauerhaft den Knopf WELT (`PICK = DEV || WERKSTATT` in `js/app.js`), unten rechts steht „WERKSTATT“. `?werkstatt=0` schaltet aus. Der Zusatz wird mit `history.replaceState` aus der Adresse entfernt. Ullis Handy merkt nichts (eigener Speicher). In der Testfassung (`DEV = true`) ohne Wirkung. Geprüft in einer Kopie mit `DEV = false`: an, bleibt nach Neuladen, aus, anderes Gerät unberührt. Ein Versteck, keine Sicherung. Brave darf die Seitendaten nicht beim Beenden löschen.
 
 **Bildtest am 14.12.2026:** in einem neuen Container dauerhaft 47 bis 48 Abweichungen (Blätter, Nebel, Wasser), auch beim unveränderten Stand 2.82. Liegt am Rechner, nicht am Spiel; Häuser und Kulissen weichen nicht ab. Prüfen: Liste und Pixelzahlen müssen vor und nach einer Änderung gleich sein.
 
