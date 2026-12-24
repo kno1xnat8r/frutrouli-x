@@ -1,19 +1,21 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 22.12.2026 · Version 2.111 · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 24.12.2026 · Version 3.0 (an Ulli übergeben) · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
 1. **Nichts auf `troxix` laden.** Dieses Spiel gehört ausschließlich in das Repo `frutrouli-x`.
 2. **Auf `main` nur auf ausdrückliche Ansage.** Gearbeitet wird auf dem Arbeits-Branch. Jede Übertragung nach `main` braucht eine eigene, ausdrückliche Freigabe („verschiebe auf main“). Eine frühere Freigabe gilt nicht für spätere Änderungen.
-3. **Version 3.0 erst auf „go“.** Auf `3.0` umbenennen, `DEV = false` setzen (entfernt „TEST“ und den Knopf WELT) und nach `main` übertragen: Das ist der letzte Schritt, und er passiert erst nach ausdrücklicher Freigabe. Vorher soll die App noch mit allen Welten gezeigt werden.
+3. **Version 3.0 ist übergeben (24.12.2026).** Seitdem ist `main` Ullis Spiel: Jede Änderung auf `main` kommt beim nächsten Öffnen auf sein iPhone. Deshalb vor jeder weiteren Änderung fragen, ob vorher der Vorschau-Ordner (Merkliste) eingerichtet werden soll. `DEV` bleibt `false`; der Schenkende nutzt den Werkstatt-Link. Weitere Versionen: 3.1, 3.2 … (als Text verglichen).
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
-6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an. Nach 2.99 geht es mit 2.100, 2.101 … weiter (3.0 ist für die Übergabe reserviert; die Nummer wird nur als Text verglichen, nie als Zahl).
+6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an. Nach 3.0 geht es mit 3.1, 3.2 … weiter (die Nummer wird nur als Text verglichen, nie als Zahl).
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (180 Bilder unverändert, bis auf die bekannten Zufallsabweichungen). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 22.12.2026, Spiel 2.111 auf dem Arbeits-Branch und auf `main`)
+## Übergabe (Stand 24.12.2026, Spiel 3.0 auf dem Arbeits-Branch und auf `main`)
+
+**Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 
 **Erledigt am 12.12.2026:** Schneemann (Winter), Tanne und Geschenk (Weihnachten) nach ChatGPT-Vorlagen von Hand nachgezeichnet und eingebaut (2.65), ebenso Kürbis und Geist (Halloween, 2.66; Geist gespiegelt, schaut zu Ulli). Details in `ARBEITSPAKETE.md`. 2.66 ist auf `main`.
 

@@ -4,7 +4,7 @@
 Reines HTML, CSS und JavaScript, ohne Frameworks, ohne Build-Schritt, ohne externe Ressourcen.
 Nach der Installation läuft das Spiel komplett offline.
 
-**Stand: Version 2.64 (Testversion)**
+**Stand: Version 3.0 (Endversion, an Ulli übergeben am 24.12.2026)**
 
 ## Spielregeln
 
@@ -121,15 +121,17 @@ Welt (Blüten im Frühling, grün im Sommer, bunt im Herbst, kahl und verschneit
 nachts). Breite und Inhalt jeder Lücke stehen in `js/app.js` in der Liste `STREET`, besondere Ausstattung
 je Haus (winkende Frau, Zaun) in `HOUSE_EXTRA`.
 
-## Testversion
+## Endversion und Werkstatt
 
-In der Testversion (`DEV = true` in `js/app.js`) gibt es auf dem Startbildschirm den gelben Knopf
-**WELT**. Damit lässt sich jede Welt sofort auswählen. In der Endversion wird `DEV` auf `false` gesetzt,
-dann erscheinen die Welten nur noch nach Kalender.
+Seit Version 3.0 ist `DEV = false` in `js/app.js`: Die Welten erscheinen nur noch nach Kalender, es gibt
+kein „TEST“ und keinen Knopf **WELT**. Für den Schenkenden gibt es den Werkstatt-Zugang:
+`https://kno1xnat8r.github.io/frutrouli-x/?werkstatt=1` schaltet in diesem Browser den Knopf WELT dauerhaft
+ein (unten rechts steht dann „WERKSTATT“), `?werkstatt=0` schaltet ihn wieder aus. Mit `DEV = true` gibt es
+den Knopf überall (frühere Testversion).
 
 Zusätzlich im Browser:
 
-- `?welt=halloween` (oder `fruehling`, `ostern`, `sommer`, `herbst`, `winter`, `weihnachten`): Welt direkt wählen
+- `?welt=halloween` (oder `fruehling`, `ostern`, `sommer`, `herbst`, `hochwasser`, `winter`, `weihnachten`, `geburtstag`): Welt direkt wählen (nur mit Werkstatt oder `DEV = true`)
 - `?debug=1`: Trefferzonen (rot = Ulli, blau = Hindernisse) und Tempo anzeigen
 
 ## Dateien

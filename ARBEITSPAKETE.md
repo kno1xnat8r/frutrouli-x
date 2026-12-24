@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 22.12.2026 · aktuelle Version: 2.111 · kein Zeitdruck, Übergabe zurückgestellt
+Stand: 24.12.2026 · aktuelle Version: 3.0 · an Ulli übergeben
 
 ## Erledigt
 
@@ -16,6 +16,7 @@ Stand: 22.12.2026 · aktuelle Version: 2.111 · kein Zeitdruck, Übergabe zurüc
 | Ostereierbaum | Osterwelt: bunte Eier mit dunklem Rand in allen Bäumen und Büschen (auch Garten und Treppe), im Code auf die Frühlingsbäume gesetzt | 2.110 |
 | Osterbrunnen und Osterfeuer | Osterwelt: Brunnen mit Eierkrone statt Bushaltestelle, Holzstoß fürs Osterfeuer links vom Straßenschild (ChatGPT-Vorlagen, tools/ostern.py) | 2.111 |
 | Bildtest mit Geburtstag | Geburtstagswelt in den Bildtest aufgenommen (am Ende der Liste, die anderen Welten bleiben gleich): 9 Welten × 20 = 180 Bilder; die 20 Bilder decken die ganze Lindenstraße ab | Test |
+| **Übergabe 3.0** | `DEV = false`: kein TEST, kein Knopf WELT, Welten nur nach Kalender; Werkstatt-Link für den Schenkenden; Bildtest läuft als Werkstatt | 3.0 |
 | Sprint = SPRINT+ | Sprint übernimmt die Werte der Test-Stufe, alte Werte als Kommentar in `js/game.js`; Test-Stufe entfernt; SPRINT+-Rekord einmalig zum Sprint-Rekord | 2.99 |
 | Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
 | Geburtstag: Bäume dichter | Meist zwei Baumgruppen je Lücke zwischen den Häusern, leicht überlappend (`LIND` in `js/app.js`); Heuwagen vor Bäumen, Fahrrad frei neben Haus D | 2.97 |
@@ -93,7 +94,7 @@ Stand: 22.12.2026 · aktuelle Version: 2.111 · kein Zeitdruck, Übergabe zurüc
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | **Übergabe** (ganz zum Schluss) | Version 3.0: Test-Knopf WELT und „TEST“ entfernen, auf `main` veröffentlichen, Installation auf dem Handy des Freundes | klein | ich, Freigabe du |
+| – | – | Keine offenen Pakete. Übergabe 3.0 erledigt am 24.12.2026 | – | – |
 
 Verworfen: Querformat auf dem Handy.
 
@@ -101,7 +102,7 @@ Verworfen: Querformat auf dem Handy.
 
 | Idee | Aufwand | Risiko | Offene Fragen |
 |---|---|---|---|
-| **(neu 22.12.2026) Vorschau-Ordner für die Zeit nach 3.0**: Arbeitsstand als Kopie unter `…/frutrouli-x/vorschau/`, damit der Schenkende Änderungen auf seinem Handy (Brave) prüfen kann, bevor sie auf `main` und damit zu Ulli gehen. Der Werkstatt-Link reicht dafür nicht (zeigt nur den Stand von `main`; Pages liefert je Repository nur einen Branch aus) | klein bis mittel | gering, wenn Ullis Hauptordner unberührt bleibt | Zusammen mit 3.0 einrichten, vorher unnötig (`main` ist bis zur Übergabe die Testfassung). Eigener Cache-Name für die Vorschau (sonst löschen sich die Service Worker gleicher Adresse gegenseitig den Offline-Speicher), Rekorde und Laufbuch mischen sich im eigenen Browser (Ullis Handy unberührt). Alternativen: Netlify oder Cloudflare Pages (eigene Adresse je Branch, braucht Konto) oder weiter nur Vorschaubilder |
+| **(neu 22.12.2026) Vorschau-Ordner für die Zeit nach 3.0**: Arbeitsstand als Kopie unter `…/frutrouli-x/vorschau/`, damit der Schenkende Änderungen auf seinem Handy (Brave) prüfen kann, bevor sie auf `main` und damit zu Ulli gehen. Der Werkstatt-Link reicht dafür nicht (zeigt nur den Stand von `main`; Pages liefert je Repository nur einen Branch aus) | klein bis mittel | gering, wenn Ullis Hauptordner unberührt bleibt | Erst einrichten, wenn nach 3.0 wirklich etwas geändert werden soll (Entscheidung 24.12.2026). Eigener Cache-Name für die Vorschau (sonst löschen sich die Service Worker gleicher Adresse gegenseitig den Offline-Speicher), Rekorde und Laufbuch mischen sich im eigenen Browser (Ullis Handy unberührt). Alternativen: Netlify oder Cloudflare Pages (eigene Adresse je Branch, braucht Konto) oder weiter nur Vorschaubilder |
 
 Gestrichen am 22.12.2026 (Entscheidung des Nutzers): Osterwelt weiter verfeinern (Eier im Rasen, Kind oder Lamm), Lob bei Meilensteinen und Welten-Sammelalbum, weitere Hindernisse überarbeiten (alle fertig), größere Trefferzonen bei Joggen und Sprint, Trefferzone vorn am Hindernis.
 
