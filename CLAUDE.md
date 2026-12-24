@@ -1,19 +1,33 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 24.12.2026 · Version 3.0 (an Ulli übergeben) · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 24.12.2026 · Version 3.0 bei Ulli, 3.1 in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
 1. **Nichts auf `troxix` laden.** Dieses Spiel gehört ausschließlich in das Repo `frutrouli-x`.
 2. **Auf `main` nur auf ausdrückliche Ansage.** Gearbeitet wird auf dem Arbeits-Branch. Jede Übertragung nach `main` braucht eine eigene, ausdrückliche Freigabe („verschiebe auf main“). Eine frühere Freigabe gilt nicht für spätere Änderungen.
-3. **Version 3.0 ist übergeben (24.12.2026).** Seitdem ist `main` Ullis Spiel: Jede Änderung auf `main` kommt beim nächsten Öffnen auf sein iPhone. Deshalb vor jeder weiteren Änderung fragen, ob vorher der Vorschau-Ordner (Merkliste) eingerichtet werden soll. `DEV` bleibt `false`; der Schenkende nutzt den Werkstatt-Link. Weitere Versionen: 3.1, 3.2 … (als Text verglichen).
+3. **Version 3.0 ist übergeben (24.12.2026).** Seitdem ist `main` Ullis Spiel: Jede Änderung auf `main` kommt beim nächsten Öffnen auf sein iPhone. Deshalb jede Änderung zuerst in den **Vorschau-Ordner** (Ablauf unten), erst auf „verschiebe auf main“ in den Hauptordner. `DEV` bleibt `false`; der Schenkende nutzt den Werkstatt-Link. Weitere Versionen: 3.1, 3.2 … (als Text verglichen).
 4. **„Noch nicht coden“ oder „erstmal nur Screenshots“** bedeutet: nur Vorschaubilder in einer Kopie im Arbeitsordner, keine Änderung am Repo.
 5. **Ideen der Merkliste** in `ARBEITSPAKETE.md` nicht von selbst umsetzen, sondern nur auf Auftrag.
 6. **Versionsnummer** bei jeder Änderung am Spiel in `js/app.js` **und** `sw.js` erhöhen, sonst kommt das Update nicht auf dem Handy an. Nach 3.0 geht es mit 3.1, 3.2 … weiter (die Nummer wird nur als Text verglichen, nie als Zahl).
 7. **Tests** vor jedem Commit: `node tests/tests.js` (aktuell 40/40) und `node tests/bildtest/bildtest.js` (180 Bilder unverändert, bis auf die bekannten Zufallsabweichungen). Ein Commit pro Schritt, Bearbeiten, Commit und Push getrennt ausführen.
 8. **Rolle:** kritischer, fairer Sparringspartner. Widersprechen, wenn etwas unlogisch ist, Fakten von Meinungen trennen, nachfragen statt raten. Antworten auf Deutsch, verständlich (Spieler des Geschenks ist über 70).
 
-## Übergabe (Stand 24.12.2026, Spiel 3.0 auf dem Arbeits-Branch und auf `main`)
+## Vorschau-Ordner (seit 24.12.2026)
+
+`https://kno1xnat8r.github.io/frutrouli-x/vorschau/` zeigt den Arbeitsstand für den Schenkenden (Brave), Ulli nie. Auf `main` liegt im **Hauptordner Ullis Fassung** und in `vorschau/` die neue. `app.js` und `sw.js` erkennen den Pfad `/vorschau/`: Weltwahl an, unten „VORSCHAU“, eigener Speichername `ulli-vorschau-…` (das Hauptspiel löscht diesen Speicher nicht, im Browser mit echten Service Workern geprüft). Rekorde und Laufbuch teilt die Vorschau im selben Browser mit dem Hauptspiel. Beim ersten Öffnen lädt sich die Vorschau einmal neu (ihr eigener Service Worker übernimmt).
+
+**Ablauf je Änderung:**
+1. Auf dem Arbeits-Branch ändern, Version erhöhen (3.2, 3.3 …), Tests, Commit.
+2. `node tools/vorschau.js` (kopiert die Dateien der Offline-Liste nach `vorschau/`), Commit.
+3. **Nur `vorschau/` auf `main`** (das gilt als Teil von „Vorschau zeigen“, ändert Ullis Spiel nicht): `git worktree add <tmp> origin/main`, dort `git checkout claude/… -- vorschau`, Commit, vor dem Push mit `git diff --stat HEAD~1` prüfen, dass **nur** `vorschau/` geändert ist, dann `git push origin HEAD:main`. Danach im Arbeits-Branch `git merge origin/main` und pushen.
+4. Auf „verschiebe auf main“: `main` per Fast-Forward auf den Arbeits-Branch (dann ist der Hauptordner = Vorschau), danach `node tools/vorschau.js` ändert nichts mehr.
+
+**Nie** den Arbeits-Branch ohne Freigabe auf `main` schieben: Sein Hauptordner ist neuer als Ullis Fassung.
+
+**Hochwasser: Ulli breiter auf dem Floß (3.1, in der Vorschau):** `HIT_FLOOD` 16 statt 12 px (nach vorn), nur in Hochwasser (`state.hit` in `frame`). Nachgerechnet: in allen Welten scheitern schon bei 14 px die Pfützen- und Eis-Doppel (42 ms), in Hochwasser bei 16 px knappstes Treibholz-Doppel 80 ms, Zweisprung schaffbar; bei 20 px scheitert der Zweisprung beim Joggen. Spaziergang, Sprung über den Ring mit nur kurzem Tippen 40 statt 78 ms (mit Halten leicht). Die Tests für Doppel, Dreier und Zweisprung rechnen in Hochwasser mit `HIT_FLOOD`. Das Treibholz (20 × 8, zählt 12 px, nicht flach, weil höher als `FLAT_H`) bleibt vorerst.
+
+## Übergabe (Stand 24.12.2026, Ulli: 3.0 auf `main`; Arbeits-Branch und Vorschau: 3.1)
 
 **Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 
