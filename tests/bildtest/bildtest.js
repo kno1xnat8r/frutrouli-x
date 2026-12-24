@@ -34,6 +34,7 @@ const SEED_SCRIPT = `(() => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   try { localStorage.clear(); } catch (e) {}
+  try { localStorage.setItem('ulli.werkstatt', 'true'); } catch (e) {}   // ab 3.0 (DEV = false) wählt nur die Werkstatt die Welt über ?welt=
 })();`;
 
 async function serve(route) {

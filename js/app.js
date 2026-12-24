@@ -4,10 +4,10 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.111';
+  var VERSION = '3.0';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
-  var DEV = true;
+  var DEV = false;
 
   var G = window.UlliGame, S = window.UlliSprites, C = G.C;
   var params = new URLSearchParams(location.search);
