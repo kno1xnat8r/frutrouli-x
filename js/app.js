@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '3.2';
+  var VERSION = '3.3';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = false;
@@ -1011,6 +1011,7 @@
   var SFX = {
     jump: function () { tone('square', 280, 620, 0.12, 0.08); },
     hit: function () { noise(0.18, 0.25); tone('square', 220, 55, 0.35, 0.1); },
+    hurt: function () { noise(0.08, 0.15); tone('square', 330, 160, 0.18, 0.08); },   // Herz verloren: kürzer und leiser als das Ende
     clank: function () { tone('triangle', 900, 700, 0.08, 0.15); noise(0.05, 0.12); },
     splash: function () { noise(0.3, 0.3); tone('sine', 500, 120, 0.25, 0.08); },
     slip: function () { tone('square', 900, 1400, 0.18, 0.05); tone('square', 300, 70, 0.35, 0.08, 0.15); },
@@ -1192,7 +1193,7 @@
   window.addEventListener('resize', resize);
 
   // ---------- Zustand ----------
-  var state = G.newState({ sizes: obstaclesFor(currentWorld()).sizes, level: level });
+  var state = G.newState({ sizes: obstaclesFor(currentWorld()).sizes, level: level, hearts: true });
   var scrollX = 0;        // für Hintergrund-Parallax
   var particles = [];
   var dumbbell = null;    // fallende Hantel nach dem Treffer
@@ -1205,6 +1206,7 @@
       var e = state.events[i];
       if (e === 'jump') SFX.jump();
       if (e === 'milestone') SFX.milestone();
+      if (e === 'hurt') SFX.hurt();
       if (e === 'hit') {
         var w = currentWorld(), lowOwn = S.WORLD_OBSTACLES[w] && S.WORLD_OBSTACLES[w].low;
         fall = null;
@@ -1869,6 +1871,21 @@
     drawText(bctx, 'V ' + Math.round(state.speed), 4, VIEW_H - 10, 1, '#ffffff');
   }
 
+  // Herzen (3.3, nur Spaziergang): volle rot, verlorene dunkel; vor der Runde zeigt es die volle Zahl der Stufe
+  var HEART = ['.KK...KK.', 'KRRK.KRRK', 'KRWRKRRRK', 'KRRRRRRRK', '.KRRRRRK.', '..KRRRK..', '...KRK...', '....K....'];
+  var heartSpr = {};
+  function heartImg(full) {
+    var k = full ? 1 : 0;
+    if (!heartSpr[k]) heartSpr[k] = rowsCanvas(HEART, full ? { K: '#141018', R: '#e0303a', W: '#ffb0b0' } : { K: '#141018', R: '#5a5262', W: '#5a5262' });
+    return heartSpr[k];
+  }
+  function drawHearts(x, y) {
+    var max = G.LEVELS[state.level].lives || 1;
+    if (max < 2) return;
+    var have = state.mode === 'ready' ? max : state.lives;
+    for (var i = 0; i < max; i++) bctx.drawImage(heartImg(i < have), x + i * 11, y);
+  }
+
   // Dunkles, leicht durchsichtiges Feld hinter Textzeilen: große, helle Schrift bleibt vor jedem Hintergrund lesbar
   function textPanel(lines, top, sc) {
     var lh = 6 * sc + 3, w = 0;
@@ -1997,6 +2014,7 @@
     drawText(bctx, String(state.score), 6, y, 2, col);
     drawText(bctx, 'HI ' + hi, 6, y + 14, 2, col);
     drawText(bctx, G.LEVELS[state.level].name, 6, y + 28, 1, col);
+    drawHearts(6, y + 37);
 
     // Versionsnummer immer sichtbar, unten rechts auf der Straße
     drawText(bctx, vtxt, C.WORLD_W - textWidth(vtxt, 1) - 4, VIEW_H - 9, 1, '#c8c4d2');
@@ -2040,7 +2058,7 @@
       drawObstacles();
       drawDumbbell();
       drawDrops();
-      drawUlli();
+      if (!(state.invuln > 0 && Math.floor(state.invuln * 8) % 2)) drawUlli();   // nach einem verlorenen Herz blinkt Ulli
     }
     for (var i = 0; i < particles.length; i++) { var p = particles[i]; bctx.fillStyle = p.col; bctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.l || p.s); }
     var sep = WORLD_LOOK[w].sepia;

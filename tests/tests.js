@@ -391,6 +391,35 @@
     eq(G.daysUntilNextWorld(d(2027, 9, 28)), 1, 'morgen wieder Herbst');
   });
 
+  // Herzen (3.3): Spaziergang hat drei, erst der dritte Zusammenstoß beendet die Runde; dazwischen kurz geschützt.
+  // Andere Stufen und Spielstände ohne hearts (Fairness-Tests) enden beim ersten Treffer.
+  test('Herzen: Spaziergang drei, sonst einer, geschützt nach einem Treffer', function () {
+    function crash(s) {   // Hindernis genau auf Ulli setzen und einen Schritt rechnen
+      var me = G.ulliBox(s);
+      s.obstacles.push({ kind: 'high', x: me.x, w: 20, h: 28, y: 0, age: 0 });
+      G.step(s, 1 / 60);
+    }
+    function play(level, hearts) {
+      var s = G.newState({ level: level, hearts: hearts, sizes: { low: [14, 12], high: [20, 28], fly: [18, 10] } });
+      G.start(s); s.nextGap = 1e9;
+      return s;
+    }
+    var s = play('spaziergang', true);
+    eq(s.lives, 3, 'Spaziergang beginnt mit drei Herzen');
+    crash(s); eq(s.mode, 'running', 'nach dem 1. Zusammenstoß geht es weiter'); eq(s.lives, 2, 'zwei Herzen übrig');
+    ok(s.events.indexOf('hurt') >= 0, 'Ereignis hurt für Ton und Blinken');
+    crash(s); eq(s.lives, 2, 'während des Schutzes kostet ein Zusammenstoß nichts');
+    s.obstacles.length = 0;
+    for (var i = 0; i < 120; i++) G.step(s, 1 / 60);   // 2 s: Schutz (1,5 s) vorbei
+    crash(s); eq(s.lives, 1, 'nach dem Schutz kostet es wieder ein Herz');
+    s.obstacles.length = 0;
+    for (i = 0; i < 120; i++) G.step(s, 1 / 60);
+    crash(s); eq(s.mode, 'over', 'der 3. Zusammenstoß beendet die Runde');
+    G.press(s); s.overT = C.OVER_LOCK; G.press(s); eq(s.lives, 3, 'neue Runde wieder mit drei Herzen');
+    ['joggen', 'sprint'].forEach(function (l) { var j = play(l, true); crash(j); eq(j.mode, 'over', l + ': ein Zusammenstoß beendet die Runde'); });
+    var t = play('spaziergang', false); crash(t); eq(t.mode, 'over', 'ohne hearts (Fairness-Tests) zählt jeder Treffer');
+  });
+
   test('Tage bis zur nächsten Welt', function () {
     eq(G.daysUntilNextWorld(d(2026, 12, 2)), 25, '02.12. → Winter ab 27.12.');
     eq(G.daysUntilNextWorld(d(2026, 12, 26)), 1, 'letzter Weihnachtstag');
