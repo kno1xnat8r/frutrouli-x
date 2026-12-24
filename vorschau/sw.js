@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '3.1';
+var VERSION = '3.2';
 // Vorschau-Ordner (…/vorschau/): eigener Speichername, damit sich Hauptspiel und Vorschau
 // beim Aktualisieren nicht gegenseitig den Offline-Speicher löschen
 var PREVIEW = ((self.location && self.location.pathname) || '').indexOf('/vorschau/') >= 0;
