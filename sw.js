@@ -4,8 +4,12 @@
  */
 'use strict';
 
-var VERSION = '3.0';
-var CACHE = 'ulli-' + VERSION;
+var VERSION = '3.1';
+// Vorschau-Ordner (…/vorschau/): eigener Speichername, damit sich Hauptspiel und Vorschau
+// beim Aktualisieren nicht gegenseitig den Offline-Speicher löschen
+var PREVIEW = ((self.location && self.location.pathname) || '').indexOf('/vorschau/') >= 0;
+var PREFIX = PREVIEW ? 'ulli-vorschau-' : 'ulli-';
+var CACHE = PREFIX + VERSION;
 // Hausbilder, die es wirklich gibt (wie STREET in js/app.js). Nur vorhandene Dateien eintragen:
 // Fehlt eine, scheitert das Speichern fürs Handy komplett und es kommen keine Updates mehr an.
 var ALL_SETS = ['sommer', 'fruehling', 'herbst', 'halloween', 'winter', 'weihnachten'];
@@ -55,7 +59,8 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key.indexOf('ulli-') === 0 && key !== CACHE) return caches.delete(key);
+        var mine = key.indexOf(PREFIX) === 0 && (PREVIEW || key.indexOf('ulli-vorschau-') !== 0);
+        if (mine && key !== CACHE) return caches.delete(key);
       }));
     }).then(function () { return self.clients.claim(); })
   );

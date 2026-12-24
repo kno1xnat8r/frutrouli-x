@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '3.0';
+  var VERSION = '3.1';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = false;
@@ -25,7 +25,9 @@
   else if (wk === '0') { try { localStorage.removeItem('ulli.werkstatt'); } catch (e) { /* egal */ } }
   if (wk !== null) { try { params.delete('werkstatt'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); } catch (e) { /* egal */ } }
   var WERKSTATT = !DEV && load('ulli.werkstatt', false) === true;
-  var PICK = DEV || WERKSTATT;   // Weltwahl sichtbar: Testfassung oder Werkstatt
+  // Vorschau-Ordner (…/vorschau/): Arbeitsstand für den Schenkenden, Ulli sieht ihn nie; dort immer mit Weltwahl
+  var PREVIEW = location.pathname.indexOf('/vorschau/') >= 0;
+  var PICK = DEV || WERKSTATT || PREVIEW;   // Weltwahl sichtbar: Testfassung, Werkstatt oder Vorschau
 
   // Stufe und Highscore je Stufe (der alte gemeinsame Highscore aus 0.1–0.3 gehört zu Joggen)
   // 2.99: Die Test-Stufe SPRINT+ wurde zum Sprint. Ihr Rekord wird einmalig zum Sprint-Rekord (Wunsch 17.12.2026),
@@ -1984,7 +1986,7 @@
     var dark = (w === 'halloween' || w === 'weihnachten');
     var col = dark ? '#ffffff' : '#141018';
     var y = safeTop + 6;
-    var vtxt = 'V' + VERSION + (DEV ? ' TEST' : WERKSTATT ? ' WERKSTATT' : '');
+    var vtxt = 'V' + VERSION + (DEV ? ' TEST' : PREVIEW ? ' VORSCHAU' : WERKSTATT ? ' WERKSTATT' : '');
     var light = '#ffd23c', ink = '#141018';
     if (exploring) {
       drawTextC(bctx, 'ERKUNDEN', y + 8, 3, light, ink);
@@ -2062,7 +2064,7 @@
     last = now; acc += dt;
     state.sizes = obstaclesFor(currentWorld()).sizes;
     if (currentWorld() !== hiWorld) { hiWorld = currentWorld(); hi = hiFor(level, hiWorld); newRecord = false; }   // Welt gewechselt: deren Rekord zeigen
-    state.hit = WORLD_LOOK[currentWorld()].kid ? C.HIT_KID : null;   // der kleine Ulli ist niedriger
+    state.hit = WORLD_LOOK[currentWorld()].kid ? C.HIT_KID : currentWorld() === 'hochwasser' ? C.HIT_FLOOD : null;   // der kleine Ulli ist niedriger, auf dem Floß zählt dessen Vorderteil
     while (acc >= STEP) {
       G.step(state, STEP);
       onEvents();

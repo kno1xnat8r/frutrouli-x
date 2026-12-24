@@ -183,11 +183,11 @@
   // jeder Welt, wenn sie zum ersten Mal kommen? (2.76 machte Kürbis, Geschenk, Gießkanne breiter: Doppel fast
   // unschaffbar, der alte Test merkte es nicht. Seitdem zählen niedrige Hindernisse nur LOW_HIT_W breit.)
   test('Doppel und Dreier jeder Welt: mit normalem Tippen mindestens 50 ms Zeitfenster', function () {
-    function window_(r, n, lvName, t0) {
+    function window_(r, n, lvName, t0, hit) {
       var w = r[0].length, h = r.length, okT = 0, dt = 1 / 240;
       for (var start = 0; start < 1.5; start += 0.002) {
         var s = G.newState({ level: lvName, sizes: { low: [w, h], high: [20, 28], fly: [18, 10] } });
-        s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9;
+        s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9; s.hit = hit || null;
         var me = G.ulliBox(s), x = me.x + me.w + start * s.speed;
         for (var i = 0; i < n; i++) { s.obstacles.push({ kind: 'low', x: x, w: w, h: h, y: 0, age: 0 }); x += w - 2 * G.lowTrim(w, G.LEVELS[lvName].inset, h) + C.PAIR_GAP; }
         G.press(s); var hit = false;
@@ -205,7 +205,7 @@
         var cb = G.LEVELS[lvName].combos;
         [['doppel', 2], ['dreier', 3]].forEach(function (c) {
           if (cb[c[0]] === undefined) return;
-          var ms = window_(r, c[1], lvName, cb[c[0]]);
+          var ms = window_(r, c[1], lvName, cb[c[0]], w === 'hochwasser' ? C.HIT_FLOOD : null);   // auf dem Floß zählt Ulli breiter
           ok(ms >= 50, w + ' ' + c[0] + ' ' + lvName + ': nur ' + ms.toFixed(0) + ' ms');
         });
       });
@@ -216,11 +216,11 @@
   // wieder tippt (langsame Reaktion, 0,4 s), muss es auf jeder Stufe schaffen: beim ersten Auftreten und bei Höchsttempo.
   test('Zweisprung jeder Welt: mit 0,4 s Reaktion nach dem Landen schaffbar', function () {
     var dt = 1 / 240;
-    function geht(r, lvName, t0) {
+    function geht(r, lvName, t0, hit) {
       var w = r[0].length, h = r.length;
       for (var start = 0; start < 1.2; start += 0.004) {
         var s = G.newState({ level: lvName, sizes: { low: [14, 12], high: [w, h], fly: [18, 10] } });
-        s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9;
+        s.mode = 'running'; s.t = t0; s.speed = G.speedAt(t0, lvName); s.nextGap = 1e9; s.hit = hit || null;
         var me = G.ulliBox(s), x = me.x + me.w + start * s.speed;
         s.obstacles.push({ kind: 'high', x: x, w: w, h: h, y: 0, age: 0 });
         s.obstacles.push({ kind: 'high', x: x + w + Math.round(s.speed * C.TWIN_GAP), w: w, h: h, y: 0, age: 0 });
@@ -243,7 +243,7 @@
       G.LEVEL_ORDER.forEach(function (lvName) {
         var t0 = G.LEVELS[lvName].combos.zweisprung;
         ok(t0 !== undefined, lvName + ': Zweisprung fehlt');
-        [t0, 1000].forEach(function (t) { ok(geht(r, lvName, t), w + ' ' + lvName + ' bei ' + t + ' s nicht schaffbar'); });
+        [t0, 1000].forEach(function (t) { ok(geht(r, lvName, t, w === 'hochwasser' ? C.HIT_FLOOD : null), w + ' ' + lvName + ' bei ' + t + ' s nicht schaffbar'); });
       });
     });
   });

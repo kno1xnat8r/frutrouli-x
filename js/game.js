@@ -15,6 +15,9 @@
     HIT: { x: 9, y: 3, w: 12, h: 35 },
     // der kleine Ulli (Geburtstag, 33 px hoch): gleich breit, Fußkante gleich, nur niedriger (Haarspitzen zählen nicht)
     HIT_KID: { x: 9, y: 10, w: 12, h: 28 },
+    // Hochwasser (3.1): Ulli sitzt auf dem Floß, dessen Vorderteil zählt mit: 4 px nach vorn länger. Nur dort, weil
+    // Treibholz-Doppel viel Spielraum haben (knappstes 80 ms); in allen Welten scheiterten schon bei 14 px Pfütze/Eis-Doppel
+    HIT_FLOOD: { x: 9, y: 3, w: 16, h: 35 },
     GRAVITY: 1250,
     JUMP_V: 365,         // Sprung bei gehaltenem Finger: ca. 53 px hoch
     JUMP_CUT: 190,       // früh loslassen: Aufstieg wird auf diese Geschwindigkeit gebremst (ca. 14 px)
