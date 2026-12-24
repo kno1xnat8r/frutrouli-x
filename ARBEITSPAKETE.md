@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 24.12.2026 · Ulli: 3.2 · Vorschau: 3.2
+Stand: 24.12.2026 · Ulli: 3.2 · Vorschau: 3.3
 
 ## Erledigt
 
@@ -19,6 +19,7 @@ Stand: 24.12.2026 · Ulli: 3.2 · Vorschau: 3.2
 | **Übergabe 3.0** | `DEV = false`: kein TEST, kein Knopf WELT, Welten nur nach Kalender; Werkstatt-Link für den Schenkenden; Bildtest läuft als Werkstatt | 3.0 |
 | Vorschau-Ordner | `…/frutrouli-x/vorschau/` mit eigenem Speichernamen, gebaut mit `node tools/vorschau.js`; Ablauf in `CLAUDE.md` | 3.1 |
 | Hochwasser: Ulli breiter | Trefferfläche auf dem Floß 16 statt 12 px, über Kopf und Oberkörper (3.2), nur Hochwasser | 3.1–3.2 |
+| Spaziergang leichter | drei Herzen (danach 1,5 s geschützt, Ulli blinkt) und Rand der Trefferzone 5 statt 3 px, nur Spaziergang; zunächst in der Vorschau | 3.3 |
 | Sprint = SPRINT+ | Sprint übernimmt die Werte der Test-Stufe, alte Werte als Kommentar in `js/game.js`; Test-Stufe entfernt; SPRINT+-Rekord einmalig zum Sprint-Rekord | 2.99 |
 | Test-Stufe SPRINT+ | Schwererer Sprint zum Ausprobieren, nur in der Testversion (`test: true` in `LEVELS`, in der Endversion ausgeblendet): Start 150, kürzester Abstand 0,48 s, Kombinationen bis 85 %, Dreier ab 15 s, fliegende 30 %. Eigener Rekord | 2.98 |
 | Geburtstag: Bäume dichter | Meist zwei Baumgruppen je Lücke zwischen den Häusern, leicht überlappend (`LIND` in `js/app.js`); Heuwagen vor Bäumen, Fahrrad frei neben Haus D | 2.97 |
@@ -96,7 +97,7 @@ Stand: 24.12.2026 · Ulli: 3.2 · Vorschau: 3.2
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| – | – | Keine offenen Pakete (Hochwasser 3.2 am 24.12.2026 an Ulli) | – | – |
+| 1 | Spaziergang 3.3 prüfen | drei Herzen und größerer Rand in der Vorschau spielen, dann „verschiebe auf main“ oder anpassen | – | du |
 
 Verworfen: Querformat auf dem Handy.
 
