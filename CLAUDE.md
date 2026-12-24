@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 24.12.2026 · Version 3.0 bei Ulli, 3.2 in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 24.12.2026 · Version 3.2 bei Ulli und in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -25,9 +25,9 @@ Stand: 24.12.2026 · Version 3.0 bei Ulli, 3.2 in der Vorschau · Projektbeschre
 
 **Nie** den Arbeits-Branch ohne Freigabe auf `main` schieben: Sein Hauptordner ist neuer als Ullis Fassung.
 
-**Hochwasser: Ulli breiter auf dem Floß (3.1, Lage 3.2, in der Vorschau):** `HIT_FLOOD` 16 statt 12 px, nur in Hochwasser; 3.1 nach vorn (9 bis 25), 3.2 auf Wunsch über Ullis Körper (3 bis 19: Kopf und Oberkörper, Faust und Floßspitze zählen nicht; die Lage ändert die Zeitfenster nicht) (`state.hit` in `frame`). Nachgerechnet: in allen Welten scheitern schon bei 14 px die Pfützen- und Eis-Doppel (42 ms), in Hochwasser bei 16 px knappstes Treibholz-Doppel 80 ms, Zweisprung schaffbar; bei 20 px scheitert der Zweisprung beim Joggen. Spaziergang, Sprung über den Ring mit nur kurzem Tippen 40 statt 78 ms (mit Halten leicht). Die Tests für Doppel, Dreier und Zweisprung rechnen in Hochwasser mit `HIT_FLOOD`. Das Treibholz (20 × 8, zählt 12 px, nicht flach, weil höher als `FLAT_H`) bleibt vorerst.
+**Hochwasser: Ulli breiter auf dem Floß (3.1, Lage 3.2, seit 24.12.2026 bei Ulli):** `HIT_FLOOD` 16 statt 12 px, nur in Hochwasser; 3.1 nach vorn (9 bis 25), 3.2 auf Wunsch über Ullis Körper (3 bis 19: Kopf und Oberkörper, Faust und Floßspitze zählen nicht; die Lage ändert die Zeitfenster nicht) (`state.hit` in `frame`). Nachgerechnet: in allen Welten scheitern schon bei 14 px die Pfützen- und Eis-Doppel (42 ms), in Hochwasser bei 16 px knappstes Treibholz-Doppel 80 ms, Zweisprung schaffbar; bei 20 px scheitert der Zweisprung beim Joggen. Spaziergang, Sprung über den Ring mit nur kurzem Tippen 40 statt 78 ms (mit Halten leicht). Die Tests für Doppel, Dreier und Zweisprung rechnen in Hochwasser mit `HIT_FLOOD`. Das Treibholz (20 × 8, zählt 12 px, nicht flach, weil höher als `FLAT_H`) bleibt vorerst.
 
-## Übergabe (Stand 24.12.2026, Ulli: 3.0 auf `main`; Arbeits-Branch und Vorschau: 3.2)
+## Übergabe (Stand 24.12.2026, Ulli, Vorschau und Arbeits-Branch: 3.2)
 
 **Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 
