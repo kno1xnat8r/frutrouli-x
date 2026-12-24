@@ -31,6 +31,7 @@
     FLAT_H: 6,           // flache Hindernisse (Pfütze, Eisplatte) sind höchstens so hoch ...
     FLAT_HIT_W: 14,      // ... und zählen 14 px breit (2.94; mehr geht nicht: Doppel beim Sprint sonst unter 50 ms)
     OVER_LOCK: 1.0,      // so lange nach dem Treffer wird Tippen ignoriert
+    HURT_TIME: 1.5,      // nach einem verlorenen Herz so lange geschützt (Ulli blinkt), damit kein zweites gleich mitgeht
     COUNTDOWN: 1.5       // Countdown nach der Pause
   };
 
@@ -47,7 +48,9 @@
       pattern: [[40, 0.08], [90, 0.2], [150, 0.3]],
       onlyLowUntil: 10, flyFrom: 25, flyShare: 0.15,
       combos: { doppel: 40, zweisprung: 90 },
-      inset: 3
+      // 3.3: Rand 5 statt 3 (Freund blieb an Hindernissen hängen): knappstes Fenster über hohe mit kurzem Tippen
+      // 88 statt 28 ms; niedrige zählen ohnehin LOW_HIT_W breit. Drei Herzen: erst der dritte Zusammenstoß beendet die Runde
+      inset: 5, lives: 3
     },
     joggen: {
       name: 'JOGGEN',
@@ -189,12 +192,14 @@
       sinceSpawn: 0, nextGap: 0, longRun: 0,
       overT: 0, countdown: 0,
       score: 0,
-      events: []               // für Ton und Grafik: 'jump', 'hit', 'milestone'
+      // Herzen (3.3): nur wenn opts.hearts (das Spiel setzt es, die Fairness-Tests nicht: dort zählt jeder Treffer)
+      hearts: !!opts.hearts, lives: opts.hearts ? (LEVELS[opts.level] && LEVELS[opts.level].lives) || 1 : 1, invuln: 0,
+      events: []               // für Ton und Grafik: 'jump', 'hit', 'hurt' (Herz verloren), 'milestone'
     };
   }
 
   function start(s) {
-    var keep = { sizes: s.sizes, rand: s.rand, level: s.level };
+    var keep = { sizes: s.sizes, rand: s.rand, level: s.level, hearts: s.hearts };
     var n = newState(keep);
     for (var k in n) s[k] = n[k];
     s.mode = 'running';
@@ -316,12 +321,15 @@
     s.sinceSpawn += dx;
     if (s.sinceSpawn >= s.nextGap) spawn(s);
     var me = ulliBox(s);
+    if (s.invuln > 0) s.invuln = Math.max(0, s.invuln - dt);
     for (var i = s.obstacles.length - 1; i >= 0; i--) {
       var o = s.obstacles[i];
       o.age += dt;
       o.x -= dx + (o.kind === 'fly' ? C.FLY_EXTRA * dt : 0);
       if (o.x + o.w < -4) { s.obstacles.splice(i, 1); continue; }
-      if (overlap(me, obstacleBox(o, s.level))) {
+      if (s.invuln <= 0 && overlap(me, obstacleBox(o, s.level))) {
+        if (s.lives > 1) { s.lives--; s.invuln = C.HURT_TIME; s.events.push('hurt'); continue; }   // ein Herz weniger, weiter geht's
+        s.lives = 0;
         s.mode = 'over';
         s.overT = 0;
         s.holding = false;
