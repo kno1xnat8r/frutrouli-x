@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 24.12.2026 · Ulli: 3.4 · Vorschau: 3.5
+Stand: 24.12.2026 · Ulli: 3.5 · Vorschau: 3.5
 
 ## Erledigt
 
@@ -97,7 +97,7 @@ Stand: 24.12.2026 · Ulli: 3.4 · Vorschau: 3.5
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | Herzen-Schalter 3.5 prüfen | Herzen antippen schaltet sie aus und an, Rekord ohne Herzen getrennt; in der Vorschau, dann „verschiebe auf main“ | – | du |
+| – | – | Keine offenen Pakete (Herzen-Schalter 3.5 am 25.12.2026 an Ulli) | – | – |
 
 Verworfen: Querformat auf dem Handy.
 

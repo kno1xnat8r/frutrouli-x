@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 24.12.2026 · Version 3.4 bei Ulli, 3.5 in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 24.12.2026 · Version 3.5 bei Ulli und in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -29,9 +29,9 @@ Stand: 24.12.2026 · Version 3.4 bei Ulli, 3.5 in der Vorschau · Projektbeschre
 
 **Spaziergang leichter (3.3, seit 24.12.2026 bei Ulli):** Der Freund kam beim Spaziergang bis Haus 06 (etwa 27 s, 320 Punkte; nur einzelne Hindernisse, Doppel erst ab 40 s) und blieb an Hindernissen hängen. Nur Spaziergang: Rand `inset` 5 statt 3 (knappstes Fenster über hohe mit kurzem Tippen 88 statt 28 ms; niedrige zählen ohnehin `LOW_HIT_W` breit, dort kaum Gewinn; **in 3.4 auf Wunsch wieder 3**, seit 25.12.2026 bei Ulli) und drei Herzen (bleiben) (`lives: 3` in `LEVELS`, `hearts` in `newState` nur vom Spiel gesetzt, die Fairness-Tests rechnen ohne; nach einem verlorenen Herz `HURT_TIME` 1,5 s geschützt, Ulli blinkt, Ereignis `hurt` mit leiserem Ton; Herzen 9 × 8 unter dem Stufennamen, `drawHearts` in `js/app.js`). Weitere mögliche Erleichterungen, nicht umgesetzt: fliegende ab 60 statt 25 s (erste fliegende kommen bei Haus 05/06), hohe ab 20 statt 10 s, Start 65 statt 75, Abstände 1,2 bis 2,2 s.
 
-**Herzen abschaltbar (3.5, in der Vorschau):** Vor oder nach der Runde die Herzen unter SPAZIERGANG antippen (Fläche großzügig um Herzen und Stufennamen, `heartTap` in `js/app.js`): aus = grau und rot durchgestrichen, der erste Zusammenstoß beendet die Runde; Wahl in `ulli.herzen`. Rekord ohne Herzen getrennt (`hiKey` hängt `.ohne` an, auch am Geburtstag), begann bei 0; der bisherige Spaziergang-Rekord gilt als Rekord mit Herzen (Wunsch des Nutzers). HI und Fähnchen zeigen den Rekord der aktuellen Einstellung. Laufbuch zählt beide zusammen (Entscheidung des Nutzers). Nur Spaziergang (die anderen Stufen haben keine Herzen). Der Schalter ist nicht beschriftet: dem Spieler einmal zeigen.
+**Herzen abschaltbar (3.5, seit 25.12.2026 bei Ulli):** Vor oder nach der Runde die Herzen unter SPAZIERGANG antippen (Fläche großzügig um Herzen und Stufennamen, `heartTap` in `js/app.js`): aus = grau und rot durchgestrichen, der erste Zusammenstoß beendet die Runde; Wahl in `ulli.herzen`. Rekord ohne Herzen getrennt (`hiKey` hängt `.ohne` an, auch am Geburtstag), begann bei 0; der bisherige Spaziergang-Rekord gilt als Rekord mit Herzen (Wunsch des Nutzers). HI und Fähnchen zeigen den Rekord der aktuellen Einstellung. Laufbuch zählt beide zusammen (Entscheidung des Nutzers). Nur Spaziergang (die anderen Stufen haben keine Herzen). Der Schalter ist nicht beschriftet: dem Spieler einmal zeigen.
 
-## Übergabe (Stand 25.12.2026, Ulli: 3.4, Vorschau und Arbeits-Branch: 3.5)
+## Übergabe (Stand 25.12.2026, Ulli, Vorschau und Arbeits-Branch: 3.5)
 
 **Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 
