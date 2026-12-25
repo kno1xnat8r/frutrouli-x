@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 24.12.2026 · Ulli: 3.5 · Vorschau: 3.6
+Stand: 24.12.2026 · Ulli: 3.6 · Vorschau: 3.6
 
 ## Erledigt
 
@@ -97,7 +97,7 @@ Stand: 24.12.2026 · Ulli: 3.5 · Vorschau: 3.6
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | Pausenknopf 3.6 prüfen | Knopf unten rechts in der Vorschau ausprobieren, dann „verschiebe auf main“ | – | du |
+| – | – | Keine offenen Pakete (Pausenknopf unten rechts 3.6 am 25.12.2026 an Ulli) | – | – |
 
 Verworfen: Querformat auf dem Handy.
 
