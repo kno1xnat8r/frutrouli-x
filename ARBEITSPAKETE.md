@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 24.12.2026 · Ulli: 3.3 · Vorschau: 3.3
+Stand: 24.12.2026 · Ulli: 3.3 · Vorschau: 3.4
 
 ## Erledigt
 
@@ -97,7 +97,7 @@ Stand: 24.12.2026 · Ulli: 3.3 · Vorschau: 3.3
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| – | – | Keine offenen Pakete (Spaziergang 3.3 am 24.12.2026 an Ulli) | – | – |
+| 1 | Spaziergang 3.4 prüfen | Rand wieder 3 px, Herzen bleiben; in der Vorschau, dann „verschiebe auf main“ | – | du |
 
 Verworfen: Querformat auf dem Handy.
 
