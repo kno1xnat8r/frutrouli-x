@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 24.12.2026 · Version 3.5 bei Ulli und in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 24.12.2026 · Version 3.5 bei Ulli, 3.6 in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -31,7 +31,9 @@ Stand: 24.12.2026 · Version 3.5 bei Ulli und in der Vorschau · Projektbeschrei
 
 **Herzen abschaltbar (3.5, seit 25.12.2026 bei Ulli):** Vor oder nach der Runde die Herzen unter SPAZIERGANG antippen (Fläche großzügig um Herzen und Stufennamen, `heartTap` in `js/app.js`): aus = grau und rot durchgestrichen, der erste Zusammenstoß beendet die Runde; Wahl in `ulli.herzen`. Rekord ohne Herzen getrennt (`hiKey` hängt `.ohne` an, auch am Geburtstag), begann bei 0; der bisherige Spaziergang-Rekord gilt als Rekord mit Herzen (Wunsch des Nutzers). HI und Fähnchen zeigen den Rekord der aktuellen Einstellung. Laufbuch zählt beide zusammen (Entscheidung des Nutzers). Nur Spaziergang (die anderen Stufen haben keine Herzen). Der Schalter ist nicht beschriftet: dem Spieler einmal zeigen.
 
-## Übergabe (Stand 25.12.2026, Ulli, Vorschau und Arbeits-Branch: 3.5)
+**Pausenknopf unten rechts (3.6, in der Vorschau):** `#btn-pause` in `css/style.css` fest unten rechts, 30 px über dem unteren Rand (darunter bleibt die Versionsnummer lesbar), vorher oben rechts neben dem Tonknopf. Unten in der Mitte verworfen: dort tippt man zum Springen und träfe ihn aus Versehen; unten links kurz gebaut, auf Wunsch rechts. Geprüft auf iPhone 13 mini, SE und iPad.
+
+## Übergabe (Stand 25.12.2026, Ulli: 3.5, Vorschau und Arbeits-Branch: 3.6)
 
 **Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 

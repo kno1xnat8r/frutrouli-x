@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 24.12.2026 · Ulli: 3.5 · Vorschau: 3.5
+Stand: 24.12.2026 · Ulli: 3.5 · Vorschau: 3.6
 
 ## Erledigt
 
@@ -97,7 +97,7 @@ Stand: 24.12.2026 · Ulli: 3.5 · Vorschau: 3.5
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| – | – | Keine offenen Pakete (Herzen-Schalter 3.5 am 25.12.2026 an Ulli) | – | – |
+| 1 | Pausenknopf 3.6 prüfen | Knopf unten rechts in der Vorschau ausprobieren, dann „verschiebe auf main“ | – | du |
 
 Verworfen: Querformat auf dem Handy.
 
