@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 24.12.2026 · Version 3.3 bei Ulli, 3.4 in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 24.12.2026 · Version 3.4 bei Ulli und in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -27,9 +27,9 @@ Stand: 24.12.2026 · Version 3.3 bei Ulli, 3.4 in der Vorschau · Projektbeschre
 
 **Hochwasser: Ulli breiter auf dem Floß (3.1, Lage 3.2, seit 24.12.2026 bei Ulli):** `HIT_FLOOD` 16 statt 12 px, nur in Hochwasser; 3.1 nach vorn (9 bis 25), 3.2 auf Wunsch über Ullis Körper (3 bis 19: Kopf und Oberkörper, Faust und Floßspitze zählen nicht; die Lage ändert die Zeitfenster nicht) (`state.hit` in `frame`). Nachgerechnet: in allen Welten scheitern schon bei 14 px die Pfützen- und Eis-Doppel (42 ms), in Hochwasser bei 16 px knappstes Treibholz-Doppel 80 ms, Zweisprung schaffbar; bei 20 px scheitert der Zweisprung beim Joggen. Spaziergang, Sprung über den Ring mit nur kurzem Tippen 40 statt 78 ms (mit Halten leicht). Die Tests für Doppel, Dreier und Zweisprung rechnen in Hochwasser mit `HIT_FLOOD`. Das Treibholz (20 × 8, zählt 12 px, nicht flach, weil höher als `FLAT_H`) bleibt vorerst.
 
-**Spaziergang leichter (3.3, seit 24.12.2026 bei Ulli):** Der Freund kam beim Spaziergang bis Haus 06 (etwa 27 s, 320 Punkte; nur einzelne Hindernisse, Doppel erst ab 40 s) und blieb an Hindernissen hängen. Nur Spaziergang: Rand `inset` 5 statt 3 (knappstes Fenster über hohe mit kurzem Tippen 88 statt 28 ms; niedrige zählen ohnehin `LOW_HIT_W` breit, dort kaum Gewinn; **in 3.4 auf Wunsch wieder 3**, in der Vorschau) und drei Herzen (bleiben) (`lives: 3` in `LEVELS`, `hearts` in `newState` nur vom Spiel gesetzt, die Fairness-Tests rechnen ohne; nach einem verlorenen Herz `HURT_TIME` 1,5 s geschützt, Ulli blinkt, Ereignis `hurt` mit leiserem Ton; Herzen 9 × 8 unter dem Stufennamen, `drawHearts` in `js/app.js`). Weitere mögliche Erleichterungen, nicht umgesetzt: fliegende ab 60 statt 25 s (erste fliegende kommen bei Haus 05/06), hohe ab 20 statt 10 s, Start 65 statt 75, Abstände 1,2 bis 2,2 s.
+**Spaziergang leichter (3.3, seit 24.12.2026 bei Ulli):** Der Freund kam beim Spaziergang bis Haus 06 (etwa 27 s, 320 Punkte; nur einzelne Hindernisse, Doppel erst ab 40 s) und blieb an Hindernissen hängen. Nur Spaziergang: Rand `inset` 5 statt 3 (knappstes Fenster über hohe mit kurzem Tippen 88 statt 28 ms; niedrige zählen ohnehin `LOW_HIT_W` breit, dort kaum Gewinn; **in 3.4 auf Wunsch wieder 3**, seit 25.12.2026 bei Ulli) und drei Herzen (bleiben) (`lives: 3` in `LEVELS`, `hearts` in `newState` nur vom Spiel gesetzt, die Fairness-Tests rechnen ohne; nach einem verlorenen Herz `HURT_TIME` 1,5 s geschützt, Ulli blinkt, Ereignis `hurt` mit leiserem Ton; Herzen 9 × 8 unter dem Stufennamen, `drawHearts` in `js/app.js`). Weitere mögliche Erleichterungen, nicht umgesetzt: fliegende ab 60 statt 25 s (erste fliegende kommen bei Haus 05/06), hohe ab 20 statt 10 s, Start 65 statt 75, Abstände 1,2 bis 2,2 s.
 
-## Übergabe (Stand 24.12.2026, Ulli: 3.3, Vorschau und Arbeits-Branch: 3.4)
+## Übergabe (Stand 25.12.2026, Ulli, Vorschau und Arbeits-Branch: 3.4)
 
 **Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 
