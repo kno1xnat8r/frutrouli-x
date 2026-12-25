@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '3.4';
+  var VERSION = '3.5';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = false;
@@ -42,7 +42,10 @@
   if (level === 'sprintplus') { level = 'sprint'; save('ulli.stufe', level); }
   if (!G.LEVELS[level]) level = G.DEFAULT_LEVEL;
   // Am Geburtstag eigene Rekorde (der kleine Ulli), je Stufe getrennt
-  function hiKey(l, w) { return 'ulli.hi.' + (w === 'geburtstag' ? 'geburtstag.' : '') + l; }
+  // Herzen beim Spaziergang abschaltbar (3.5, Herzen antippen vor der Runde). Rekord ohne Herzen getrennt („.ohne“),
+  // der bisherige Spaziergang-Rekord gilt als Rekord mit Herzen. Das Laufbuch zählt beide zusammen.
+  var heartsOn = load('ulli.herzen', true) !== false;
+  function hiKey(l, w) { return 'ulli.hi.' + (w === 'geburtstag' ? 'geburtstag.' : '') + l + (l === 'spaziergang' && !heartsOn ? '.ohne' : ''); }
   function hiFor(l, w) { return load(hiKey(l, w), l === 'joggen' && w !== 'geburtstag' ? load('ulli.hi', 0) : 0); }
   var muted = load('ulli.mute', false);
   var worldPick = PICK ? (params.get('welt') || load('ulli.welt', 'auto')) : 'auto';
@@ -1193,7 +1196,7 @@
   window.addEventListener('resize', resize);
 
   // ---------- Zustand ----------
-  var state = G.newState({ sizes: obstaclesFor(currentWorld()).sizes, level: level, hearts: true });
+  var state = G.newState({ sizes: obstaclesFor(currentWorld()).sizes, level: level, hearts: heartsOn });
   var scrollX = 0;        // für Hintergrund-Parallax
   var particles = [];
   var dumbbell = null;    // fallende Hantel nach dem Treffer
@@ -1882,8 +1885,24 @@
   function drawHearts(x, y) {
     var max = G.LEVELS[state.level].lives || 1;
     if (max < 2) return;
-    var have = state.mode === 'ready' ? max : state.lives;
+    var have = !heartsOn ? 0 : state.mode === 'ready' ? max : state.lives;
     for (var i = 0; i < max; i++) bctx.drawImage(heartImg(i < have), x + i * 11, y);
+    if (!heartsOn) {   // abgeschaltet: grau und rot durchgestrichen
+      bctx.fillStyle = '#141018'; for (var k = -1; k <= 1; k++) bctx.fillRect(x - 1, y + 3 + k, 33, 1);
+      bctx.fillStyle = '#e0303a'; bctx.fillRect(x - 1, y + 3, 33, 1);
+    }
+  }
+  // Antippen der Herzen (großzügige Fläche um Herzen und Stufennamen) vor oder nach der Runde schaltet sie um
+  function heartTap(e) {
+    if (!e || logOpen || (G.LEVELS[state.level].lives || 1) < 2) return false;
+    if (state.mode !== 'ready' && state.mode !== 'over') return false;
+    var r = canvas.getBoundingClientRect(), gx = (e.clientX - r.left) * C.WORLD_W / gameW, gy = (e.clientY - r.top) * C.WORLD_W / gameW;
+    if (gx < 0 || gx > 52 || gy < safeTop + 32 || gy > safeTop + 58) return false;
+    heartsOn = !heartsOn; save('ulli.herzen', heartsOn);
+    state.hearts = heartsOn; state.lives = heartsOn ? G.LEVELS[state.level].lives : 1;
+    hi = hiFor(level, currentWorld()); newRecord = false;
+    ensureAudio(); SFX.click();
+    return true;
   }
 
   // Dunkles, leicht durchsichtiges Feld hinter Textzeilen: große, helle Schrift bleibt vor jedem Hintergrund lesbar
@@ -2133,6 +2152,7 @@
     if (e) e.preventDefault();
     if (exploring) { exploreDown(e); return; }
     if (logOpen) { logDrag = { x: e ? e.clientX : 0 }; return; }
+    if (heartTap(e)) return;
     ensureAudio();
     var before = state.mode;
     G.press(state);
