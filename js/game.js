@@ -48,9 +48,9 @@
       pattern: [[40, 0.08], [90, 0.2], [150, 0.3]],
       onlyLowUntil: 10, flyFrom: 25, flyShare: 0.15,
       combos: { doppel: 40, zweisprung: 90 },
-      // 3.3: Rand 5 statt 3 (Freund blieb an Hindernissen hängen): knappstes Fenster über hohe mit kurzem Tippen
-      // 88 statt 28 ms; niedrige zählen ohnehin LOW_HIT_W breit. Drei Herzen: erst der dritte Zusammenstoß beendet die Runde
-      inset: 5, lives: 3
+      // Drei Herzen (3.3): erst der dritte Zusammenstoß beendet die Runde.
+      // Rand war in 3.3 kurz 5 statt 3 (Fenster über hohe mit kurzem Tippen 88 statt 28 ms), in 3.4 auf Wunsch wieder 3
+      inset: 3, lives: 3
     },
     joggen: {
       name: 'JOGGEN',
