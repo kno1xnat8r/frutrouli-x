@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '3.7';
+  var VERSION = '3.8';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = false;
@@ -975,13 +975,31 @@
   // Safari zählt dafür touchend/click, nicht das Aufsetzen des Fingers (pointerdown) – deshalb wird bei
   // beidem freigeschaltet und zusätzlich ein stummer Ton abgespielt. Mit audioSession „playback“ spielt der
   // Ton auch, wenn der Stummschalter am iPhone aktiv ist (Lautstärke über die Tasten regelbar, Ton-Knopf im Spiel).
-  var audio = null, audioUnlocked = false;
+  // Nach einer Unterbrechung (App im Hintergrund, Anruf) kann die Tonausgabe auf dem iPhone hängen bleiben: Sie meldet
+  // „läuft“, bleibt aber stumm, bis die App ganz beendet wird. Deshalb wird sie beim ersten Tippen nach dem Hintergrund
+  // neu angelegt (audioStale), ebenso wenn ihre Uhr zwischen zwei Berührungen stehen geblieben ist (audioStuck).
+  var audio = null, audioUnlocked = false, audioStale = false, audioSeen = 0, audioClock = 0;
+  function audioStuck() {
+    var now = Date.now();
+    if (now - audioSeen < 1000) return false;
+    var stuck = audio.currentTime <= audioClock;
+    audioSeen = now; audioClock = audio.currentTime;
+    return stuck;
+  }
+  function dropAudio() {
+    musicStop();
+    try { var p = audio.close(); if (p && p.catch) p.catch(function () { /* egal */ }); } catch (e) { /* egal */ }
+    audio = null; audioUnlocked = false;
+  }
   function ensureAudio() {
+    if (audio && (audioStale || audioStuck())) dropAudio();
+    audioStale = false;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ältere iOS-Versionen */ }
     if (!audio) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       audio = new AC();
+      audioSeen = Date.now(); audioClock = audio.currentTime;
     }
     if (audio.state !== 'running') { try { audio.resume(); } catch (e) { /* egal */ } }
     if (!audioUnlocked) {
@@ -993,7 +1011,7 @@
     }
   }
   ['touchend', 'click', 'pointerup', 'keydown'].forEach(function (ev) { document.addEventListener(ev, ensureAudio, true); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && audio && audio.state !== 'running') { try { audio.resume(); } catch (e) { /* egal */ } } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) audioStale = true; });
   function tone(type, f0, f1, dur, vol, delay) {
     if (!audio || muted) return;
     var t = audio.currentTime + (delay || 0);
