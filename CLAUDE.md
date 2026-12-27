@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 27.12.2026 · Version 3.6 bei Ulli und in der Vorschau, 3.7 auf dem Arbeits-Branch · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 27.12.2026 · Version 3.6 bei Ulli und in der Vorschau, 3.8 auf dem Arbeits-Branch · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -35,7 +35,9 @@ Stand: 27.12.2026 · Version 3.6 bei Ulli und in der Vorschau, 3.7 auf dem Arbei
 
 **Anzeige unter der Notch (3.7, 27.12.2026, nur auf dem Arbeits-Branch):** Auf Ullis iPhone 16e lagen Punkte und HI einmal über dem Bildschirmrand, nach dem Schließen war es wieder gut. Wahrscheinliche Ursache: iOS liefert den Rand der Notch (`safe-area-inset-top`) beim Start verspätet und ohne `resize`; im Browser so nachgestellt, auf dem iPhone nicht geprüft. `checkSize` in `js/app.js` misst jetzt viermal je Sekunde nach und ruft `resize` nur bei Änderung auf.
 
-**Kein Ton (gemeldet 27.12.2026, offen):** Der Winter hat keine Musik (nur Weihnachten, Ostern, Halloween, Geburtstag), nur Geräusche. Außerdem liegt seit 3.6 während der Runde der Tonknopf genau dort, wo bis 3.5 der Pausenknopf war (oben rechts): Wer dort aus Gewohnheit pausiert, schaltet stumm, und das bleibt gespeichert (`ulli.mute`). Im Browser geprüft. Rückmeldung von Ulli steht aus (Lautsprecher mit x?).
+Der Screenshot vom iPhone bestätigt die Ursache: Tonknopf (CSS) schon um die 47 pt der Notch versetzt, Spielfeld (JS) noch mit Rand 0; Bildschirmhöhe dort 797 statt 844 pt, deshalb unten ein schwarzer Streifen (kommt vom iPhone, bleibt eventuell).
+
+**Ton hing (3.8, 27.12.2026, nur auf dem Arbeits-Branch):** Ulli hatte keinen Ton (auch keine Sprunggeräusche), obwohl der Tonknopf an war; nach vollständigem Beenden der App war er wieder da. Also hängt die Tonausgabe auf dem iPhone nach dem Hintergrund. Jetzt wird sie beim ersten Tippen nach dem Hintergrund neu angelegt (`audioStale`), ebenso wenn ihre Uhr zwischen zwei Berührungen stehen blieb (`audioStuck`). Im Browser mit nachgestelltem Hänger geprüft, auf dem iPhone nicht. Nebenbefund, nicht geändert: Seit 3.6 liegt der Tonknopf während der Runde dort, wo bis 3.5 die Pause war (oben rechts). Der Winter hat keine Musik, nur Geräusche.
 
 ## Übergabe (Stand 25.12.2026, Ulli und Vorschau: 3.6)
 

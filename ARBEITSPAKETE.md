@@ -97,8 +97,7 @@ Stand: 27.12.2026 · Ulli: 3.6 · Vorschau: 3.6
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | Anzeige unter der Notch (3.7) | Gebaut, auf dem Arbeits-Branch; Vorschau und Freigabe stehen aus | klein | Nutzer |
-| 2 | Kein Ton bei Ulli | Klären: Lautsprecher mit x (stumm geschaltet)? Winter hat keine Musik. Danach entscheiden, ob der Tonknopf während der Runde verschwindet | klein | Nutzer |
+| 1 | Anzeige unter der Notch (3.7) und hängender Ton (3.8) | Gebaut, auf dem Arbeits-Branch; Vorschau, Freigabe und Prüfung auf Ullis iPhone stehen aus | klein | Nutzer |
 
 Verworfen: Querformat auf dem Handy.
 
