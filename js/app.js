@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '3.6';
+  var VERSION = '3.7';
   // DEV = Testversion: Auf dem Startbildschirm lässt sich jede Welt auswählen.
   // In der Endversion wird DEV auf false gesetzt und der Schalter verschwindet.
   var DEV = false;
@@ -1194,6 +1194,16 @@
     bctx.imageSmoothingEnabled = false;
   }
   window.addEventListener('resize', resize);
+  // iPhone (App vom Home-Bildschirm): Bildschirmmaße und Rand der Notch stehen beim Start manchmal noch nicht fest
+  // und kommen ohne „resize“ nach. Dann lag die Punkteanzeige unter der Notch. Deshalb viermal je Sekunde nachmessen.
+  var sizeKey = '', sizeNext = 0;
+  function checkSize(now) {
+    if (now < sizeNext) return;
+    sizeNext = now + 250;
+    var probe = document.getElementById('safe');
+    var key = [window.innerWidth, window.innerHeight, window.devicePixelRatio, probe ? probe.offsetHeight : 0].join();
+    if (key !== sizeKey) { sizeKey = key; resize(); }
+  }
 
   // ---------- Zustand ----------
   var state = G.newState({ sizes: obstaclesFor(currentWorld()).sizes, level: level, hearts: heartsOn });
@@ -2097,6 +2107,7 @@
   // ---------- Schleife mit festem Zeitschritt ----------
   var STEP = 1 / 120, acc = 0, last = 0, lastMode = '';
   function frame(now) {
+    checkSize(now);
     var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now; acc += dt;
     state.sizes = obstaclesFor(currentWorld()).sizes;
