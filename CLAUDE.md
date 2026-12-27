@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 24.12.2026 · Version 3.6 bei Ulli und in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 27.12.2026 · Version 3.6 bei Ulli und in der Vorschau, 3.7 auf dem Arbeits-Branch · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -33,7 +33,11 @@ Stand: 24.12.2026 · Version 3.6 bei Ulli und in der Vorschau · Projektbeschrei
 
 **Pausenknopf unten rechts (3.6, seit 25.12.2026 bei Ulli):** `#btn-pause` in `css/style.css` fest unten rechts, 30 px über dem unteren Rand (darunter bleibt die Versionsnummer lesbar), vorher oben rechts neben dem Tonknopf. Unten in der Mitte verworfen: dort tippt man zum Springen und träfe ihn aus Versehen; unten links kurz gebaut, auf Wunsch rechts. Geprüft auf iPhone 13 mini, SE und iPad.
 
-## Übergabe (Stand 25.12.2026, Ulli, Vorschau und Arbeits-Branch: 3.6)
+**Anzeige unter der Notch (3.7, 27.12.2026, nur auf dem Arbeits-Branch):** Auf Ullis iPhone 16e lagen Punkte und HI einmal über dem Bildschirmrand, nach dem Schließen war es wieder gut. Wahrscheinliche Ursache: iOS liefert den Rand der Notch (`safe-area-inset-top`) beim Start verspätet und ohne `resize`; im Browser so nachgestellt, auf dem iPhone nicht geprüft. `checkSize` in `js/app.js` misst jetzt viermal je Sekunde nach und ruft `resize` nur bei Änderung auf.
+
+**Kein Ton (gemeldet 27.12.2026, offen):** Der Winter hat keine Musik (nur Weihnachten, Ostern, Halloween, Geburtstag), nur Geräusche. Außerdem liegt seit 3.6 während der Runde der Tonknopf genau dort, wo bis 3.5 der Pausenknopf war (oben rechts): Wer dort aus Gewohnheit pausiert, schaltet stumm, und das bleibt gespeichert (`ulli.mute`). Im Browser geprüft. Rückmeldung von Ulli steht aus (Lautsprecher mit x?).
+
+## Übergabe (Stand 25.12.2026, Ulli und Vorschau: 3.6)
 
 **Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 

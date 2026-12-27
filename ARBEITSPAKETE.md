@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 24.12.2026 · Ulli: 3.6 · Vorschau: 3.6
+Stand: 27.12.2026 · Ulli: 3.6 · Vorschau: 3.6
 
 ## Erledigt
 
@@ -97,7 +97,8 @@ Stand: 24.12.2026 · Ulli: 3.6 · Vorschau: 3.6
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| – | – | Keine offenen Pakete (Pausenknopf unten rechts 3.6 am 25.12.2026 an Ulli) | – | – |
+| 1 | Anzeige unter der Notch (3.7) | Gebaut, auf dem Arbeits-Branch; Vorschau und Freigabe stehen aus | klein | Nutzer |
+| 2 | Kein Ton bei Ulli | Klären: Lautsprecher mit x (stumm geschaltet)? Winter hat keine Musik. Danach entscheiden, ob der Tonknopf während der Runde verschwindet | klein | Nutzer |
 
 Verworfen: Querformat auf dem Handy.
 
