@@ -1,6 +1,6 @@
 # Arbeitspakete
 
-Stand: 27.12.2026 · Ulli: 3.6 · Vorschau: 3.6
+Stand: 27.12.2026 · Ulli: 3.8 · Vorschau: 3.8
 
 ## Erledigt
 
@@ -97,7 +97,7 @@ Stand: 27.12.2026 · Ulli: 3.6 · Vorschau: 3.6
 
 | Nr. | Paket | Inhalt | Aufwand | Wer |
 |---|---|---|---|---|
-| 1 | Anzeige unter der Notch (3.7) und hängender Ton (3.8) | Gebaut, auf dem Arbeits-Branch; Vorschau, Freigabe und Prüfung auf Ullis iPhone stehen aus | klein | Nutzer |
+| 1 | Anzeige unter der Notch (3.7) und hängender Ton (3.8) | Seit 27.12.2026 bei Ulli; Prüfung auf seinem iPhone steht aus (Anzeige, Ton nach dem Hintergrund) | klein | Nutzer |
 
 Verworfen: Querformat auf dem Handy.
 

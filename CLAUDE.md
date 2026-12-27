@@ -1,6 +1,6 @@
 # Arbeitsdatei für Claude (Lauf Ulli)
 
-Stand: 27.12.2026 · Version 3.6 bei Ulli und in der Vorschau, 3.8 auf dem Arbeits-Branch · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
+Stand: 27.12.2026 · Version 3.8 bei Ulli und in der Vorschau · Projektbeschreibung in `README.md`, Aufgaben und Ideen in `ARBEITSPAKETE.md`
 
 ## Arbeitsregeln (immer einhalten)
 
@@ -33,13 +33,13 @@ Stand: 27.12.2026 · Version 3.6 bei Ulli und in der Vorschau, 3.8 auf dem Arbei
 
 **Pausenknopf unten rechts (3.6, seit 25.12.2026 bei Ulli):** `#btn-pause` in `css/style.css` fest unten rechts, 30 px über dem unteren Rand (darunter bleibt die Versionsnummer lesbar), vorher oben rechts neben dem Tonknopf. Unten in der Mitte verworfen: dort tippt man zum Springen und träfe ihn aus Versehen; unten links kurz gebaut, auf Wunsch rechts. Geprüft auf iPhone 13 mini, SE und iPad.
 
-**Anzeige unter der Notch (3.7, 27.12.2026, nur auf dem Arbeits-Branch):** Auf Ullis iPhone 16e lagen Punkte und HI einmal über dem Bildschirmrand, nach dem Schließen war es wieder gut. Wahrscheinliche Ursache: iOS liefert den Rand der Notch (`safe-area-inset-top`) beim Start verspätet und ohne `resize`; im Browser so nachgestellt, auf dem iPhone nicht geprüft. `checkSize` in `js/app.js` misst jetzt viermal je Sekunde nach und ruft `resize` nur bei Änderung auf.
+**Anzeige unter der Notch (3.7, mit 3.8 seit 27.12.2026 bei Ulli):** Auf Ullis iPhone 16e lagen Punkte und HI einmal über dem Bildschirmrand, nach dem Schließen war es wieder gut. Wahrscheinliche Ursache: iOS liefert den Rand der Notch (`safe-area-inset-top`) beim Start verspätet und ohne `resize`; im Browser so nachgestellt, auf dem iPhone nicht geprüft. `checkSize` in `js/app.js` misst jetzt viermal je Sekunde nach und ruft `resize` nur bei Änderung auf.
 
 Der Screenshot vom iPhone bestätigt die Ursache: Tonknopf (CSS) schon um die 47 pt der Notch versetzt, Spielfeld (JS) noch mit Rand 0; Bildschirmhöhe dort 797 statt 844 pt, deshalb unten ein schwarzer Streifen (kommt vom iPhone, bleibt eventuell).
 
-**Ton hing (3.8, 27.12.2026, nur auf dem Arbeits-Branch):** Ulli hatte keinen Ton (auch keine Sprunggeräusche), obwohl der Tonknopf an war; nach vollständigem Beenden der App war er wieder da. Also hängt die Tonausgabe auf dem iPhone nach dem Hintergrund. Jetzt wird sie beim ersten Tippen nach dem Hintergrund neu angelegt (`audioStale`), ebenso wenn ihre Uhr zwischen zwei Berührungen stehen blieb (`audioStuck`). Im Browser mit nachgestelltem Hänger geprüft, auf dem iPhone nicht. Nebenbefund, nicht geändert: Seit 3.6 liegt der Tonknopf während der Runde dort, wo bis 3.5 die Pause war (oben rechts). Der Winter hat keine Musik, nur Geräusche.
+**Ton hing (3.8, seit 27.12.2026 bei Ulli):** Ulli hatte keinen Ton (auch keine Sprunggeräusche), obwohl der Tonknopf an war; nach vollständigem Beenden der App war er wieder da. Also hängt die Tonausgabe auf dem iPhone nach dem Hintergrund. Jetzt wird sie beim ersten Tippen nach dem Hintergrund neu angelegt (`audioStale`), ebenso wenn ihre Uhr zwischen zwei Berührungen stehen blieb (`audioStuck`). Im Browser mit nachgestelltem Hänger geprüft, auf dem iPhone nicht. Nebenbefund, nicht geändert: Seit 3.6 liegt der Tonknopf während der Runde dort, wo bis 3.5 die Pause war (oben rechts). Der Winter hat keine Musik, nur Geräusche.
 
-## Übergabe (Stand 25.12.2026, Ulli und Vorschau: 3.6)
+## Übergabe (Stand 27.12.2026, Ulli, Vorschau und Arbeits-Branch: 3.8)
 
 **Version 3.0 (24.12.2026):** `DEV = false`, `VERSION = '3.0'`. Ullis iPhone hat vorher nie gespielt (keine alten Rekorde, daher kein Zurücksetzen). Ulli soll das Spiel über das Symbol auf dem Home-Bildschirm öffnen (Safari: Teilen → „Zum Home-Bildschirm“), sonst kann Safari die gespeicherten Daten nach 7 Tagen ohne Nutzung löschen. Der Bildtest setzt `ulli.werkstatt` im Startskript, damit `?welt=` mit `DEV = false` weiter wirkt. Im Browser geprüft: ohne Werkstatt kein WELT (auch nicht mit `?welt=`), mit Werkstatt WELT und „V3.0 WERKSTATT“.
 
